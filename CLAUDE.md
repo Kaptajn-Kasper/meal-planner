@@ -11,8 +11,8 @@ repo. Modelled on [map-guesser-game](https://github.com/Kaptajn-Kasper/map-guess
 - `src/app/services/plan.service.ts` — chosen recipes, the combined list, ticked items; saved in the browser
 - `src/assets/data/` — recipes and ingredients, bundled into the app
 - `src/assets/i18n/` — Danish and English texts, including units and categories
-- `src/styles/brand.css` — brand colours and font, to be replaced by `@kaptajn-kasper/brand` once it has a release
-- `src/styles/cut-out.scss` — styles shared by the screens
+- `src/styles/brand.css` — brand colours (light and dark), type, spacing and radii, to be replaced by `@kaptajn-kasper/brand` once it has a release
+- `src/styles/controls.scss` — layout, buttons and checkboxes shared by the screens
 - `e2e/` — Playwright regression tests
 - `Dockerfile` — multi-stage build: Node build, then `nginx-unprivileged` serving on port 8080
 - `.github/workflows/ci.yml` — PR checks; the gate before an automatic prod deploy
@@ -20,6 +20,7 @@ repo. Modelled on [map-guesser-game](https://github.com/Kaptajn-Kasper/map-guess
 
 ## Conventions
 
+- Neutral look, not the game's: colours only through the `--kk-color-*` role tokens, so dark mode (follows the system) works. No shadows.
 - An ingredient has one unit, used by every recipe, so amounts can be added up.
 - Recipe and ingredient ids are saved in people's browsers: don't rename them.
 - No requests to other sites: fonts and icons are self-hosted. The e2e tests check this.

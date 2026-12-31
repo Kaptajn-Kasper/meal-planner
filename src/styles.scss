@@ -3,11 +3,13 @@
 }
 
 html {
-  background: var(--kk-color-brand-slate-100);
+  background: var(--kk-color-surface);
 }
 
 body {
   margin: 0;
   font-family: var(--kk-font-family-brand);
-  color: var(--kk-color-brand-purple-900);
+  font-size: var(--kk-text-body-size);
+  line-height: var(--kk-text-body-line-height);
+  color: var(--kk-color-on-surface);
 }

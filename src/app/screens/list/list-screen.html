@@ -1,10 +1,13 @@
-<main class="screen list-screen">
-  <div class="column">
+<main class="screen">
+  <div class="inset">
     <div class="top-row">
-      <button type="button" class="sticker sticker--small" (click)="plan.show('pick')">
-        ← {{ 'LIST.BACK' | translate }}
+      <button type="button" class="button back" (click)="plan.show('pick')">
+        <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
+          <path d="M12 5l-5 5 5 5"></path>
+        </svg>
+        {{ 'LIST.BACK' | translate }}
       </button>
-      <span class="tag tag--teal" role="status">
+      <span class="remaining" role="status">
         {{ (plan.remaining() > 0 ? 'LIST.REMAINING' : 'LIST.DONE') | translate: { n: plan.remaining() } }}
       </span>
     </div>
@@ -15,42 +18,55 @@
       @for (c of plan.chosen(); track c.recipe.id) {
       <button
         type="button"
-        class="sticker sticker--dashed"
+        class="portion"
         (click)="plan.cycleFactor(c.recipe.id)"
         [attr.aria-label]="'LIST.FACTOR_ARIA' | translate: { recipe: c.recipe.name[language.current()], n: factor(c.factor) }"
       >
-        <span>{{ c.recipe.name[language.current()] }}</span>
+        <span class="row-name">{{ c.recipe.name[language.current()] }}</span>
         <span class="factor">×{{ factor(c.factor) }}</span>
       </button>
       }
     </div>
     <p class="hint">{{ 'LIST.FACTOR_HINT' | translate }}</p>
+  </div>
 
-    @for (section of plan.sections(); track section.category) {
-    <section class="card">
-      <h2>{{ 'CATEGORY.' + section.category | translate }}</h2>
-      <ul>
-        @for (item of section.items; track item.ingredient.id) {
-        <li>
-          <label [class.bought]="plan.isBought(item)">
-            <input type="checkbox" [checked]="plan.isBought(item)" (change)="plan.toggleBought(item)" />
-            <span class="name">{{ item.ingredient.name[language.current()] }}</span>
-            <span>{{ amount(item) }}</span>
-          </label>
-        </li>
-        }
-      </ul>
-    </section>
-    }
+  @for (section of plan.sections(); track section.category) {
+  <section>
+    <h2 class="inset">{{ 'CATEGORY.' + section.category | translate }}</h2>
+    <ul>
+      @for (item of section.items; track item.ingredient.id) {
+      <li>
+        <label class="row" [class.bought]="plan.isBought(item)">
+          <input
+            type="checkbox"
+            class="check"
+            [checked]="plan.isBought(item)"
+            (change)="plan.toggleBought(item)"
+          />
+          <span class="row-name">{{ item.ingredient.name[language.current()] }}</span>
+          <span class="amount">{{ amount(item) }}</span>
+        </label>
+      </li>
+      }
+    </ul>
+  </section>
+  }
 
-    <div class="actions">
-      <button type="button" class="sticker sticker--cta" [disabled]="plan.remaining() === 0" (click)="share()">
-        {{ 'LIST.SHARE' | translate }}
-      </button>
-      <p class="share-message" role="status">{{ shareMessage() ? (shareMessage() | translate) : '' }}</p>
-      <button type="button" class="sticker sticker--secondary" (click)="plan.clear()">
-        {{ 'LIST.CLEAR' | translate }}
-      </button>
-    </div>
+  <div class="clear inset">
+    <button type="button" class="button button--wide" (click)="plan.clear()">
+      {{ 'LIST.CLEAR' | translate }}
+    </button>
+  </div>
+
+  <div class="bottom-bar inset">
+    <p class="share-message" role="status">{{ shareMessage() ? (shareMessage() | translate) : '' }}</p>
+    <button
+      type="button"
+      class="button button--primary"
+      [disabled]="plan.remaining() === 0"
+      (click)="share()"
+    >
+      {{ 'LIST.SHARE' | translate }}
+    </button>
   </div>
 </main>
