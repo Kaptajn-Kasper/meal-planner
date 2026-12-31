@@ -1,0 +1,83 @@
+{
+  "PICK": {
+    "TITLE_LINE1": "Hvad skal",
+    "TITLE_LINE2": "vi spise?",
+    "TAGLINE": "Vælg retter. Få én samlet indkøbsliste.",
+    "RECIPES": "Opskrifter",
+    "FAMILY": "Familien",
+    "SEE_LIST": "Se indkøbsliste ({{n}})",
+    "NONE": "Vælg en ret"
+  },
+  "LIST": {
+    "TITLE": "Indkøb",
+    "BACK": "Retter",
+    "REMAINING": "{{n}} mangler",
+    "DONE": "Alt er købt!",
+    "CHOSEN": "Valgte retter",
+    "FACTOR_ARIA": "{{recipe}}: {{n}} gange opskriften. Tryk for at ændre",
+    "FACTOR_HINT": "Tryk på en ret for at lave dobbelt eller halv portion.",
+    "SHARE": "Del listen",
+    "COPIED": "Listen er kopieret",
+    "COPY_FAILED": "Listen kunne ikke kopieres",
+    "CLEAR": "Start forfra"
+  },
+  "CATEGORY": {
+    "produce": "Frugt og grønt",
+    "chilled": "Køl og frost",
+    "bread": "Brød",
+    "pantry": "Kolonial"
+  },
+  "UNIT": {
+    "g": {
+      "ONE": "g",
+      "MANY": "g"
+    },
+    "ml": {
+      "ONE": "ml",
+      "MANY": "ml"
+    },
+    "dl": {
+      "ONE": "dl",
+      "MANY": "dl"
+    },
+    "tsp": {
+      "ONE": "tsk",
+      "MANY": "tsk"
+    },
+    "tbsp": {
+      "ONE": "spsk",
+      "MANY": "spsk"
+    },
+    "piece": {
+      "ONE": "stk",
+      "MANY": "stk"
+    },
+    "clove": {
+      "ONE": "fed",
+      "MANY": "fed"
+    },
+    "stalk": {
+      "ONE": "stilk",
+      "MANY": "stilke"
+    },
+    "bag": {
+      "ONE": "pose",
+      "MANY": "poser"
+    },
+    "pack": {
+      "ONE": "pakke",
+      "MANY": "pakker"
+    },
+    "tin": {
+      "ONE": "dåse",
+      "MANY": "dåser"
+    },
+    "jar": {
+      "ONE": "glas",
+      "MANY": "glas"
+    }
+  },
+  "LANGUAGE": {
+    "SWITCH_LABEL": "Sprog: dansk. Skift til engelsk"
+  }
+}

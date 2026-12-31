@@ -1,0 +1,148 @@
+// "Cut-out" design: chunky stickers with hard offset shadows, bold colour blocks.
+// Global styles shared by the screens. Colours come from brand.css.
+
+.screen {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.column {
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  padding-left: max(20px, env(safe-area-inset-left));
+  padding-right: max(20px, env(safe-area-inset-right));
+}
+
+.top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.title {
+  margin: 0;
+  font-size: 48px;
+  line-height: 0.92;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+}
+
+// ── Stickers (buttons) and tags ─────────────────────────────
+
+.sticker {
+  --tilt: 0deg;
+  --shadow: 3px;
+  height: 48px;
+  padding: 0 18px;
+  border-radius: 14px;
+  border: 2px solid var(--kk-color-brand-purple-900);
+  background: #ffffff;
+  color: var(--kk-color-brand-purple-900);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transform: rotate(var(--tilt));
+  box-shadow: var(--shadow) var(--shadow) 0 var(--kk-color-brand-purple-900);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+
+  &:focus-visible {
+    outline: 3px solid var(--kk-color-brand-teal-700);
+    outline-offset: 3px;
+  }
+
+  &:not(:disabled):active {
+    transform: rotate(var(--tilt)) translate(var(--shadow), var(--shadow));
+    box-shadow: 0 0 0 var(--kk-color-brand-purple-900);
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.6;
+  }
+}
+
+.sticker--on {
+  background: var(--kk-color-brand-purple-900);
+  color: #ffffff;
+  box-shadow: 3px 3px 0 var(--kk-color-brand-teal-700);
+}
+
+.sticker--small {
+  height: 44px;
+  min-width: 56px;
+  padding: 0 14px;
+  border-radius: 12px;
+  font-size: 14px;
+}
+
+.sticker--dashed {
+  border-style: dashed;
+  box-shadow: none;
+
+  &:not(:disabled):active {
+    transform: rotate(var(--tilt)) scale(0.97);
+  }
+}
+
+.sticker--cta {
+  --shadow: 6px;
+  width: 100%;
+  height: 62px;
+  border-width: 3px;
+  border-radius: 18px;
+  background: var(--kk-color-brand-teal-200);
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.sticker--secondary {
+  --shadow: 4px;
+  width: 100%;
+  height: 52px;
+  border-width: 3px;
+  border-radius: 16px;
+}
+
+.tag {
+  --tilt: 0deg;
+  height: 44px;
+  padding: 0 14px;
+  box-sizing: border-box;
+  border-radius: 14px;
+  border: 2px solid var(--kk-color-brand-purple-900);
+  background: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 900;
+  font-size: 16px;
+  white-space: nowrap;
+  transform: rotate(var(--tilt));
+  box-shadow: 3px 3px 0 var(--kk-color-brand-purple-900);
+}
+
+.tag--teal {
+  background: var(--kk-color-brand-teal-200);
+}
+
+// ── Motion ──────────────────────────────────────────────────
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

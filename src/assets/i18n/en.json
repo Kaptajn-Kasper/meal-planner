@@ -1,0 +1,83 @@
+{
+  "PICK": {
+    "TITLE_LINE1": "What's for",
+    "TITLE_LINE2": "dinner?",
+    "TAGLINE": "Pick meals. Get one shopping list.",
+    "RECIPES": "Recipes",
+    "FAMILY": "Family",
+    "SEE_LIST": "See shopping list ({{n}})",
+    "NONE": "Pick a meal"
+  },
+  "LIST": {
+    "TITLE": "Shopping",
+    "BACK": "Meals",
+    "REMAINING": "{{n}} left",
+    "DONE": "All done!",
+    "CHOSEN": "Chosen meals",
+    "FACTOR_ARIA": "{{recipe}}: {{n}} times the recipe. Tap to change",
+    "FACTOR_HINT": "Tap a meal to make a double or half portion.",
+    "SHARE": "Share the list",
+    "COPIED": "List copied",
+    "COPY_FAILED": "The list could not be copied",
+    "CLEAR": "Start over"
+  },
+  "CATEGORY": {
+    "produce": "Fruit and vegetables",
+    "chilled": "Chilled and frozen",
+    "bread": "Bread",
+    "pantry": "Pantry"
+  },
+  "UNIT": {
+    "g": {
+      "ONE": "g",
+      "MANY": "g"
+    },
+    "ml": {
+      "ONE": "ml",
+      "MANY": "ml"
+    },
+    "dl": {
+      "ONE": "dl",
+      "MANY": "dl"
+    },
+    "tsp": {
+      "ONE": "tsp",
+      "MANY": "tsp"
+    },
+    "tbsp": {
+      "ONE": "tbsp",
+      "MANY": "tbsp"
+    },
+    "piece": {
+      "ONE": "pcs",
+      "MANY": "pcs"
+    },
+    "clove": {
+      "ONE": "clove",
+      "MANY": "cloves"
+    },
+    "stalk": {
+      "ONE": "stalk",
+      "MANY": "stalks"
+    },
+    "bag": {
+      "ONE": "bag",
+      "MANY": "bags"
+    },
+    "pack": {
+      "ONE": "pack",
+      "MANY": "packs"
+    },
+    "tin": {
+      "ONE": "tin",
+      "MANY": "tins"
+    },
+    "jar": {
+      "ONE": "jar",
+      "MANY": "jars"
+    }
+  },
+  "LANGUAGE": {
+    "SWITCH_LABEL": "Language: English. Switch to Danish"
+  }
+}

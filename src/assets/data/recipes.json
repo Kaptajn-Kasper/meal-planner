@@ -1,0 +1,552 @@
+[
+  {
+    "id": "greek-style-chicken",
+    "name": {
+      "da": "Græsk inspireret kylling",
+      "en": "Greek-style chicken"
+    },
+    "source": "HelloFresh",
+    "ingredients": {
+      "lemon": 1,
+      "potato": 1000,
+      "red-onion": 1,
+      "garlic": 2,
+      "cucumber": 1,
+      "creme-fraiche": 250,
+      "chicken-breast": 500,
+      "oregano": 2,
+      "tomato": 3,
+      "parsley": 1,
+      "balsamic-vinegar": 25
+    }
+  },
+  {
+    "id": "crispy-panko-cauliflower",
+    "name": {
+      "da": "Sprød pankoblomkål",
+      "en": "Crispy panko cauliflower"
+    },
+    "source": "HelloFresh",
+    "ingredients": {
+      "chili-flakes": 5,
+      "aioli": 80,
+      "ketchup": 50,
+      "cauliflower": 1,
+      "panko": 100,
+      "garlic": 4,
+      "jasmine-rice": 300,
+      "spinach": 1,
+      "carrot": 2,
+      "spring-onion": 3,
+      "cucumber": 1,
+      "sesame-seeds": 20,
+      "soy-sauce": 50,
+      "mayonnaise": 50
+    }
+  },
+  {
+    "id": "sweet-and-sour-chicken",
+    "name": {
+      "da": "Sur-sød kylling",
+      "en": "Sweet and sour chicken"
+    },
+    "source": "HelloFresh",
+    "ingredients": {
+      "chicken-breast": 400,
+      "garlic": 1,
+      "chicken-stock": 1,
+      "bell-pepper": 1,
+      "pineapple": 50,
+      "spring-onion": 1,
+      "cashews": 20,
+      "ketchup": 25,
+      "hoisin-sauce": 30,
+      "white-wine-vinegar": 25,
+      "sugar": 1
+    }
+  },
+  {
+    "id": "coconut-curry",
+    "name": {
+      "da": "Kokoskarry",
+      "en": "Coconut curry"
+    },
+    "source": "HelloFresh",
+    "ingredients": {
+      "vegetable-stock": 1,
+      "rice": 100,
+      "garlic": 2,
+      "onion": 1,
+      "ginger": 1,
+      "carrot": 1,
+      "tomato": 2,
+      "green-lentils": 1,
+      "curry-powder": 4,
+      "yellow-curry-paste": 20,
+      "coconut-milk": 200,
+      "soy-sauce": 25,
+      "coriander": 1,
+      "cashews": 20,
+      "yoghurt": 75
+    }
+  },
+  {
+    "id": "chickpea-curry",
+    "name": {
+      "da": "Kikærtekarry",
+      "en": "Chickpea curry"
+    },
+    "source": "HelloFresh",
+    "ingredients": {
+      "rice": 150,
+      "chili-flakes": 5,
+      "ginger": 1,
+      "garlic": 1,
+      "courgette": 0.5,
+      "carrot": 1,
+      "tomato": 1,
+      "chickpeas": 1,
+      "coriander": 1,
+      "yellow-curry-paste": 20,
+      "goan-xacuti": 3,
+      "coconut-milk": 250,
+      "apricot-chutney": 50
+    }
+  },
+  {
+    "id": "asian-chicken-wok",
+    "name": {
+      "da": "Asiatisk inspireret kyllingewok",
+      "en": "Asian-style chicken wok"
+    },
+    "source": "HelloFresh",
+    "ingredients": {
+      "ginger": 1,
+      "garlic": 4,
+      "spring-onion": 4,
+      "chili-flakes": 1,
+      "lime": 1,
+      "carrot": 2,
+      "red-onion": 2,
+      "noodles": 0.5,
+      "soy-sauce": 20,
+      "honey": 1,
+      "olive-oil": 2,
+      "chicken-breast": 300,
+      "coriander": 1,
+      "peanuts": 40
+    }
+  },
+  {
+    "id": "bbq-chicken",
+    "name": {
+      "da": "BBQ-marineret kylling",
+      "en": "BBQ-marinated chicken"
+    },
+    "source": "HelloFresh",
+    "ingredients": {
+      "bulgur": 170,
+      "chicken-stock": 8,
+      "red-onion": 2,
+      "chicken-breast": 500,
+      "bbq-sauce": 120,
+      "tomato": 2,
+      "cucumber": 1,
+      "chives": 1,
+      "orange": 1,
+      "aioli": 80
+    }
+  },
+  {
+    "id": "coconut-soup",
+    "name": {
+      "da": "Kokossuppe",
+      "en": "Coconut soup"
+    },
+    "source": "HelloFresh",
+    "ingredients": {
+      "sweet-potato": 450,
+      "spring-onion": 1,
+      "garlic": 2,
+      "bell-pepper": 1,
+      "kidney-beans": 1,
+      "lime": 1,
+      "panamad": 4,
+      "chopped-tomatoes": 1,
+      "coconut-milk": 200,
+      "vegetable-stock": 4
+    }
+  },
+  {
+    "id": "cheeseburger",
+    "name": {
+      "da": "Cheeseburger",
+      "en": "Cheeseburger"
+    },
+    "source": "HelloFresh",
+    "ingredients": {
+      "potato": 500,
+      "onion": 1,
+      "tomato": 1,
+      "cucumber": 1,
+      "carrot": 1,
+      "minced-beef": 250,
+      "egg": 1,
+      "panko": 30,
+      "grated-mozzarella": 50,
+      "burger-buns": 2,
+      "ketchup": 50
+    }
+  },
+  {
+    "id": "crispy-cajun-chicken",
+    "name": {
+      "da": "Sprød cajunkylling",
+      "en": "Crispy Cajun chicken"
+    },
+    "source": "HelloFresh",
+    "ingredients": {
+      "sweet-potato": 450,
+      "lime": 1,
+      "carrot": 1,
+      "cajun-spice": 4,
+      "panko": 30,
+      "egg": 1,
+      "chicken-breast": 400,
+      "shredded-lettuce": 1
+    }
+  },
+  {
+    "id": "potato-leek-soup",
+    "name": {
+      "da": "Kartoffel-porre-suppe",
+      "en": "Potato and leek soup"
+    },
+    "source": "HelloFresh",
+    "ingredients": {
+      "onion": 1,
+      "potato": 500,
+      "leek": 3,
+      "vegetable-stock": 1,
+      "whipping-cream": 1,
+      "bacon": 150,
+      "flutes": 0.5
+    }
+  },
+  {
+    "id": "chicken-fried-rice",
+    "name": {
+      "da": "Stegte ris med kylling",
+      "en": "Chicken fried rice"
+    },
+    "source": "Mummum.dk",
+    "ingredients": {
+      "rice": 240,
+      "chicken-breast": 800,
+      "curry-powder": 4,
+      "garlic": 4,
+      "frozen-peas": 150,
+      "spring-onion": 5,
+      "bell-pepper": 2,
+      "egg": 6
+    }
+  },
+  {
+    "id": "pork-patties-peas-carrots",
+    "name": {
+      "da": "Karbonader med stuvede ærter og gulerødder",
+      "en": "Pork patties with creamed peas and carrots"
+    },
+    "source": "Mummum.dk",
+    "ingredients": {
+      "minced-pork": 500,
+      "breadcrumbs": 140,
+      "egg": 2,
+      "butter": 65,
+      "flour": 20,
+      "milk": 200,
+      "chicken-stock": 1,
+      "frozen-peas": 130,
+      "carrot": 3
+    }
+  },
+  {
+    "id": "pork-tenderloin-bacon",
+    "name": {
+      "da": "Mørbrad à la crème med bacon",
+      "en": "Creamy pork tenderloin with bacon"
+    },
+    "source": "Mummum.dk",
+    "ingredients": {
+      "onion": 1,
+      "mushrooms": 150,
+      "pork-tenderloin": 600,
+      "butter": 20,
+      "flour": 20,
+      "pork-stock": 10,
+      "cooking-cream": 250,
+      "bacon": 125
+    }
+  },
+  {
+    "id": "spaghetti-meat-sauce",
+    "name": {
+      "da": "Spaghetti med kødsovs",
+      "en": "Spaghetti with meat sauce"
+    },
+    "ingredients": {
+      "minced-beef": 500,
+      "cocktail-sausages": 1,
+      "garlic": 3,
+      "beef-stock": 10,
+      "carrot": 2,
+      "spaghetti": 250
+    }
+  },
+  {
+    "id": "moussaka",
+    "name": {
+      "da": "Moussaka med kartofler og oksekød",
+      "en": "Moussaka with potatoes and beef"
+    },
+    "source": "Mummum.dk",
+    "ingredients": {
+      "onion": 1,
+      "garlic": 4,
+      "minced-beef": 500,
+      "red-wine": 250,
+      "chopped-tomatoes": 1,
+      "tomato-paste": 40,
+      "paprika": 5,
+      "oregano": 5,
+      "thyme": 5,
+      "beef-stock": 10,
+      "curry-powder": 5,
+      "basil": 5,
+      "cumin": 5,
+      "aubergine": 1,
+      "potato": 400,
+      "butter": 50,
+      "flour": 40,
+      "milk": 500,
+      "fresh-mozzarella": 125,
+      "nutmeg": 5
+    }
+  },
+  {
+    "id": "greek-chicken-bulgur",
+    "name": {
+      "da": "Græsk kylling med bulgur og bagte grøntsager",
+      "en": "Greek chicken with bulgur and roast vegetables"
+    },
+    "source": "Mummum.dk",
+    "ingredients": {
+      "chicken-breast": 800,
+      "oregano": 20,
+      "paprika": 10,
+      "garlic": 4,
+      "carrot": 10,
+      "courgette": 2,
+      "red-onion": 2,
+      "bulgur": 200,
+      "vegetable-stock": 20,
+      "creme-fraiche": 300
+    }
+  },
+  {
+    "id": "chicken-wok",
+    "name": {
+      "da": "Wok med kylling",
+      "en": "Chicken wok"
+    },
+    "source": "Mummum.dk",
+    "ingredients": {
+      "chicken-breast": 500,
+      "carrot": 4,
+      "broccoli": 1,
+      "leek": 1,
+      "bell-pepper": 2,
+      "noodles": 2,
+      "vegetable-stock": 10,
+      "garlic": 8,
+      "soy-sauce": 20,
+      "sweet-chili-sauce": 10,
+      "peanut-butter": 20
+    }
+  },
+  {
+    "id": "one-pot-chicken-curry",
+    "name": {
+      "da": "One pot-kylling i karry",
+      "en": "One-pot chicken curry"
+    },
+    "source": "Mummum.dk",
+    "ingredients": {
+      "chicken-breast": 900,
+      "curry-powder": 20,
+      "paprika": 5,
+      "cumin": 5,
+      "coconut-milk": 800,
+      "chicken-stock": 10,
+      "rice": 320
+    }
+  },
+  {
+    "id": "lasagne",
+    "name": {
+      "da": "Lasagne",
+      "en": "Lasagne"
+    },
+    "source": "Mummum.dk",
+    "ingredients": {
+      "onion": 1,
+      "garlic": 3,
+      "minced-beef": 500,
+      "carrot": 3,
+      "celery": 3,
+      "tomato-paste": 35,
+      "chopped-tomatoes": 1,
+      "beef-stock": 1,
+      "basil": 5,
+      "paprika": 5,
+      "butter": 25,
+      "flour": 15,
+      "milk": 400,
+      "nutmeg": 5,
+      "fresh-mozzarella": 125,
+      "lasagne-sheets": 7
+    }
+  },
+  {
+    "id": "swedish-sausage-stew",
+    "name": {
+      "da": "Svensk pølseret",
+      "en": "Swedish sausage stew"
+    },
+    "source": "Mummum.dk",
+    "ingredients": {
+      "potato": 1000,
+      "sausages": 8,
+      "onion": 2,
+      "tomato-paste": 40,
+      "ketchup": 10,
+      "paprika": 30,
+      "milk": 300,
+      "whipping-cream": 1,
+      "chives": 1
+    }
+  },
+  {
+    "id": "chicken-mushroom-sauce",
+    "name": {
+      "da": "Kylling i svampesauce med rodfrugtsmos",
+      "en": "Chicken in mushroom sauce with root mash"
+    },
+    "source": "Mummum.dk",
+    "ingredients": {
+      "chicken-breast": 500,
+      "garlic": 4,
+      "onion": 2,
+      "mushrooms": 400,
+      "chicken-stock": 20,
+      "cooking-cream": 500,
+      "potato": 600,
+      "carrot": 15,
+      "celeriac": 300,
+      "milk": 160,
+      "butter": 20
+    }
+  },
+  {
+    "id": "penne-pepper-sauce",
+    "name": {
+      "da": "Penne i peberfrugtsauce med kylling",
+      "en": "Penne in pepper sauce with chicken"
+    },
+    "source": "Mummum.dk",
+    "ingredients": {
+      "carrot": 3,
+      "chopped-tomatoes": 1,
+      "bell-pepper": 1,
+      "garlic": 12,
+      "cooking-cream": 250,
+      "chicken-stock": 10,
+      "penne": 400,
+      "chicken-breast": 600
+    }
+  },
+  {
+    "id": "crispy-chicken-burger",
+    "name": {
+      "da": "Burger med crispy chicken og chilimayo",
+      "en": "Crispy chicken burger with chilli mayo"
+    },
+    "source": "Mummum.dk",
+    "ingredients": {
+      "chicken-breast": 600,
+      "flour": 50,
+      "panko": 50,
+      "egg": 2,
+      "paprika": 15,
+      "avocado": 4,
+      "shredded-lettuce": 1,
+      "tomato": 4,
+      "chili-mayo": 80,
+      "pickled-red-onion": 1,
+      "burger-buns": 4
+    }
+  },
+  {
+    "id": "vegetarian-potato-tart",
+    "name": {
+      "da": "Vegetarisk tærte med kartofler og soltørrede tomater",
+      "en": "Vegetarian tart with potatoes and sun-dried tomatoes"
+    },
+    "source": "Mummum.dk",
+    "ingredients": {
+      "tart-dough": 1,
+      "tomato": 1,
+      "potato": 250,
+      "sun-dried-tomatoes": 40,
+      "egg": 6,
+      "milk": 100
+    }
+  },
+  {
+    "id": "chicken-asparagus-tartlets",
+    "name": {
+      "da": "Tarteletter med høns i asparges",
+      "en": "Tartlets with chicken and asparagus"
+    },
+    "source": "Mummum.dk",
+    "ingredients": {
+      "chicken-breast": 500,
+      "tinned-asparagus": 400,
+      "chicken-stock": 10,
+      "milk": 150,
+      "butter": 30,
+      "flour": 30,
+      "tartlet-shells": 1
+    }
+  },
+  {
+    "id": "baked-pork-chops",
+    "name": {
+      "da": "Koteletter i fad",
+      "en": "Baked pork chops"
+    },
+    "source": "Mummum.dk",
+    "ingredients": {
+      "pork-chops": 500,
+      "onion": 2,
+      "garlic": 3,
+      "bell-pepper": 2,
+      "mushrooms": 250,
+      "chopped-tomatoes": 1,
+      "cooking-cream": 500,
+      "paprika": 10,
+      "vegetable-stock": 10,
+      "bulgur": 400
+    }
+  }
+]

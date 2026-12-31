@@ -1,0 +1,64 @@
+<main class="screen pick-screen">
+  <div class="pick-top">
+    <div class="column">
+      <div class="top-row">
+        <img src="assets/brand/icon-primary-dark.svg" alt="Kaptajn Kasper" class="logo" />
+        <button
+          type="button"
+          class="sticker sticker--small"
+          (click)="language.toggle()"
+          [attr.aria-label]="'LANGUAGE.SWITCH_LABEL' | translate"
+        >
+          {{ language.current() === 'da' ? 'DA' : 'EN' }}
+        </button>
+      </div>
+
+      <div class="hero">
+        <div>
+          <h1 class="title">{{ 'PICK.TITLE_LINE1' | translate }}<br />{{ 'PICK.TITLE_LINE2' | translate }}</h1>
+          <p class="tagline">{{ 'PICK.TAGLINE' | translate }}</p>
+        </div>
+        <svg viewBox="0 0 120 120" class="plate" aria-hidden="true">
+          <circle cx="60" cy="60" r="56" fill="#ffffff" stroke="#432b54" stroke-width="5"></circle>
+          <circle cx="60" cy="60" r="40" fill="#f3ecf7" stroke="#432b54" stroke-width="2.5"></circle>
+          <g stroke="#432b54" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M39 38 V48 C39 59 57 59 57 48 V38 M48 38 V84"></path>
+            <path d="M74 84 V38 C84 44 86 58 82 66 H74" fill="#abdee5"></path>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="column recipes" role="group" [attr.aria-label]="'PICK.RECIPES' | translate">
+    @for (recipe of recipes(); track recipe.id) {
+    <button
+      type="button"
+      class="sticker recipe"
+      [class.sticker--on]="plan.isChosen(recipe.id)"
+      [attr.aria-pressed]="plan.isChosen(recipe.id)"
+      (click)="plan.toggleRecipe(recipe.id)"
+    >
+      <span>{{ recipe.name }}</span>
+      <span class="source">{{ recipe.source ?? ('PICK.FAMILY' | translate) }}</span>
+    </button>
+    }
+  </div>
+
+  <div class="bottom-bar">
+    <div class="column">
+      <button
+        type="button"
+        class="sticker sticker--cta"
+        [disabled]="plan.chosen().length === 0"
+        (click)="plan.show('list')"
+      >
+        @if (plan.chosen().length > 0) {
+          {{ 'PICK.SEE_LIST' | translate: { n: plan.chosen().length } }}
+        } @else {
+          {{ 'PICK.NONE' | translate }}
+        }
+      </button>
+    </div>
+  </div>
+</main>
