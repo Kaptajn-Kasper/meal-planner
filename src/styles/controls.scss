@@ -1,0 +1,170 @@
+// Global styles shared by the screens. Colours and sizes come from brand.css.
+
+.screen {
+  --gutter-left: max(var(--kk-space-4), env(safe-area-inset-left));
+  --gutter-right: max(var(--kk-space-4), env(safe-area-inset-right));
+  width: 100%;
+  max-width: 440px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding-top: max(var(--kk-space-4), env(safe-area-inset-top));
+  display: flex;
+  flex-direction: column;
+}
+
+// Lines up with the text in the rows, which go edge to edge
+.inset {
+  padding-left: var(--gutter-left);
+  padding-right: var(--gutter-right);
+}
+
+.top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--kk-space-6);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--kk-text-headline-size);
+  line-height: var(--kk-text-headline-line-height);
+  font-weight: var(--kk-text-headline-weight);
+}
+
+.bottom-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  margin-top: auto;
+  padding-top: var(--kk-space-3);
+  padding-bottom: max(var(--kk-space-4), env(safe-area-inset-bottom));
+  background: var(--kk-color-surface);
+  border-top: 1px solid var(--kk-color-outline-variant);
+}
+
+// ── Buttons ─────────────────────────────────────────────────
+
+.button {
+  min-width: 48px;
+  min-height: 44px;
+  padding: var(--kk-space-2) var(--kk-space-4);
+  border: 1px solid var(--kk-color-outline);
+  border-radius: var(--kk-radius-md);
+  background: transparent;
+  color: var(--kk-color-on-surface);
+  font-family: inherit;
+  font-size: var(--kk-text-label-size);
+  line-height: var(--kk-text-label-line-height);
+  font-weight: var(--kk-text-label-weight);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--kk-space-1);
+  cursor: pointer;
+}
+
+.button--wide {
+  width: 100%;
+}
+
+.button--primary {
+  width: 100%;
+  min-height: 48px;
+  border-color: transparent;
+  background: var(--kk-color-primary);
+  color: var(--kk-color-on-primary);
+
+  &:disabled {
+    background: var(--kk-color-surface-container-highest);
+    color: var(--kk-color-on-surface-variant);
+    cursor: default;
+  }
+}
+
+// The brand has these states for light only
+@media (prefers-color-scheme: light) {
+  .button--primary:not(:disabled) {
+    @media (hover: hover) {
+      &:hover {
+        background: var(--kk-color-primary-container);
+      }
+    }
+
+    &:active {
+      background: var(--kk-color-brand-teal-850);
+    }
+  }
+}
+
+// ── Rows with a checkbox ────────────────────────────────────
+
+.row {
+  width: 100%;
+  min-height: 48px;
+  padding: var(--kk-space-3) var(--gutter-right) var(--kk-space-3) var(--gutter-left);
+  border: 0;
+  border-bottom: 1px solid var(--kk-color-outline-variant);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: var(--kk-space-3);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  @media (hover: hover) {
+    &:hover {
+      background: var(--kk-color-surface-container);
+    }
+  }
+}
+
+.row-name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+// On a real checkbox, or on a span inside a button with aria-pressed
+.check {
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  flex-shrink: 0;
+  border: 1.5px solid var(--kk-color-outline);
+  border-radius: var(--kk-radius-sm);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  forced-color-adjust: none;
+
+  &:checked,
+  [aria-pressed="true"] > & {
+    border-color: var(--kk-color-primary);
+    background: var(--kk-color-primary);
+
+    &::before {
+      content: "";
+      width: 16px;
+      height: 16px;
+      background: var(--kk-color-on-primary);
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l3 3 6-7'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+  }
+}
+
+// ── Focus ───────────────────────────────────────────────────
+
+:focus-visible {
+  outline: 2px solid var(--kk-color-primary);
+  outline-offset: 2px;
+}
+
+.row:focus-visible {
+  outline-offset: -2px;
+}

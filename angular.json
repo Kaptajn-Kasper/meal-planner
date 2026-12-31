@@ -40,7 +40,7 @@
             "styles": [
               "src/styles/brand.css",
               "src/styles.scss",
-              "src/styles/cut-out.scss"
+              "src/styles/controls.scss"
             ]
           },
           "configurations": {
