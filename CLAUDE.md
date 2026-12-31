@@ -1,0 +1,52 @@
+# Meal Planner
+
+Angular app: pick recipes, get one combined shopping list. Built and deployed by the
+shared pipeline in the [infrastructure](https://github.com/Kaptajn-Kasper/infrastructure)
+repo. Modelled on [map-guesser-game](https://github.com/Kaptajn-Kasper/map-guesser-game).
+
+## Repository structure
+
+- `docs/architecture.md` — how the app is built and hosted, for outsiders; update it when a change makes it wrong
+- `src/app/screens/` — `pick` (choose recipes) and `list` (shopping list); almost no logic
+- `src/app/services/plan.service.ts` — chosen recipes, the combined list, ticked items; saved in the browser
+- `src/assets/data/` — recipes and ingredients, bundled into the app
+- `src/assets/i18n/` — Danish and English texts, including units and categories
+- `src/styles/brand.css` — brand colours and font, to be replaced by `@kaptajn-kasper/brand` once it has a release
+- `src/styles/cut-out.scss` — styles shared by the screens
+- `e2e/` — Playwright regression tests
+- `Dockerfile` — multi-stage build: Node build, then `nginx-unprivileged` serving on port 8080
+- `.github/workflows/ci.yml` — PR checks; the gate before an automatic prod deploy
+- `.github/workflows/pipeline.yml` — calls the infrastructure repo's reusable pipeline
+
+## Conventions
+
+- An ingredient has one unit, used by every recipe, so amounts can be added up.
+- Recipe and ingredient ids are saved in people's browsers: don't rename them.
+- No requests to other sites: fonts and icons are self-hosted. The e2e tests check this.
+
+## Deployment
+
+Do not deploy manually. **Merging a PR ships it to prod**, via dev and preprod, with no
+manual approval. Every PR must pass `ci.yml` first. Run the `pipeline` workflow manually
+from another branch to deploy that branch to dev.
+
+The compose file and hostnames live in the infrastructure repo (`apps/meal-planner/`).
+
+## Tests
+
+- `npm test` — unit tests, including checks of the recipe data
+- `npm run e2e` — end-to-end tests against the dev server, or against `BASE_URL` if set.
+  They use only visible text and roles: a refactor should pass them unchanged.
+
+## URLs
+
+| Environment | URL |
+|-------------|-----|
+| Prod | `https://meal-planner.kaptajnkasper.net` |
+| Preprod | `https://meal-planner-preprod.kaptajnkasper.net` (basic auth) |
+| Dev | `https://meal-planner-dev.kaptajnkasper.net` (basic auth) |
+
+## Container constraints
+
+The image runs with a read-only rootfs, no capabilities and a non-root user. It
+must listen on 8080 and may only write to `/tmp`. It needs no runtime config.

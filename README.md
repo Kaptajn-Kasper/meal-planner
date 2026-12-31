@@ -1,1 +1,50 @@
-# meal-planner
+# Meal Planner
+
+Pick the meals you want to cook and get one combined shopping list. In Danish
+(as *Madplanlægger*) and English.
+
+- 27 recipes. Ingredients shared by several of them are added up to one line
+- Make a double or half portion of each meal
+- Tick items off in the shop, and share or copy what is left
+- The plan is saved in the browser. There are no accounts and no server
+
+It is a rewrite of [Madplanlaegger](https://github.com/Rosenkrands/Madplanlaegger).
+
+## Getting started
+
+```bash
+npm install
+npm start          # http://localhost:4200
+```
+
+Or with Docker: `docker compose -f docker-compose.dev.yml up`
+
+## Tests
+
+```bash
+npm test                          # unit tests
+npx playwright install chromium   # once
+npm run e2e                       # end-to-end tests
+```
+
+## Adding a recipe
+
+Add it to [`src/assets/data/recipes.json`](src/assets/data/recipes.json):
+
+```json
+{
+  "id": "coconut-soup",
+  "name": { "da": "Kokossuppe", "en": "Coconut soup" },
+  "source": "HelloFresh",
+  "ingredients": { "sweet-potato": 450, "lime": 1 }
+}
+```
+
+The keys under `ingredients` are ids from
+[`ingredients.json`](src/assets/data/ingredients.json), which decides the unit and the
+category. Add missing ones there. `npm test` checks that everything fits together.
+
+## Deployment
+
+Merging to `main` releases to [meal-planner.kaptajnkasper.net](https://meal-planner.kaptajnkasper.net)
+automatically. See [docs/architecture.md](docs/architecture.md).

@@ -1,0 +1,16 @@
+/*
+ * The parts of the brand used here, with the names they have in @kaptajn-kasper/brand.
+ * Once brand-identity has a release, replace this file with the package:
+ *   @import "@kaptajn-kasper/brand/brand.css";
+ */
+@import "@fontsource-variable/figtree";
+
+:root {
+  --kk-color-brand-teal-200: #abdee5;
+  --kk-color-brand-teal-700: #0c5460;
+  --kk-color-brand-slate-100: #cfe7ed;
+  --kk-color-brand-slate-700: #52686d;
+  --kk-color-brand-purple-200: #d0b1e3;
+  --kk-color-brand-purple-900: #432b54;
+  --kk-font-family-brand: "Figtree Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}

@@ -1,0 +1,56 @@
+<main class="screen list-screen">
+  <div class="column">
+    <div class="top-row">
+      <button type="button" class="sticker sticker--small" (click)="plan.show('pick')">
+        ← {{ 'LIST.BACK' | translate }}
+      </button>
+      <span class="tag tag--teal" role="status">
+        {{ (plan.remaining() > 0 ? 'LIST.REMAINING' : 'LIST.DONE') | translate: { n: plan.remaining() } }}
+      </span>
+    </div>
+
+    <h1 class="title">{{ 'LIST.TITLE' | translate }}</h1>
+
+    <div class="chosen" role="group" [attr.aria-label]="'LIST.CHOSEN' | translate">
+      @for (c of plan.chosen(); track c.recipe.id) {
+      <button
+        type="button"
+        class="sticker sticker--dashed"
+        (click)="plan.cycleFactor(c.recipe.id)"
+        [attr.aria-label]="'LIST.FACTOR_ARIA' | translate: { recipe: c.recipe.name[language.current()], n: factor(c.factor) }"
+      >
+        <span>{{ c.recipe.name[language.current()] }}</span>
+        <span class="factor">×{{ factor(c.factor) }}</span>
+      </button>
+      }
+    </div>
+    <p class="hint">{{ 'LIST.FACTOR_HINT' | translate }}</p>
+
+    @for (section of plan.sections(); track section.category) {
+    <section class="card">
+      <h2>{{ 'CATEGORY.' + section.category | translate }}</h2>
+      <ul>
+        @for (item of section.items; track item.ingredient.id) {
+        <li>
+          <label [class.bought]="plan.isBought(item)">
+            <input type="checkbox" [checked]="plan.isBought(item)" (change)="plan.toggleBought(item)" />
+            <span class="name">{{ item.ingredient.name[language.current()] }}</span>
+            <span>{{ amount(item) }}</span>
+          </label>
+        </li>
+        }
+      </ul>
+    </section>
+    }
+
+    <div class="actions">
+      <button type="button" class="sticker sticker--cta" [disabled]="plan.remaining() === 0" (click)="share()">
+        {{ 'LIST.SHARE' | translate }}
+      </button>
+      <p class="share-message" role="status">{{ shareMessage() ? (shareMessage() | translate) : '' }}</p>
+      <button type="button" class="sticker sticker--secondary" (click)="plan.clear()">
+        {{ 'LIST.CLEAR' | translate }}
+      </button>
+    </div>
+  </div>
+</main>
