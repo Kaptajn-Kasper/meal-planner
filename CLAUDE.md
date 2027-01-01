@@ -20,7 +20,7 @@ repo. Modelled on [map-guesser-game](https://github.com/Kaptajn-Kasper/map-guess
 ## Conventions
 
 - Neutral look, not the game's: colours only through the `--kk-color-*` role tokens, so dark mode (follows the system) works. No shadows.
-- The list is copied to Apple Reminders and ticked off there. Keep the copied text to one plain line per item.
+- The list is copied to Apple Reminders and ticked off there. It must be copied as formatted text (HTML): Reminders makes one big item of plain text.
 - An ingredient has one unit, used by every recipe, so amounts can be added up.
 - Recipe and ingredient ids are saved in people's browsers: don't rename them.
 - Brand colours, type, spacing, the font, favicons and logo come from `@kaptajn-kasper/brand`, wired up in `angular.json`.

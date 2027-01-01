@@ -40,21 +40,17 @@ export class ListScreen {
   }
 
   async copy(): Promise<void> {
-    const copied = await this.clipboard.copy(this.asText());
+    const copied = await this.clipboard.copyLines(this.lines());
     this.copyMessage.set(copied ? 'LIST.COPIED' : 'LIST.COPY_FAILED');
   }
 
-  /**
-   * Apple Reminders makes one item per line when this is pasted, so a line holds nothing
-   * but the item: no bullets and no blank lines.
-   */
-  private asText(): string {
+  /** Each line becomes an item in Apple Reminders, the category names too. */
+  private lines(): string[] {
     return this.plan
       .sections()
       .flatMap(({ category, items }) => [
         this.translate.instant(`CATEGORY.${category}`),
         ...items.map((i) => `${i.ingredient.name[this.language.current()]}: ${this.amount(i)}`),
-      ])
-      .join('\n');
+      ]);
   }
 }
