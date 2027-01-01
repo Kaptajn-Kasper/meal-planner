@@ -18,31 +18,31 @@
 }
 
 .portion {
-  width: 100%;
-  min-height: 48px;
-  padding: 6px var(--kk-space-2) 6px var(--kk-space-4);
-  border: 0;
-  border-radius: var(--kk-radius-lg);
-  background: transparent;
-  color: inherit;
-  font-family: inherit;
+  min-height: 52px;
+  padding: var(--kk-space-1) var(--kk-space-2) var(--kk-space-1) var(--kk-space-4);
   font-size: var(--kk-text-body-small-size);
   line-height: var(--kk-text-body-small-line-height);
-  text-align: left;
   display: flex;
   align-items: center;
   gap: var(--kk-space-3);
-  cursor: pointer;
+
+  a {
+    padding: var(--kk-space-3) 0;
+    color: var(--kk-color-primary);
+    text-underline-offset: 3px;
+  }
 }
 
 .factor {
-  min-width: 48px;
-  padding: 7px var(--kk-space-2);
+  min-width: 52px;
+  min-height: 44px;
   border: 1px solid var(--kk-color-outline);
   border-radius: var(--kk-radius-md);
   background: var(--kk-color-surface);
+  color: inherit;
+  font: inherit;
   font-weight: var(--kk-text-label-weight);
-  text-align: center;
+  cursor: pointer;
 }
 
 .hint {

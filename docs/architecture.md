@@ -30,6 +30,7 @@ almost no logic.
 | Part | What it does |
 |---|---|
 | `PlanService` | Knows the chosen recipes, adds up the list and remembers the plan |
+| `ChooseService` | Helps a family agree: three recipes to pick from in turn, or a vote |
 | `LanguageService` | Danish or English |
 | `ClipboardService` | Copies the list as formatted text, which Reminders needs to make one item per line |
 | `StorageService` | Saves to the browser |

@@ -5,7 +5,9 @@
       "da": "Græsk inspireret kylling",
       "en": "Greek-style chicken"
     },
+    "main": "chicken",
     "source": "HelloFresh",
+    "url": "https://www.hellofresh.dk/recipes/graesk-inspireret-kylling-5efed4e3e8825d39a265c2ea",
     "ingredients": {
       "lemon": 1,
       "potato": 1000,
@@ -26,7 +28,9 @@
       "da": "Sprød pankoblomkål",
       "en": "Crispy panko cauliflower"
     },
+    "main": "meatless",
     "source": "HelloFresh",
+    "url": "https://www.hellofresh.dk/recipes/sprod-pankoblomkal-64143ec87bee82308d551399",
     "ingredients": {
       "chili-flakes": 5,
       "aioli": 80,
@@ -50,7 +54,9 @@
       "da": "Sur-sød kylling",
       "en": "Sweet and sour chicken"
     },
+    "main": "chicken",
     "source": "HelloFresh",
+    "url": "https://www.hellofresh.dk/recipes/sur-sod-kylling-5ff2f15d5de9370b007bc87c",
     "ingredients": {
       "chicken-breast": 400,
       "garlic": 1,
@@ -71,7 +77,9 @@
       "da": "Kokoskarry",
       "en": "Coconut curry"
     },
+    "main": "meatless",
     "source": "HelloFresh",
+    "url": "https://www.hellofresh.dk/recipes/kokoskarry-60e217dba5715d5a4821f7fd",
     "ingredients": {
       "vegetable-stock": 1,
       "rice": 100,
@@ -96,7 +104,9 @@
       "da": "Kikærtekarry",
       "en": "Chickpea curry"
     },
+    "main": "meatless",
     "source": "HelloFresh",
+    "url": "https://www.hellofresh.dk/recipes/kikaertekarry-5f61a59304af642f756743d6",
     "ingredients": {
       "rice": 150,
       "chili-flakes": 5,
@@ -119,7 +129,9 @@
       "da": "Asiatisk inspireret kyllingewok",
       "en": "Asian-style chicken wok"
     },
+    "main": "chicken",
     "source": "HelloFresh",
+    "url": "https://www.hellofresh.dk/recipes/asiatisk-inspireret-kyllingewok-5f51ff8ac73e4e1ce7425702",
     "ingredients": {
       "ginger": 1,
       "garlic": 4,
@@ -143,7 +155,9 @@
       "da": "BBQ-marineret kylling",
       "en": "BBQ-marinated chicken"
     },
+    "main": "chicken",
     "source": "HelloFresh",
+    "url": "https://www.hellofresh.dk/recipes/bbq-marineret-kylling-5fa3da3c8da91e23a614b9e3",
     "ingredients": {
       "bulgur": 170,
       "chicken-stock": 8,
@@ -163,7 +177,9 @@
       "da": "Kokossuppe",
       "en": "Coconut soup"
     },
+    "main": "meatless",
     "source": "HelloFresh",
+    "url": "https://www.hellofresh.dk/recipes/kokossuppe-61a77d951fbf0e7afe6f8029",
     "ingredients": {
       "sweet-potato": 450,
       "spring-onion": 1,
@@ -183,7 +199,9 @@
       "da": "Cheeseburger",
       "en": "Cheeseburger"
     },
+    "main": "beef",
     "source": "HelloFresh",
+    "url": "https://www.hellofresh.dk/recipes/cheeseburger-60e82d07f7fc4e66f071ab67",
     "ingredients": {
       "potato": 500,
       "onion": 1,
@@ -204,7 +222,9 @@
       "da": "Sprød cajunkylling",
       "en": "Crispy Cajun chicken"
     },
+    "main": "chicken",
     "source": "HelloFresh",
+    "url": "https://www.hellofresh.dk/recipes/sprod-cajunkylling-60e82d16f7fc4e66f071ab6a",
     "ingredients": {
       "sweet-potato": 450,
       "lime": 1,
@@ -222,6 +242,7 @@
       "da": "Kartoffel-porre-suppe",
       "en": "Potato and leek soup"
     },
+    "main": "pork",
     "source": "HelloFresh",
     "ingredients": {
       "onion": 1,
@@ -239,7 +260,9 @@
       "da": "Stegte ris med kylling",
       "en": "Chicken fried rice"
     },
+    "main": "chicken",
     "source": "Mummum.dk",
+    "url": "https://mummum.dk/stegte-ris-med-kylling/",
     "ingredients": {
       "rice": 240,
       "chicken-breast": 800,
@@ -257,7 +280,9 @@
       "da": "Karbonader med stuvede ærter og gulerødder",
       "en": "Pork patties with creamed peas and carrots"
     },
+    "main": "pork",
     "source": "Mummum.dk",
+    "url": "https://mummum.dk/karbonader-med-stuvede-aerter-og-gulerodder/",
     "ingredients": {
       "minced-pork": 500,
       "breadcrumbs": 140,
@@ -276,7 +301,9 @@
       "da": "Mørbrad à la crème med bacon",
       "en": "Creamy pork tenderloin with bacon"
     },
+    "main": "pork",
     "source": "Mummum.dk",
+    "url": "https://mummum.dk/moerbrad-ala-creme-med-bacon/",
     "ingredients": {
       "onion": 1,
       "mushrooms": 150,
@@ -294,6 +321,7 @@
       "da": "Spaghetti med kødsovs",
       "en": "Spaghetti with meat sauce"
     },
+    "main": "beef",
     "ingredients": {
       "minced-beef": 500,
       "cocktail-sausages": 1,
@@ -309,7 +337,9 @@
       "da": "Moussaka med kartofler og oksekød",
       "en": "Moussaka with potatoes and beef"
     },
+    "main": "beef",
     "source": "Mummum.dk",
+    "url": "https://mummum.dk/moussaka-med-kartofler-og-oksekoed/",
     "ingredients": {
       "onion": 1,
       "garlic": 4,
@@ -339,7 +369,9 @@
       "da": "Græsk kylling med bulgur og bagte grøntsager",
       "en": "Greek chicken with bulgur and roast vegetables"
     },
+    "main": "chicken",
     "source": "Mummum.dk",
+    "url": "https://mummum.dk/graesk-kylling-med-bulgur-og-bagte-groentsager/",
     "ingredients": {
       "chicken-breast": 800,
       "oregano": 20,
@@ -359,7 +391,9 @@
       "da": "Wok med kylling",
       "en": "Chicken wok"
     },
+    "main": "chicken",
     "source": "Mummum.dk",
+    "url": "https://mummum.dk/wok-med-kylling/",
     "ingredients": {
       "chicken-breast": 500,
       "carrot": 4,
@@ -380,7 +414,9 @@
       "da": "One pot-kylling i karry",
       "en": "One-pot chicken curry"
     },
+    "main": "chicken",
     "source": "Mummum.dk",
+    "url": "https://mummum.dk/one-pot-kylling-i-karry/",
     "ingredients": {
       "chicken-breast": 900,
       "curry-powder": 20,
@@ -397,7 +433,9 @@
       "da": "Lasagne",
       "en": "Lasagne"
     },
+    "main": "beef",
     "source": "Mummum.dk",
+    "url": "https://mummum.dk/lasagne/",
     "ingredients": {
       "onion": 1,
       "garlic": 3,
@@ -423,7 +461,9 @@
       "da": "Svensk pølseret",
       "en": "Swedish sausage stew"
     },
+    "main": "pork",
     "source": "Mummum.dk",
+    "url": "https://mummum.dk/svensk-poelseret/",
     "ingredients": {
       "potato": 1000,
       "sausages": 8,
@@ -442,7 +482,9 @@
       "da": "Kylling i svampesauce med rodfrugtsmos",
       "en": "Chicken in mushroom sauce with root mash"
     },
+    "main": "chicken",
     "source": "Mummum.dk",
+    "url": "https://mummum.dk/kylling-i-svampesauce-med-rodfrugtmos/",
     "ingredients": {
       "chicken-breast": 500,
       "garlic": 4,
@@ -463,7 +505,9 @@
       "da": "Penne i peberfrugtsauce med kylling",
       "en": "Penne in pepper sauce with chicken"
     },
+    "main": "chicken",
     "source": "Mummum.dk",
+    "url": "https://mummum.dk/penne-i-peberfrugtsauce-med-kylling/",
     "ingredients": {
       "carrot": 3,
       "chopped-tomatoes": 1,
@@ -481,7 +525,9 @@
       "da": "Burger med crispy chicken og chilimayo",
       "en": "Crispy chicken burger with chilli mayo"
     },
+    "main": "chicken",
     "source": "Mummum.dk",
+    "url": "https://mummum.dk/burger-med-crispy-chicken-og-chilimayo/",
     "ingredients": {
       "chicken-breast": 600,
       "flour": 50,
@@ -502,7 +548,9 @@
       "da": "Vegetarisk tærte med kartofler og soltørrede tomater",
       "en": "Vegetarian tart with potatoes and sun-dried tomatoes"
     },
+    "main": "meatless",
     "source": "Mummum.dk",
+    "url": "https://mummum.dk/vegetarisk-taerte-med-kartofler-og-soltoerrede-tomater/",
     "ingredients": {
       "tart-dough": 1,
       "tomato": 1,
@@ -518,7 +566,9 @@
       "da": "Tarteletter med høns i asparges",
       "en": "Tartlets with chicken and asparagus"
     },
+    "main": "chicken",
     "source": "Mummum.dk",
+    "url": "https://mummum.dk/tarteletter-med-hoens-i-asparges/",
     "ingredients": {
       "chicken-breast": 500,
       "tinned-asparagus": 400,
@@ -535,7 +585,9 @@
       "da": "Koteletter i fad",
       "en": "Baked pork chops"
     },
+    "main": "pork",
     "source": "Mummum.dk",
+    "url": "https://mummum.dk/koteletter-i-fad/",
     "ingredients": {
       "pork-chops": 500,
       "onion": 2,

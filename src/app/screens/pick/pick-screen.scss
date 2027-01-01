@@ -14,10 +14,97 @@
   color: var(--kk-color-on-surface-variant);
 }
 
+.ways {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--kk-space-1);
+  margin-bottom: var(--kk-space-6);
+  padding: var(--kk-space-1);
+  border-radius: var(--kk-radius-lg);
+  background: var(--kk-color-surface-container);
+
+  button {
+    min-height: 44px;
+    padding: var(--kk-space-1);
+    border: 1px solid transparent;
+    border-radius: var(--kk-radius-md);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: var(--kk-text-label-size);
+    font-weight: var(--kk-text-label-weight);
+    cursor: pointer;
+
+    &[aria-pressed="true"] {
+      border-color: var(--kk-color-outline-variant);
+      background: var(--kk-color-surface);
+    }
+  }
+}
+
+.small {
+  display: block;
+  font-size: var(--kk-text-body-small-size);
+  line-height: var(--kk-text-body-small-line-height);
+  font-weight: var(--kk-text-body-small-weight);
+}
+
+.offers {
+  margin: var(--kk-space-4) 0 var(--kk-space-3);
+  display: grid;
+  gap: var(--kk-space-3);
+}
+
+.offer {
+  min-height: 88px;
+  padding: var(--kk-space-4);
+  flex-direction: column;
+  align-items: flex-start;
+  font-size: var(--kk-text-title-small-size);
+  line-height: var(--kk-text-title-small-line-height);
+  font-weight: var(--kk-text-title-small-weight);
+  text-align: left;
+}
+
+.pair {
+  margin: var(--kk-space-4) 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--kk-space-3);
+}
+
+.voters {
+  min-height: 88px;
+  font-size: var(--kk-text-title-small-size);
+}
+
+.card {
+  min-height: 200px;
+  margin: var(--kk-space-4) 0;
+  padding: var(--kk-space-6);
+  border-radius: var(--kk-radius-lg);
+  background: var(--kk-color-secondary-container);
+  display: grid;
+  place-content: center;
+  gap: var(--kk-space-2);
+  font-size: var(--kk-text-headline-size);
+  line-height: var(--kk-text-headline-line-height);
+  font-weight: var(--kk-text-headline-weight);
+  text-align: center;
+}
+
 .recipes {
-  margin-top: var(--kk-space-4);
-  padding-bottom: var(--kk-space-4);
+  margin: var(--kk-space-4) 0;
   border-top: 1px solid var(--kk-color-outline-variant);
+}
+
+.group {
+  margin: var(--kk-space-6) 0 0;
+  padding-bottom: var(--kk-space-2);
+  border-bottom: 1px solid var(--kk-color-outline-variant);
+  font-size: var(--kk-text-title-small-size);
+  line-height: var(--kk-text-title-small-line-height);
+  font-weight: var(--kk-text-title-small-weight);
 }
 
 .recipe {
@@ -28,9 +115,48 @@
   }
 }
 
-.source {
+.note {
   font-size: var(--kk-text-caption-size);
   line-height: var(--kk-text-caption-line-height);
   font-weight: var(--kk-text-caption-weight);
   color: var(--kk-color-on-surface-variant);
+}
+
+// Scrolls when there are many, so that they never cover the recipes
+.chosen {
+  max-height: 124px;
+  margin-bottom: var(--kk-space-3);
+  overflow-y: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kk-space-2);
+}
+
+.chip {
+  min-height: 44px;
+  padding: var(--kk-space-1) var(--kk-space-3);
+  border: 0;
+  border-radius: var(--kk-radius-md);
+  background: var(--kk-color-secondary-container);
+  color: var(--kk-color-on-surface);
+  font: inherit;
+  font-size: var(--kk-text-body-small-size);
+  line-height: var(--kk-text-body-small-line-height);
+  text-align: left;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kk-space-2);
+  cursor: pointer;
+
+  svg {
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+  }
+
+  &:focus-visible {
+    outline-offset: -2px;
+  }
 }
