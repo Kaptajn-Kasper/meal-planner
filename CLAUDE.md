@@ -11,6 +11,7 @@ repo. Modelled on [map-guesser-game](https://github.com/Kaptajn-Kasper/map-guess
 - `src/app/services/plan.service.ts` — chosen recipes and the combined list; saved in the browser
 - `src/app/services/choose.service.ts` — taking turns and voting on recipes; saved in the browser
 - `src/assets/data/` — recipes and ingredients, bundled into the app
+- `src/icons/` — the app's own icon, in the brand's colours. `favicon.ico` and `apple-touch-icon.png` (no rounded corners) are rendered from `favicon.svg`
 - `src/assets/i18n/` — Danish and English texts, including units and categories
 - `src/styles/controls.scss` — layout, buttons and rows shared by the screens
 - `e2e/` — Playwright regression tests
@@ -24,7 +25,7 @@ repo. Modelled on [map-guesser-game](https://github.com/Kaptajn-Kasper/map-guess
 - The list is copied to Apple Reminders and ticked off there. It must be copied as formatted text (HTML): Reminders makes one big item of plain text. It drops indentation, so category names are in capitals.
 - An ingredient has one unit, used by every recipe, so amounts can be added up.
 - Recipe and ingredient ids are saved in people's browsers: don't rename them.
-- Brand colours, type, spacing, the font, favicons and logo come from `@kaptajn-kasper/brand`, wired up in `angular.json`.
+- Brand colours, type, spacing and the font come from `@kaptajn-kasper/brand`, wired up in `angular.json`.
   Don't copy them into this repo. Upgrade by hand: `npm install` the newer
   [brand-identity release](https://github.com/Kaptajn-Kasper/brand-identity/releases) URL.
 - No requests to other sites: fonts and icons are self-hosted. The e2e tests check this.
