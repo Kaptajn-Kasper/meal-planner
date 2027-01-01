@@ -67,19 +67,28 @@ test('copies the list with one item per line, for Reminders', async ({ page, con
   await page.getByRole('button', { name: 'Se indkøbsliste (1)' }).click();
   await page.getByRole('button', { name: 'Kopiér til Påmindelser' }).click();
   await expect(page.getByText('Kopieret.')).toBeVisible();
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
-    [
-      'Frugt og grønt',
-      'Hvidløg: 3 fed',
-      'Gulerod: 2 stk',
-      'Køl og frost',
-      'Hakket oksekød: 500 g',
-      'Kolonial',
-      'Cocktailpølser: 1 dåse',
-      'Oksebouillon: 10 g',
-      'Spaghetti: 250 g',
-    ].join('\n')
-  );
+  const lines = [
+    'Frugt og grønt',
+    'Hvidløg: 3 fed',
+    'Gulerod: 2 stk',
+    'Køl og frost',
+    'Hakket oksekød: 500 g',
+    'Kolonial',
+    'Cocktailpølser: 1 dåse',
+    'Oksebouillon: 10 g',
+    'Spaghetti: 250 g',
+  ];
+  const copied = await page.evaluate(async () => {
+    const [item] = await navigator.clipboard.read();
+    const read = async (type: string) => (await item.getType(type)).text();
+    const html = new DOMParser().parseFromString(await read('text/html'), 'text/html');
+    return {
+      plain: await read('text/plain'),
+      formatted: [...html.querySelectorAll('ul > li')].map((li) => li.textContent),
+    };
+  });
+  // Reminders makes separate items only from the formatted list
+  expect(copied).toEqual({ plain: lines.join('\n'), formatted: lines });
 
   // The copy is out of date when the portions change
   await page.getByRole('button', { name: /^Spaghetti med kødsovs: 1 gange/ }).click();
