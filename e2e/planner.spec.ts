@@ -68,12 +68,12 @@ test('copies the list with one item per line, for Reminders', async ({ page, con
   await page.getByRole('button', { name: 'Kopiér til Påmindelser' }).click();
   await expect(page.getByText('Kopieret.')).toBeVisible();
   const lines = [
-    'Frugt og grønt',
+    'FRUGT OG GRØNT',
     'Hvidløg: 3 fed',
     'Gulerod: 2 stk',
-    'Køl og frost',
+    'KØL OG FROST',
     'Hakket oksekød: 500 g',
-    'Kolonial',
+    'KOLONIAL',
     'Cocktailpølser: 1 dåse',
     'Oksebouillon: 10 g',
     'Spaghetti: 250 g',

@@ -44,12 +44,15 @@ export class ListScreen {
     this.copyMessage.set(copied ? 'LIST.COPIED' : 'LIST.COPY_FAILED');
   }
 
-  /** Each line becomes an item in Apple Reminders, the category names too. */
+  /**
+   * Each line becomes an item in Apple Reminders, the category names too. Capitals set those
+   * apart, as Reminders drops the indentation when pasting.
+   */
   private lines(): string[] {
     return this.plan
       .sections()
       .flatMap(({ category, items }) => [
-        this.translate.instant(`CATEGORY.${category}`),
+        this.translate.instant(`CATEGORY.${category}`).toLocaleUpperCase(this.language.current()),
         ...items.map((i) => `${i.ingredient.name[this.language.current()]}: ${this.amount(i)}`),
       ]);
   }
