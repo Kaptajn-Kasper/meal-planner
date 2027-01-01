@@ -5,7 +5,7 @@ Pick the meals you want to cook and get one combined shopping list. In Danish
 
 - 27 recipes. Ingredients shared by several of them are added up to one line
 - Make a double or half portion of each meal
-- Tick items off in the shop, and share or copy what is left
+- Copy the list into Apple Reminders, where each line becomes an item to tick off
 - The plan is saved in the browser. There are no accounts and no server
 
 It is a rewrite of [Madplanlaegger](https://github.com/Rosenkrands/Madplanlaegger).

@@ -1,4 +1,5 @@
 {
+  "NEW_WEEK": "Start new week",
   "PICK": {
     "TITLE": "What's for dinner?",
     "TAGLINE": "Pick meals. Get one shopping list.",
@@ -10,15 +11,12 @@
   "LIST": {
     "TITLE": "Shopping",
     "BACK": "Meals",
-    "REMAINING": "{{n}} left",
-    "DONE": "All done!",
     "CHOSEN": "Chosen meals",
     "FACTOR_ARIA": "{{recipe}}: {{n}} times the recipe. Tap to change",
     "FACTOR_HINT": "Tap a meal to make a double or half portion.",
-    "SHARE": "Share the list",
-    "COPIED": "List copied",
-    "COPY_FAILED": "The list could not be copied",
-    "CLEAR": "Start over"
+    "COPY": "Copy for Reminders",
+    "COPIED": "Copied. Paste it into your list in Reminders.",
+    "COPY_FAILED": "The list could not be copied"
   },
   "CATEGORY": {
     "produce": "Fruit and vegetables",

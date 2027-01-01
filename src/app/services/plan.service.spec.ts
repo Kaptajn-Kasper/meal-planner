@@ -38,39 +38,15 @@ describe('PlanService', () => {
     expect(amounts).toEqual([6, 1.5, 3]);
   });
 
-  it('unticks an ingredient when more is needed, not when less is', () => {
-    const plan = create();
-    plan.toggleRecipe('lasagne');
-    plan.toggleRecipe('moussaka');
-    plan.toggleBought(item(plan, 'garlic'));
-    expect(plan.isBought(item(plan, 'garlic'))).toBe(true);
-
-    plan.toggleRecipe('lasagne');
-    expect(plan.isBought(item(plan, 'garlic'))).toBe(true);
-    plan.cycleFactor('moussaka');
-    expect(plan.isBought(item(plan, 'garlic'))).toBe(false);
-  });
-
-  it('counts what is left to buy', () => {
-    const plan = create();
-    plan.toggleRecipe('spaghetti-meat-sauce'); // 6 ingredients
-    plan.toggleBought(item(plan, 'garlic'));
-    expect(plan.remaining()).toBe(5);
-    plan.toggleBought(item(plan, 'garlic'));
-    expect(plan.remaining()).toBe(6);
-  });
-
   it('remembers the plan until it is cleared', () => {
     const plan = create();
     plan.toggleRecipe('lasagne');
     plan.cycleFactor('lasagne');
-    plan.toggleBought(item(plan, 'garlic'));
     plan.show('list');
 
     const restored = create();
     expect(restored.screenState()).toBe('list');
     expect(restored.chosen().map((c) => [c.recipe.id, c.factor])).toEqual([['lasagne', 2]]);
-    expect(restored.isBought(item(restored, 'garlic'))).toBe(true);
 
     restored.clear();
     expect(create().chosen()).toEqual([]);

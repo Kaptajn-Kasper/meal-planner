@@ -1,9 +1,9 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ShoppingItem } from '../../models/meal.model';
+import { ClipboardService } from '../../services/clipboard.service';
 import { LanguageService } from '../../services/language.service';
 import { PlanService } from '../../services/plan.service';
-import { ShareService } from '../../services/share.service';
 
 @Component({
   selector: 'app-list-screen',
@@ -15,10 +15,10 @@ export class ListScreen {
   readonly plan = inject(PlanService);
   readonly language = inject(LanguageService);
   private readonly translate = inject(TranslateService);
-  private readonly shareService = inject(ShareService);
+  private readonly clipboard = inject(ClipboardService);
 
-  /** Translation key of the message about the last share, if there is one to show. */
-  readonly shareMessage = signal('');
+  /** Translation key of the message about the last copy, if there is one to show. */
+  readonly copyMessage = signal('');
 
   private readonly numbers = computed(
     () => new Intl.NumberFormat(this.language.current(), { maximumFractionDigits: 2 })
@@ -34,25 +34,27 @@ export class ListScreen {
     return this.numbers().format(factor);
   }
 
-  async share(): Promise<void> {
-    const result = await this.shareService.share(this.asText());
-    this.shareMessage.set(
-      result === 'copied' ? 'LIST.COPIED' : result === 'failed' ? 'LIST.COPY_FAILED' : ''
-    );
+  changeFactor(recipeId: string): void {
+    this.plan.cycleFactor(recipeId);
+    this.copyMessage.set(''); // What was copied is out of date
   }
 
-  /** What is left to buy, as plain text for a message or a notes app. */
+  async copy(): Promise<void> {
+    const copied = await this.clipboard.copy(this.asText());
+    this.copyMessage.set(copied ? 'LIST.COPIED' : 'LIST.COPY_FAILED');
+  }
+
+  /**
+   * Apple Reminders makes one item per line when this is pasted, so a line holds nothing
+   * but the item: no bullets and no blank lines.
+   */
   private asText(): string {
     return this.plan
       .sections()
-      .map(({ category, items }) => ({ category, items: items.filter((i) => !this.plan.isBought(i)) }))
-      .filter(({ items }) => items.length > 0)
-      .map(({ category, items }) =>
-        [
-          this.translate.instant(`CATEGORY.${category}`),
-          ...items.map((i) => `- ${i.ingredient.name[this.language.current()]}: ${this.amount(i)}`),
-        ].join('\n')
-      )
-      .join('\n\n');
+      .flatMap(({ category, items }) => [
+        this.translate.instant(`CATEGORY.${category}`),
+        ...items.map((i) => `${i.ingredient.name[this.language.current()]}: ${this.amount(i)}`),
+      ])
+      .join('\n');
   }
 }

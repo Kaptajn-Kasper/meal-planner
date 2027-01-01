@@ -2,6 +2,11 @@
   <div class="inset">
     <div class="top-row">
       <img src="assets/brand/icon-primary-dark.svg" alt="Kaptajn Kasper" class="logo" />
+      @if (plan.chosen().length > 0) {
+      <button type="button" class="button new-week" (click)="plan.clear()">
+        {{ 'NEW_WEEK' | translate }}
+      </button>
+      }
       <button
         type="button"
         class="button"

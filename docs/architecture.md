@@ -29,18 +29,18 @@ almost no logic.
 
 | Part | What it does |
 |---|---|
-| `PlanService` | Knows the chosen recipes, adds up the list and remembers what is ticked off |
+| `PlanService` | Knows the chosen recipes, adds up the list and remembers the plan |
 | `LanguageService` | Danish or English |
-| `ShareService` | Opens the phone's share menu, or copies the list where there is none |
+| `ClipboardService` | Copies the list |
 | `StorageService` | Saves to the browser |
 | Recipe data | Two JSON files, built into the app |
 
 - **Adding up works because each ingredient has one unit**, set in `ingredients.json`.
   Recipes only give an amount.
-- **A ticked item stores how much was bought.** If the plan changes and more is needed,
-  the item is unticked again.
-- **The plan stays on the device.** It doesn't follow you to another phone. The share
-  button sends the list as text, not as something two people can tick off together.
+- **The app's job ends when the list is copied.** It is pasted into a shared list in Apple
+  Reminders, which makes one item per line. Checking the cupboards, adding other groceries
+  and ticking off happen there, so the app has none of it.
+- **The plan stays on the device.** It doesn't follow you to another phone.
 
 The first recipes were converted from the spreadsheet in the original
 [Madplanlaegger](https://github.com/Rosenkrands/Madplanlaegger). The JSON files are now

@@ -1,4 +1,5 @@
 {
+  "NEW_WEEK": "Start ny uge",
   "PICK": {
     "TITLE": "Hvad skal vi spise?",
     "TAGLINE": "Vælg retter. Få én samlet indkøbsliste.",
@@ -10,15 +11,12 @@
   "LIST": {
     "TITLE": "Indkøb",
     "BACK": "Retter",
-    "REMAINING": "{{n}} mangler",
-    "DONE": "Alt er købt!",
     "CHOSEN": "Valgte retter",
     "FACTOR_ARIA": "{{recipe}}: {{n}} gange opskriften. Tryk for at ændre",
     "FACTOR_HINT": "Tryk på en ret for at lave dobbelt eller halv portion.",
-    "SHARE": "Del listen",
-    "COPIED": "Listen er kopieret",
-    "COPY_FAILED": "Listen kunne ikke kopieres",
-    "CLEAR": "Start forfra"
+    "COPY": "Kopiér til Påmindelser",
+    "COPIED": "Kopieret. Indsæt under “Fra madplan”.",
+    "COPY_FAILED": "Listen kunne ikke kopieres"
   },
   "CATEGORY": {
     "produce": "Frugt og grønt",
