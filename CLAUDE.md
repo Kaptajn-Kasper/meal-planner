@@ -11,7 +11,6 @@ repo. Modelled on [map-guesser-game](https://github.com/Kaptajn-Kasper/map-guess
 - `src/app/services/plan.service.ts` — chosen recipes, the combined list, ticked items; saved in the browser
 - `src/assets/data/` — recipes and ingredients, bundled into the app
 - `src/assets/i18n/` — Danish and English texts, including units and categories
-- `src/styles/brand.css` — brand colours (light and dark), type, spacing and radii, to be replaced by `@kaptajn-kasper/brand` once it has a release
 - `src/styles/controls.scss` — layout, buttons and checkboxes shared by the screens
 - `e2e/` — Playwright regression tests
 - `Dockerfile` — multi-stage build: Node build, then `nginx-unprivileged` serving on port 8080
@@ -23,6 +22,9 @@ repo. Modelled on [map-guesser-game](https://github.com/Kaptajn-Kasper/map-guess
 - Neutral look, not the game's: colours only through the `--kk-color-*` role tokens, so dark mode (follows the system) works. No shadows.
 - An ingredient has one unit, used by every recipe, so amounts can be added up.
 - Recipe and ingredient ids are saved in people's browsers: don't rename them.
+- Brand colours, type, spacing, the font, favicons and logo come from `@kaptajn-kasper/brand`, wired up in `angular.json`.
+  Don't copy them into this repo. Upgrade by hand: `npm install` the newer
+  [brand-identity release](https://github.com/Kaptajn-Kasper/brand-identity/releases) URL.
 - No requests to other sites: fonts and icons are self-hosted. The e2e tests check this.
 
 ## Deployment
