@@ -6,17 +6,49 @@
     "RECIPES": "Recipes",
     "FAMILY": "Family",
     "SEE_LIST": "See shopping list ({{n}})",
-    "NONE": "Pick a meal"
+    "NONE": "Pick a meal",
+    "WAYS": "Way to choose",
+    "WAY": {
+      "turns": "Take turns",
+      "vote": "Vote",
+      "list": "List"
+    },
+    "CHOSEN": "This week's meals",
+    "REMOVE": "Remove {{recipe}}"
+  },
+  "TURNS": {
+    "TITLE": "Whose turn is it?",
+    "TAGLINE": "Pass the phone around. Whoever has it picks one meal.",
+    "OTHERS": "Show three others"
+  },
+  "VOTE": {
+    "TITLE": "How many are voting?",
+    "TAGLINE": "Everyone says yes or no to the same meals. Then you see what most of you want.",
+    "PERSON": "Person {{n}} of {{total}}",
+    "QUESTION": "Meal {{n}} of {{total}}. Would you like it this week?",
+    "YES": "Yes",
+    "NO": "No",
+    "RESULT": "This is what you want",
+    "RESULT_TAGLINE": "Most votes first. Tap the ones you want.",
+    "COUNT": "{{n}} of {{total}}",
+    "AGAIN": "Vote on other meals"
   },
   "LIST": {
     "TITLE": "Shopping",
     "BACK": "Meals",
     "CHOSEN": "Chosen meals",
     "FACTOR_ARIA": "{{recipe}}: {{n}} times the recipe. Tap to change",
-    "FACTOR_HINT": "Tap a meal to make a double or half portion.",
+    "FACTOR_HINT": "Tap ×1 to make a double or half portion. Tap a meal to see the recipe.",
     "COPY": "Copy for Reminders",
     "COPIED": "Copied. Paste it into your list in Reminders.",
-    "COPY_FAILED": "The list could not be copied"
+    "COPY_FAILED": "The list could not be copied",
+    "RECIPES": "Meals"
+  },
+  "MAIN": {
+    "chicken": "Chicken",
+    "beef": "Beef",
+    "pork": "Pork",
+    "meatless": "Meatless"
   },
   "CATEGORY": {
     "produce": "Fruit and vegetables",

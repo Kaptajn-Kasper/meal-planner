@@ -23,9 +23,11 @@ const test = base.extend<{ app: void }>({
 });
 
 const recipe = (page: Page, name: string) => page.getByRole('button', { name: new RegExp(`^${name}`) });
+const allRecipes = (page: Page) => page.getByRole('button', { name: 'Liste', exact: true }).click();
 const line = (page: Page, text: string) => page.getByRole('listitem').filter({ hasText: text });
 
 test('combines the chosen recipes into one shopping list', async ({ page }) => {
+  await allRecipes(page);
   await expect(page.getByRole('button', { name: 'Vælg en ret' })).toBeDisabled();
   await recipe(page, 'Lasagne').click();
   await recipe(page, 'Moussaka').click();
@@ -46,6 +48,7 @@ test('combines the chosen recipes into one shopping list', async ({ page }) => {
 });
 
 test('keeps the plan after a reload, until a new week starts', async ({ page }) => {
+  await allRecipes(page);
   const newWeek = page.getByRole('button', { name: 'Start ny uge' });
   await expect(newWeek).toHaveCount(0);
   await recipe(page, 'Spaghetti med kødsovs').click();
@@ -62,12 +65,15 @@ test('keeps the plan after a reload, until a new week starts', async ({ page }) 
 });
 
 test('copies the list with one item per line, for Reminders', async ({ page, context }) => {
+  await allRecipes(page);
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await recipe(page, 'Spaghetti med kødsovs').click();
   await page.getByRole('button', { name: 'Se indkøbsliste (1)' }).click();
   await page.getByRole('button', { name: 'Kopiér til Påmindelser' }).click();
   await expect(page.getByText('Kopieret.')).toBeVisible();
   const lines = [
+    'RETTER',
+    'Spaghetti med kødsovs',
     'FRUGT OG GRØNT',
     'Hvidløg: 3 fed',
     'Gulerod: 2 stk',
@@ -90,12 +96,56 @@ test('copies the list with one item per line, for Reminders', async ({ page, con
   // Reminders makes separate items only from the formatted list
   expect(copied).toEqual({ plain: lines.join('\n'), formatted: lines });
 
+  // With a link where the recipe is on the web
+  await page.getByRole('button', { name: 'Retter', exact: true }).click();
+  await recipe(page, 'Lasagne').click();
+  await page.getByRole('button', { name: 'Se indkøbsliste (2)' }).click();
+  await expect(page.getByRole('link', { name: 'Lasagne' })).toHaveAttribute('href', 'https://mummum.dk/lasagne/');
+  await page.getByRole('button', { name: 'Kopiér til Påmindelser' }).click();
+  await expect(page.getByText('Kopieret.')).toBeVisible();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('\nLasagne https://mummum.dk/lasagne/\n');
+
   // The copy is out of date when the portions change
   await page.getByRole('button', { name: /^Spaghetti med kødsovs: 1 gange/ }).click();
   await expect(page.getByText('Kopieret.')).toHaveCount(0);
 });
 
+test('lets people take turns to pick one of three recipes', async ({ page }) => {
+  const offers = page.getByRole('button', { name: /(Kylling|Oksekød|Svinekød|Uden kød)$/ });
+  await expect(page.getByRole('heading', { name: 'Hvem vælger nu?' })).toBeVisible();
+  await expect(offers).toHaveCount(3);
+  const before = await offers.allTextContents();
+  await page.getByRole('button', { name: 'Vis tre andre' }).click();
+  for (const offer of before) await expect(offers.filter({ hasText: offer.trim() })).toHaveCount(0);
+  await expect(offers).toHaveCount(3);
+
+  await offers.first().click();
+  await expect(page.getByRole('button', { name: 'Se indkøbsliste (1)' })).toBeEnabled();
+  await offers.first().click();
+  await page.getByRole('button', { name: /^Fjern / }).first().click();
+  await expect(page.getByRole('button', { name: 'Se indkøbsliste (1)' })).toBeEnabled();
+});
+
+test('lets people vote and pick what most of them want', async ({ page }) => {
+  await page.getByRole('button', { name: 'Stem', exact: true }).click();
+  await page.getByRole('button', { name: '2', exact: true }).click();
+  for (const person of [1, 2]) {
+    await expect(page.getByRole('heading', { name: `Person ${person} af 2` })).toBeVisible();
+    for (let n = 1; n <= 8; n++) {
+      await expect(page.getByText(`Ret ${n} af 8`)).toBeVisible();
+      await page.getByRole('button', { name: n === 5 ? 'Ja' : 'Nej', exact: true }).click();
+    }
+  }
+  await expect(page.getByRole('heading', { name: 'Det har I lyst til' })).toBeVisible();
+  const results = page.getByRole('group', { name: 'Opskrifter' }).getByRole('button');
+  await expect(results).toHaveCount(8);
+  await expect(results.first()).toHaveText(/2 af 2/);
+  await results.first().click();
+  await expect(page.getByRole('button', { name: 'Se indkøbsliste (1)' })).toBeEnabled();
+});
+
 test('switches to English and remembers it', async ({ page }) => {
+  await allRecipes(page);
   await recipe(page, 'Kokossuppe').click();
   await page.getByRole('button', { name: /^Sprog: dansk/ }).click();
   await page.reload();

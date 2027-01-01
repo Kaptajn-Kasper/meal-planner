@@ -7,7 +7,7 @@
         </svg>
         {{ 'LIST.BACK' | translate }}
       </button>
-      <button type="button" class="button" (click)="plan.clear()">
+      <button type="button" class="button" (click)="choose.startWeek()">
         {{ 'NEW_WEEK' | translate }}
       </button>
     </div>
@@ -16,15 +16,21 @@
 
     <div class="chosen" role="group" [attr.aria-label]="'LIST.CHOSEN' | translate">
       @for (c of plan.chosen(); track c.recipe.id) {
-      <button
-        type="button"
-        class="portion"
-        (click)="changeFactor(c.recipe.id)"
-        [attr.aria-label]="'LIST.FACTOR_ARIA' | translate: { recipe: c.recipe.name[language.current()], n: factor(c.factor) }"
-      >
+      <div class="portion">
+        @if (c.recipe.url; as url) {
+        <a class="row-name" [href]="url" target="_blank" rel="noopener">{{ c.recipe.name[language.current()] }}</a>
+        } @else {
         <span class="row-name">{{ c.recipe.name[language.current()] }}</span>
-        <span class="factor">×{{ factor(c.factor) }}</span>
-      </button>
+        }
+        <button
+          type="button"
+          class="factor"
+          (click)="changeFactor(c.recipe.id)"
+          [attr.aria-label]="'LIST.FACTOR_ARIA' | translate: { recipe: c.recipe.name[language.current()], n: factor(c.factor) }"
+        >
+          ×{{ factor(c.factor) }}
+        </button>
+      </div>
       }
     </div>
     <p class="hint">{{ 'LIST.FACTOR_HINT' | translate }}</p>

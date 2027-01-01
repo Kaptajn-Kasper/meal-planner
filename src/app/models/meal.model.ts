@@ -10,6 +10,10 @@ export const UNITS = [
 ] as const;
 export type Unit = (typeof UNITS)[number];
 
+/** Main ingredients that recipes are grouped by. */
+export const MAINS = ['chicken', 'beef', 'pork', 'meatless'] as const;
+export type Main = (typeof MAINS)[number];
+
 export interface Ingredient {
   id: string;
   name: LocalizedText;
@@ -22,8 +26,11 @@ export interface Recipe {
   /** Saved in the browser as part of the plan: changing it drops the recipe from people's plans. */
   id: string;
   name: LocalizedText;
+  main: Main;
   /** Where the recipe comes from, if not from the family. */
   source?: string;
+  /** The recipe itself, if it is on the web. */
+  url?: string;
   /** Amount per ingredient id. */
   ingredients: Record<string, number>;
 }

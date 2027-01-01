@@ -6,17 +6,49 @@
     "RECIPES": "Opskrifter",
     "FAMILY": "Familien",
     "SEE_LIST": "Se indkøbsliste ({{n}})",
-    "NONE": "Vælg en ret"
+    "NONE": "Vælg en ret",
+    "WAYS": "Måde at vælge på",
+    "WAY": {
+      "turns": "På skift",
+      "vote": "Stem",
+      "list": "Liste"
+    },
+    "CHOSEN": "Ugens retter",
+    "REMOVE": "Fjern {{recipe}}"
+  },
+  "TURNS": {
+    "TITLE": "Hvem vælger nu?",
+    "TAGLINE": "Giv telefonen videre. Den, der har den, vælger én ret.",
+    "OTHERS": "Vis tre andre"
+  },
+  "VOTE": {
+    "TITLE": "Hvor mange stemmer?",
+    "TAGLINE": "Alle siger ja eller nej til de samme retter. Bagefter ser I, hvad flest har lyst til.",
+    "PERSON": "Person {{n}} af {{total}}",
+    "QUESTION": "Ret {{n}} af {{total}}. Har du lyst til den i denne uge?",
+    "YES": "Ja",
+    "NO": "Nej",
+    "RESULT": "Det har I lyst til",
+    "RESULT_TAGLINE": "Flest stemmer øverst. Tryk på dem, I vil have.",
+    "COUNT": "{{n}} af {{total}}",
+    "AGAIN": "Stem om andre retter"
   },
   "LIST": {
     "TITLE": "Indkøb",
     "BACK": "Retter",
     "CHOSEN": "Valgte retter",
     "FACTOR_ARIA": "{{recipe}}: {{n}} gange opskriften. Tryk for at ændre",
-    "FACTOR_HINT": "Tryk på en ret for at lave dobbelt eller halv portion.",
+    "FACTOR_HINT": "Tryk på ×1 for at lave dobbelt eller halv portion. Tryk på en ret for at se opskriften.",
     "COPY": "Kopiér til Påmindelser",
     "COPIED": "Kopieret. Indsæt under “Fra madplan”.",
-    "COPY_FAILED": "Listen kunne ikke kopieres"
+    "COPY_FAILED": "Listen kunne ikke kopieres",
+    "RECIPES": "Retter"
+  },
+  "MAIN": {
+    "chicken": "Kylling",
+    "beef": "Oksekød",
+    "pork": "Svinekød",
+    "meatless": "Uden kød"
   },
   "CATEGORY": {
     "produce": "Frugt og grønt",

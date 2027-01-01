@@ -4,8 +4,10 @@ Pick the meals you want to cook and get one combined shopping list. In Danish
 (as *Madplanlægger*) and English.
 
 - 27 recipes. Ingredients shared by several of them are added up to one line
+- Choose together: take turns, vote, or pick from the whole list
 - Make a double or half portion of each meal
-- Copy the list into Apple Reminders, where each line becomes an item to tick off
+- Copy the list into Apple Reminders, where each line becomes an item to tick off,
+  with links to the recipes at the top
 - The plan is saved in the browser. There are no accounts and no server
 
 It is a rewrite of [Madplanlaegger](https://github.com/Rosenkrands/Madplanlaegger).
@@ -35,10 +37,15 @@ Add it to [`src/assets/data/recipes.json`](src/assets/data/recipes.json):
 {
   "id": "coconut-soup",
   "name": { "da": "Kokossuppe", "en": "Coconut soup" },
+  "main": "meatless",
   "source": "HelloFresh",
+  "url": "https://www.hellofresh.dk/recipes/kokossuppe-61a77d951fbf0e7afe6f8029",
   "ingredients": { "sweet-potato": 450, "lime": 1 }
 }
 ```
+
+`main` is `chicken`, `beef`, `pork` or `meatless`. Leave out `source` for the family's own
+recipes, and `url` if the recipe isn't on the web.
 
 The keys under `ingredients` are ids from
 [`ingredients.json`](src/assets/data/ingredients.json), which decides the unit and the

@@ -1,6 +1,7 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ShoppingItem } from '../../models/meal.model';
+import { ChooseService } from '../../services/choose.service';
 import { ClipboardService } from '../../services/clipboard.service';
 import { LanguageService } from '../../services/language.service';
 import { PlanService } from '../../services/plan.service';
@@ -13,6 +14,7 @@ import { PlanService } from '../../services/plan.service';
 })
 export class ListScreen {
   readonly plan = inject(PlanService);
+  readonly choose = inject(ChooseService);
   readonly language = inject(LanguageService);
   private readonly translate = inject(TranslateService);
   private readonly clipboard = inject(ClipboardService);
@@ -45,15 +47,21 @@ export class ListScreen {
   }
 
   /**
-   * Each line becomes an item in Apple Reminders, the category names too. Capitals set those
+   * Each line becomes an item in Apple Reminders, the headings too; it makes addresses tappable. Capitals set those
    * apart, as Reminders drops the indentation when pasting.
    */
   private lines(): string[] {
-    return this.plan
-      .sections()
-      .flatMap(({ category, items }) => [
-        this.translate.instant(`CATEGORY.${category}`).toLocaleUpperCase(this.language.current()),
-        ...items.map((i) => `${i.ingredient.name[this.language.current()]}: ${this.amount(i)}`),
-      ]);
+    const language = this.language.current();
+    const heading = (key: string) => this.translate.instant(key).toLocaleUpperCase(language);
+    return [
+      heading('LIST.RECIPES'),
+      ...this.plan.chosen().map(({ recipe }) => [recipe.name[language], recipe.url].filter(Boolean).join(' ')),
+      ...this.plan
+        .sections()
+        .flatMap(({ category, items }) => [
+          heading(`CATEGORY.${category}`),
+          ...items.map((i) => `${i.ingredient.name[language]}: ${this.amount(i)}`),
+        ]),
+    ];
   }
 }

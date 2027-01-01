@@ -1,0 +1,150 @@
+import { Injectable, computed, inject, signal } from '@angular/core';
+import { RECIPES } from '../data/recipes';
+import { MAINS, Recipe } from '../models/meal.model';
+import { PlanService } from './plan.service';
+import { StorageService } from './storage.service';
+
+const CHOOSE_KEY = 'meal-planner-choose';
+const OFFERS = 3;
+const BALLOT_PER_MAIN = 2;
+
+export const WAYS = ['turns', 'vote', 'list'] as const;
+export type Way = (typeof WAYS)[number];
+
+interface Choosing {
+  way: Way;
+  /** Recipe ids offered to the person whose turn it is. */
+  offers: string[];
+  /** Recipe ids that have been offered lately, so that others come first. */
+  offered: string[];
+  /** 0 until the vote starts. */
+  voters: number;
+  /** Recipe ids everybody votes on, in order. */
+  ballot: string[];
+  /** One answer per vote: the first voter's whole ballot, then the next voter's. */
+  answers: boolean[];
+}
+
+const NO_VOTE = { voters: 0, ballot: [], answers: [] };
+const START: Choosing = { way: 'turns', offers: [], offered: [], ...NO_VOTE };
+
+const byId = new Map(RECIPES.map((r) => [r.id, r]));
+
+function shuffle<T>(items: readonly T[]): T[] {
+  return items
+    .map((item) => ({ item, order: Math.random() }))
+    .sort((a, b) => a.order - b.order)
+    .map(({ item }) => item);
+}
+
+/** Three ways for a family to agree on the recipes of the week. Remembered between visits. */
+@Injectable({ providedIn: 'root' })
+export class ChooseService {
+  private readonly storage = inject(StorageService);
+  private readonly plan = inject(PlanService);
+  private readonly state = signal<Choosing>(this.load());
+
+  readonly way = computed(() => this.state().way);
+  readonly offers = computed(() => this.state().offers.map((id) => byId.get(id)!));
+  readonly voters = computed(() => this.state().voters);
+  readonly ballotSize = computed(() => this.state().ballot.length);
+  /** What is being voted on now, or nothing when everybody has voted. */
+  readonly vote = computed(() => {
+    const { voters, ballot, answers } = this.state();
+    if (answers.length >= voters * ballot.length) return undefined;
+    const index = answers.length % ballot.length;
+    return {
+      recipe: byId.get(ballot[index])!,
+      number: index + 1,
+      voter: Math.floor(answers.length / ballot.length) + 1,
+    };
+  });
+  /** The recipes voted on, the most wanted first. */
+  readonly results = computed(() => {
+    const { ballot, answers } = this.state();
+    return ballot
+      .map((id, index) => ({
+        recipe: byId.get(id)!,
+        yes: answers.filter((yes, i) => yes && i % ballot.length === index).length,
+      }))
+      .sort((a, b) => b.yes - a.yes);
+  });
+
+  constructor() {
+    if (this.offers().length === 0) this.offerOthers();
+  }
+
+  show(way: Way): void {
+    this.update({ way });
+  }
+
+  toggle(recipeId: string): void {
+    this.plan.toggleRecipe(recipeId);
+    if (this.state().offers.includes(recipeId)) this.offerOthers();
+  }
+
+  /** Offers recipes with different main ingredients, those not offered lately first. */
+  offerOthers(): void {
+    const { offers, offered } = this.state();
+    const open = RECIPES.filter((r) => !this.plan.isChosen(r.id));
+    let seen = offered;
+    let pool = open.filter((r) => !seen.includes(r.id));
+    if (new Set(pool.map((r) => r.main)).size < OFFERS) {
+      seen = [];
+      pool = open.filter((r) => !offers.includes(r.id));
+    }
+    const next = this.draw(pool, 1).slice(0, OFFERS);
+    this.update({ offers: next, offered: [...seen, ...next] });
+  }
+
+  startVote(voters: number): void {
+    const open = RECIPES.filter((r) => !this.plan.isChosen(r.id));
+    this.update({ voters, ballot: this.draw(open, BALLOT_PER_MAIN), answers: [] });
+  }
+
+  answer(yes: boolean): void {
+    this.update({ answers: [...this.state().answers, yes] });
+  }
+
+  clearVote(): void {
+    this.update(NO_VOTE);
+  }
+
+  startWeek(): void {
+    this.plan.clear();
+    this.update({ ...NO_VOTE, offered: [] });
+    this.offerOthers();
+  }
+
+  /** Ids of random recipes, up to `perMain` for each main ingredient. */
+  private draw(pool: Recipe[], perMain: number): string[] {
+    const picked = MAINS.flatMap((main) =>
+      shuffle(pool.filter((r) => r.main === main)).slice(0, perMain)
+    );
+    return shuffle(picked).map((r) => r.id);
+  }
+
+  private update(change: Partial<Choosing>): void {
+    this.state.update((state) => ({ ...state, ...change }));
+    this.storage.write(CHOOSE_KEY, JSON.stringify(this.state()));
+  }
+
+  /** Starts over, except for the way to choose, if anything saved no longer makes sense. */
+  private load(): Choosing {
+    let saved: Partial<Choosing> | null = null;
+    try {
+      saved = JSON.parse(this.storage.read(CHOOSE_KEY) ?? 'null');
+    } catch {
+      // Not ours, or damaged
+    }
+    const way = WAYS.find((w) => w === saved?.way) ?? START.way;
+    const known = (ids: unknown) => Array.isArray(ids) && ids.every((id) => byId.has(id));
+    const valid =
+      known(saved?.offers) &&
+      known(saved?.offered) &&
+      known(saved?.ballot) &&
+      Array.isArray(saved?.answers) &&
+      Number.isInteger(saved?.voters);
+    return valid ? { ...START, ...saved, way } : { ...START, way };
+  }
+}

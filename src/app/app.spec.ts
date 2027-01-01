@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideTranslateService } from '@ngx-translate/core';
 import { App } from './app';
 import { RECIPES } from './data/recipes';
+import { ChooseService } from './services/choose.service';
 
 describe('App', () => {
   beforeEach(() => {
@@ -11,6 +12,7 @@ describe('App', () => {
   });
 
   it('starts with every recipe to pick from and none chosen', () => {
+    TestBed.inject(ChooseService).show('list');
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
     const page = fixture.nativeElement as HTMLElement;
