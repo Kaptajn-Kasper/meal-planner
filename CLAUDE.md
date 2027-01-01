@@ -8,10 +8,10 @@ repo. Modelled on [map-guesser-game](https://github.com/Kaptajn-Kasper/map-guess
 
 - `docs/architecture.md` — how the app is built and hosted, for outsiders; update it when a change makes it wrong
 - `src/app/screens/` — `pick` (choose recipes) and `list` (shopping list); almost no logic
-- `src/app/services/plan.service.ts` — chosen recipes, the combined list, ticked items; saved in the browser
+- `src/app/services/plan.service.ts` — chosen recipes and the combined list; saved in the browser
 - `src/assets/data/` — recipes and ingredients, bundled into the app
 - `src/assets/i18n/` — Danish and English texts, including units and categories
-- `src/styles/controls.scss` — layout, buttons and checkboxes shared by the screens
+- `src/styles/controls.scss` — layout, buttons and rows shared by the screens
 - `e2e/` — Playwright regression tests
 - `Dockerfile` — multi-stage build: Node build, then `nginx-unprivileged` serving on port 8080
 - `.github/workflows/ci.yml` — PR checks; the gate before an automatic prod deploy
@@ -20,6 +20,7 @@ repo. Modelled on [map-guesser-game](https://github.com/Kaptajn-Kasper/map-guess
 ## Conventions
 
 - Neutral look, not the game's: colours only through the `--kk-color-*` role tokens, so dark mode (follows the system) works. No shadows.
+- The list is copied to Apple Reminders and ticked off there. Keep the copied text to one plain line per item.
 - An ingredient has one unit, used by every recipe, so amounts can be added up.
 - Recipe and ingredient ids are saved in people's browsers: don't rename them.
 - Brand colours, type, spacing, the font, favicons and logo come from `@kaptajn-kasper/brand`, wired up in `angular.json`.

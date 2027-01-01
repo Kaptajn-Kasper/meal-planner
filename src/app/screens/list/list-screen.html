@@ -7,9 +7,9 @@
         </svg>
         {{ 'LIST.BACK' | translate }}
       </button>
-      <span class="remaining" role="status">
-        {{ (plan.remaining() > 0 ? 'LIST.REMAINING' : 'LIST.DONE') | translate: { n: plan.remaining() } }}
-      </span>
+      <button type="button" class="button" (click)="plan.clear()">
+        {{ 'NEW_WEEK' | translate }}
+      </button>
     </div>
 
     <h1 class="title">{{ 'LIST.TITLE' | translate }}</h1>
@@ -19,7 +19,7 @@
       <button
         type="button"
         class="portion"
-        (click)="plan.cycleFactor(c.recipe.id)"
+        (click)="changeFactor(c.recipe.id)"
         [attr.aria-label]="'LIST.FACTOR_ARIA' | translate: { recipe: c.recipe.name[language.current()], n: factor(c.factor) }"
       >
         <span class="row-name">{{ c.recipe.name[language.current()] }}</span>
@@ -35,38 +35,19 @@
     <h2 class="inset">{{ 'CATEGORY.' + section.category | translate }}</h2>
     <ul>
       @for (item of section.items; track item.ingredient.id) {
-      <li>
-        <label class="row" [class.bought]="plan.isBought(item)">
-          <input
-            type="checkbox"
-            class="check"
-            [checked]="plan.isBought(item)"
-            (change)="plan.toggleBought(item)"
-          />
-          <span class="row-name">{{ item.ingredient.name[language.current()] }}</span>
-          <span class="amount">{{ amount(item) }}</span>
-        </label>
+      <li class="row">
+        <span class="row-name">{{ item.ingredient.name[language.current()] }}</span>
+        <span class="amount">{{ amount(item) }}</span>
       </li>
       }
     </ul>
   </section>
   }
 
-  <div class="clear inset">
-    <button type="button" class="button button--wide" (click)="plan.clear()">
-      {{ 'LIST.CLEAR' | translate }}
-    </button>
-  </div>
-
   <div class="bottom-bar inset">
-    <p class="share-message" role="status">{{ shareMessage() ? (shareMessage() | translate) : '' }}</p>
-    <button
-      type="button"
-      class="button button--primary"
-      [disabled]="plan.remaining() === 0"
-      (click)="share()"
-    >
-      {{ 'LIST.SHARE' | translate }}
+    <p class="copy-message" role="status">{{ copyMessage() ? (copyMessage() | translate) : '' }}</p>
+    <button type="button" class="button button--primary" (click)="copy()">
+      {{ 'LIST.COPY' | translate }}
     </button>
   </div>
 </main>

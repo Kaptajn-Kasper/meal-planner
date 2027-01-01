@@ -65,10 +65,6 @@
   cursor: pointer;
 }
 
-.button--wide {
-  width: 100%;
-}
-
 .button--primary {
   width: 100%;
   min-height: 48px;
@@ -98,7 +94,7 @@
   }
 }
 
-// ── Rows with a checkbox ────────────────────────────────────
+// ── Rows ────────────────────────────────────
 
 .row {
   width: 100%;
@@ -113,6 +109,9 @@
   display: flex;
   align-items: center;
   gap: var(--kk-space-3);
+}
+
+button.row {
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 
@@ -129,21 +128,17 @@
   overflow-wrap: break-word;
 }
 
-// On a real checkbox, or on a span inside a button with aria-pressed
+// On a span inside a button with aria-pressed
 .check {
-  appearance: none;
   width: 22px;
   height: 22px;
-  margin: 0;
   flex-shrink: 0;
   border: 1.5px solid var(--kk-color-outline);
   border-radius: var(--kk-radius-sm);
   display: grid;
   place-items: center;
-  cursor: pointer;
   forced-color-adjust: none;
 
-  &:checked,
   [aria-pressed="true"] > & {
     border-color: var(--kk-color-primary);
     background: var(--kk-color-primary);

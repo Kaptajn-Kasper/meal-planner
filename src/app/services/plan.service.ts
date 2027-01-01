@@ -12,8 +12,6 @@ interface SavedPlan {
   screen: ScreenState;
   /** How many times each chosen recipe is made, per recipe id. */
   chosen: Record<string, number>;
-  /** Amount in the basket, per ingredient id. */
-  bought: Record<string, number>;
 }
 
 export interface ChosenRecipe {
@@ -54,10 +52,6 @@ export class PlanService {
     })).filter((section) => section.items.length > 0);
   });
 
-  readonly remaining = computed(
-    () => this.sections().flatMap((s) => s.items).filter((i) => !this.isBought(i)).length
-  );
-
   isChosen(recipeId: string): boolean {
     return Object.hasOwn(this.plan().chosen, recipeId);
   }
@@ -73,22 +67,12 @@ export class PlanService {
     this.update({ chosen: { ...chosen, [recipeId]: next } });
   }
 
-  /** Bought means enough for the current plan: needing more later unticks the ingredient. */
-  isBought({ ingredient, amount }: ShoppingItem): boolean {
-    return (this.plan().bought[ingredient.id] ?? 0) >= amount;
-  }
-
-  toggleBought(item: ShoppingItem): void {
-    const amount = this.isBought(item) ? 0 : item.amount;
-    this.update({ bought: { ...this.plan().bought, [item.ingredient.id]: amount } });
-  }
-
   show(screen: ScreenState): void {
     this.update({ screen });
   }
 
   clear(): void {
-    this.update({ screen: 'pick', chosen: {}, bought: {} });
+    this.update({ screen: 'pick', chosen: {} });
   }
 
   private update(change: Partial<SavedPlan>): void {
@@ -107,11 +91,9 @@ export class PlanService {
     const chosen = Object.entries(saved?.chosen ?? {}).filter(
       ([id, factor]) => FACTORS.includes(factor) && RECIPES.some((r) => r.id === id)
     );
-    const bought = Object.entries(saved?.bought ?? {}).filter(([, n]) => typeof n === 'number');
     return {
       screen: saved?.screen === 'list' ? 'list' : 'pick',
       chosen: Object.fromEntries(chosen),
-      bought: Object.fromEntries(bought),
     };
   }
 }

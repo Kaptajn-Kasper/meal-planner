@@ -10,13 +10,6 @@
   }
 }
 
-.remaining {
-  font-size: var(--kk-text-label-size);
-  line-height: var(--kk-text-label-line-height);
-  font-weight: var(--kk-text-label-weight);
-  color: var(--kk-color-on-surface-variant);
-}
-
 .chosen {
   margin-top: var(--kk-space-4);
   padding: var(--kk-space-1) 0;
@@ -61,6 +54,10 @@
 
 section {
   margin-top: var(--kk-space-8);
+
+  &:last-of-type {
+    margin-bottom: var(--kk-space-8);
+  }
 }
 
 h2 {
@@ -85,20 +82,7 @@ ul {
   color: var(--kk-color-on-surface-variant);
 }
 
-.bought {
-  color: var(--kk-color-on-surface-variant);
-
-  .row-name {
-    text-decoration: line-through;
-  }
-}
-
-.clear {
-  padding-top: var(--kk-space-8);
-  padding-bottom: var(--kk-space-8);
-}
-
-.share-message {
+.copy-message {
   margin: 0 0 var(--kk-space-3);
   font-size: var(--kk-text-label-size);
   line-height: var(--kk-text-label-line-height);

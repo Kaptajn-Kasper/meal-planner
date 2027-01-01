@@ -45,45 +45,45 @@ test('combines the chosen recipes into one shopping list', async ({ page }) => {
   await expect(line(page, 'Hvidløg')).toHaveText(/5,5 fed/);
 });
 
-test('keeps the plan and the ticked items after a reload', async ({ page }) => {
+test('keeps the plan after a reload, until a new week starts', async ({ page }) => {
+  const newWeek = page.getByRole('button', { name: 'Start ny uge' });
+  await expect(newWeek).toHaveCount(0);
   await recipe(page, 'Spaghetti med kødsovs').click();
   await page.getByRole('button', { name: 'Se indkøbsliste (1)' }).click();
-  await expect(page.getByText('6 mangler')).toBeVisible();
-  await page.getByRole('checkbox', { name: /^Spaghetti/ }).check();
-  await expect(page.getByText('5 mangler')).toBeVisible();
-
   await page.reload();
-  await expect(page.getByText('5 mangler')).toBeVisible();
-  await expect(page.getByRole('checkbox', { name: /^Spaghetti/ })).toBeChecked();
-  while (await page.getByRole('checkbox', { checked: false }).count()) {
-    await page.getByRole('checkbox', { checked: false }).first().check();
-  }
-  await expect(page.getByText('Alt er købt!')).toBeVisible();
+  await expect(line(page, 'Hakket oksekød')).toBeVisible();
 
-  await page.getByRole('button', { name: 'Start forfra' }).click();
+  await newWeek.click();
   await expect(recipe(page, 'Spaghetti med kødsovs')).toHaveAttribute('aria-pressed', 'false');
+
+  await recipe(page, 'Lasagne').click();
+  await newWeek.click();
+  await expect(recipe(page, 'Lasagne')).toHaveAttribute('aria-pressed', 'false');
 });
 
-test('copies what is left to buy where there is no share menu', async ({ page, context }) => {
+test('copies the list with one item per line, for Reminders', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-  await page.evaluate(() => Object.defineProperty(navigator, 'share', { value: undefined }));
   await recipe(page, 'Spaghetti med kødsovs').click();
   await page.getByRole('button', { name: 'Se indkøbsliste (1)' }).click();
-  await page.getByRole('checkbox', { name: /^Hakket oksekød/ }).check();
-  await page.getByRole('button', { name: 'Del listen' }).click();
-  await expect(page.getByText('Listen er kopieret')).toBeVisible();
+  await page.getByRole('button', { name: 'Kopiér til Påmindelser' }).click();
+  await expect(page.getByText('Kopieret.')).toBeVisible();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
     [
       'Frugt og grønt',
-      '- Hvidløg: 3 fed',
-      '- Gulerod: 2 stk',
-      '',
+      'Hvidløg: 3 fed',
+      'Gulerod: 2 stk',
+      'Køl og frost',
+      'Hakket oksekød: 500 g',
       'Kolonial',
-      '- Cocktailpølser: 1 dåse',
-      '- Oksebouillon: 10 g',
-      '- Spaghetti: 250 g',
+      'Cocktailpølser: 1 dåse',
+      'Oksebouillon: 10 g',
+      'Spaghetti: 250 g',
     ].join('\n')
   );
+
+  // The copy is out of date when the portions change
+  await page.getByRole('button', { name: /^Spaghetti med kødsovs: 1 gange/ }).click();
+  await expect(page.getByText('Kopieret.')).toHaveCount(0);
 });
 
 test('switches to English and remembers it', async ({ page }) => {
