@@ -11,7 +11,7 @@ repo. Modelled on [map-guesser-game](https://github.com/Kaptajn-Kasper/map-guess
 - `src/app/services/plan.service.ts` — chosen recipes and the combined list; saved in the browser
 - `src/app/services/choose.service.ts` — taking turns and voting on recipes; saved in the browser
 - `src/assets/data/` — recipes and ingredients, bundled into the app
-- `src/icons/` — the app's own icon, in the brand's colours. `favicon.ico` and `apple-touch-icon.png` (no rounded corners) are rendered from `favicon.svg`
+- `src/icons/` — the app's own icon. `icon.svg` is the full drawing, also rendered as `apple-touch-icon.png` (no rounded corners); `favicon.svg` is simplified for small sizes, also rendered as `favicon.ico`
 - `src/assets/i18n/` — Danish and English texts, including units and categories
 - `src/styles/controls.scss` — layout, buttons and rows shared by the screens
 - `e2e/` — Playwright regression tests

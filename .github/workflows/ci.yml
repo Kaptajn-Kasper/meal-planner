@@ -46,7 +46,7 @@ jobs:
           # Only files with a hash in their name may be cached without asking
           cache() { curl -fsSI "http://127.0.0.1:8080$1" | tr -d '\r' | sed -n 's/^cache-control: //Ip'; }
           test "$(cache "/$bundle")" = 'public, max-age=31536000, immutable'
-          for path in / /favicon.ico /assets/i18n/da.json /favicon.svg; do
+          for path in / /favicon.ico /assets/i18n/da.json /icon.svg; do
             test "$(cache "$path")" = no-cache
           done
 
