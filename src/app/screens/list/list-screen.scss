@@ -107,7 +107,7 @@ ul {
 
 @media (min-width: 900px) {
   .screen--wide {
-    --above-pane: 140px;
+    --above-pane: 160px;
     grid-template-columns: var(--pane) minmax(0, 1fr);
   }
 

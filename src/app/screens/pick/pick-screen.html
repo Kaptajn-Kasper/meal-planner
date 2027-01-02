@@ -122,6 +122,9 @@
 
   <div class="side-pane">
     <h2 [class.wide-only]="!weekOnPage()">{{ 'PICK.THIS_WEEK' | translate }}</h2>
+    @if (plan.started(); as started) {
+    <p class="started" [class.wide-only]="!weekOnPage()">{{ 'STARTED' | translate: { day: language.day(started) } }}</p>
+    }
     @if (plan.chosen().length > 0) {
     <ul class="meals" [class.wide-only]="!weekOnPage()">
       @for (c of plan.chosen(); track c.recipe.id; let i = $index) {

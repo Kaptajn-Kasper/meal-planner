@@ -33,6 +33,14 @@
   font-weight: var(--kk-text-headline-weight);
 }
 
+// When the week started
+.started {
+  margin: 0;
+  font-size: var(--kk-text-body-small-size);
+  line-height: var(--kk-text-body-small-line-height);
+  color: var(--kk-color-on-surface-variant);
+}
+
 // Stays in view, except in low windows, where it would hide most of the page
 .bottom-bar {
   margin-top: auto;

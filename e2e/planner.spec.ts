@@ -64,6 +64,38 @@ test('keeps the plan after a reload, until a new week starts', async ({ page }) 
   await expect(recipe(page, 'Lasagne')).toHaveAttribute('aria-pressed', 'false');
 });
 
+test('shows which day the week started', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2027-01-02T12:00:00'));
+  await allRecipes(page);
+  await recipe(page, 'Lasagne').click();
+  await page.clock.setFixedTime(new Date('2027-01-09T12:00:00'));
+  await recipe(page, 'Moussaka').click();
+  const started = page.getByText('Startet lørdag 2. januar', { exact: true });
+  await expect(started).toBeHidden(); // The ticks show what is chosen here
+  await page.getByRole('button', { name: 'På skift' }).click();
+  await expect(started).toBeVisible();
+  await page.getByRole('button', { name: 'Se indkøbsliste (2)' }).click();
+  await expect(started).toBeVisible();
+  await page.reload();
+  await expect(started).toBeVisible();
+
+  await page.getByRole('button', { name: 'Start ny uge' }).click();
+  await expect(started).toHaveCount(0);
+  await page.getByRole('button', { name: 'Fortryd' }).click();
+  await page.getByRole('button', { name: /^Sprog: dansk/ }).click();
+  await page.getByRole('button', { name: 'Take turns' }).click();
+  await expect(page.getByText('Started Saturday 2 January', { exact: true })).toBeVisible();
+});
+
+test('opens a plan saved before the week had a day', async ({ page }) => {
+  await page.evaluate(() => {
+    localStorage.setItem('meal-planner-plan', '{"screen":"list","chosen":{"lasagne":2}}');
+  });
+  await page.reload();
+  await expect(line(page, 'Hvidløg')).toHaveText(/6 fed/);
+  await expect(page.getByText(/^Startet/)).toHaveCount(0);
+});
+
 test('copies the list with one item per line, for Reminders', async ({ page, context }) => {
   await allRecipes(page);
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);

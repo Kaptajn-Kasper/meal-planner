@@ -25,6 +25,13 @@ export class LanguageService {
     this.storage.write(LANGUAGE_KEY, next);
   }
 
+  /** Such as “lørdag 2. januar”. */
+  day(time: number): string {
+    const locale = this.current() === 'da' ? 'da' : 'en-GB';
+    const part = (options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(locale, options).format(time);
+    return `${part({ weekday: 'long' })} ${part({ day: 'numeric', month: 'long' })}`;
+  }
+
   private apply(language: Language): void {
     this.translate.use(language);
     document.documentElement.lang = language;

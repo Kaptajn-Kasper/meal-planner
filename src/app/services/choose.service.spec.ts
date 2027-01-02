@@ -120,6 +120,7 @@ describe('ChooseService', () => {
     choose.answer(true);
     const everything = () => [
       plan.factors(),
+      plan.started(),
       choose.offers(),
       choose.results(),
       choose.vote(),
@@ -143,6 +144,20 @@ describe('ChooseService', () => {
       expect(everything()).toEqual(before);
     }
     expect(create().plan.factors()).toEqual({ lasagne: 2 });
+  });
+
+  it('undoes back to the day the week started', () => {
+    const { choose, plan } = create();
+    choose.toggle('lasagne');
+    const started = plan.started()!;
+    vi.spyOn(Date, 'now').mockReturnValue(started + 1e9);
+    for (const change of [() => choose.startWeek(), () => choose.toggle('lasagne')]) {
+      change();
+      expect(plan.started()).toBeUndefined();
+      choose.undo();
+      expect(plan.started()).toBe(started);
+    }
+    vi.restoreAllMocks();
   });
 
   it('stays where you are when undoing, and forgets a change once something else happens', () => {

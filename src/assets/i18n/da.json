@@ -1,5 +1,6 @@
 {
   "NEW_WEEK": "Start ny uge",
+  "STARTED": "Startet {{day}}",
   "REMOVE": "Fjern {{recipe}}",
   "PICK": {
     "TITLE": "Hvad skal vi spise?",

@@ -33,7 +33,7 @@ export interface Change {
   what: 'ADDED' | 'REMOVED' | 'NEW_WEEK' | 'ANSWERED' | 'VOTE_CLEARED' | 'UNDONE';
   recipe?: Recipe;
   /** How everything was, unless it can't be undone. */
-  before?: { factors: Record<string, number>; choosing: Choosing };
+  before?: { factors: Record<string, number>; started?: number; choosing: Choosing };
 }
 
 const NO_VOTE = { voters: 0, ballot: [], answers: [], ready: 1 };
@@ -113,7 +113,7 @@ export class ChooseService {
   undo(): void {
     const before = this.change()?.before;
     if (!before) return;
-    this.plan.choose(before.factors);
+    this.plan.choose(before.factors, before.started);
     this.update({ ...before.choosing, way: this.way() });
     this.change.set({ what: 'UNDONE' });
   }
@@ -180,7 +180,7 @@ export class ChooseService {
     this.change.set({
       what,
       recipe,
-      before: { factors: this.plan.factors(), choosing: this.state() },
+      before: { factors: this.plan.factors(), started: this.plan.started(), choosing: this.state() },
     });
   }
 

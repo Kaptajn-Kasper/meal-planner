@@ -13,6 +13,9 @@
     </div>
 
     <h1 class="title" tabindex="-1">{{ 'LIST.TITLE' | translate }}</h1>
+    @if (plan.started(); as started) {
+    <p class="started">{{ 'STARTED' | translate: { day: language.day(started) } }}</p>
+    }
   </div>
 
   <div class="side-pane">
