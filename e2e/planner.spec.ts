@@ -23,7 +23,7 @@ const test = base.extend<{ app: void }>({
 });
 
 const recipe = (page: Page, name: string) => page.getByRole('button', { name: new RegExp(`^${name}`) });
-const allRecipes = (page: Page) => page.getByRole('button', { name: 'Liste', exact: true }).click();
+const allRecipes = (page: Page) => page.getByRole('button', { name: 'Alle retter', exact: true }).click();
 const line = (page: Page, text: string) => page.getByRole('listitem').filter({ hasText: text });
 
 test('combines the chosen recipes into one shopping list', async ({ page }) => {
@@ -69,7 +69,7 @@ test('copies the list with one item per line, for Reminders', async ({ page, con
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await recipe(page, 'Spaghetti med kødsovs').click();
   await page.getByRole('button', { name: 'Se indkøbsliste (1)' }).click();
-  await page.getByRole('button', { name: 'Kopiér til Påmindelser' }).click();
+  await page.getByRole('button', { name: 'Kopiér listen' }).click();
   await expect(page.getByText('Kopieret.')).toBeVisible();
   const lines = [
     'RETTER',
@@ -101,7 +101,7 @@ test('copies the list with one item per line, for Reminders', async ({ page, con
   await recipe(page, 'Lasagne').click();
   await page.getByRole('button', { name: 'Se indkøbsliste (2)' }).click();
   await expect(page.getByRole('link', { name: 'Lasagne' })).toHaveAttribute('href', 'https://mummum.dk/lasagne/');
-  await page.getByRole('button', { name: 'Kopiér til Påmindelser' }).click();
+  await page.getByRole('button', { name: 'Kopiér listen' }).click();
   await expect(page.getByText('Kopieret.')).toBeVisible();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('\nLasagne https://mummum.dk/lasagne/\n');
 
@@ -112,7 +112,7 @@ test('copies the list with one item per line, for Reminders', async ({ page, con
 
 test('lets people take turns to pick one of three recipes', async ({ page }) => {
   const offers = page.getByRole('button', { name: /(Kylling|Oksekød|Svinekød|Uden kød)$/ });
-  await expect(page.getByRole('heading', { name: 'Hvem vælger nu?' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Vælg én ret' })).toBeVisible();
   await expect(offers).toHaveCount(3);
   const before = await offers.allTextContents();
   await page.getByRole('button', { name: 'Vis tre andre' }).click();

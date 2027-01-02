@@ -12,13 +12,13 @@
     "WAY": {
       "turns": "Take turns",
       "vote": "Vote",
-      "list": "List"
+      "list": "All meals"
     },
     "THIS_WEEK": "This week"
   },
   "TURNS": {
-    "TITLE": "Whose turn is it?",
-    "TAGLINE": "Pass the phone around. Whoever has it picks one meal.",
+    "TITLE": "Pick one meal",
+    "TAGLINE": "Then it's the next person's turn. Your meals become one shopping list.",
     "OTHERS": "Show three others"
   },
   "VOTE": {
@@ -39,8 +39,8 @@
     "CHOSEN": "Chosen meals",
     "FACTOR_ARIA": "{{recipe}}: {{n}} times the recipe. Tap to change",
     "FACTOR_HINT": "Tap ×1 to make a double or half portion. Tap a meal to see the recipe.",
-    "COPY": "Copy for Reminders",
-    "COPIED": "Copied. Paste it into your list in Reminders.",
+    "COPY": "Copy the list",
+    "COPIED": "Copied. Paste it into Reminders or a note.",
     "COPY_FAILED": "The list could not be copied",
     "RECIPES": "Meals"
   },
