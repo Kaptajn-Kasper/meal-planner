@@ -157,6 +157,7 @@ test('lets people vote and pick what most of them want', async ({ page }) => {
   await page.getByRole('button', { name: 'Stem', exact: true }).click();
   await page.getByRole('button', { name: '2', exact: true }).click();
   for (const person of [1, 2]) {
+    if (person === 2) await page.getByRole('button', { name: 'Jeg er klar' }).click();
     await expect(page.getByRole('heading', { name: `Person ${person} af 2` })).toBeVisible();
     for (let n = 1; n <= 8; n++) {
       await expect(page.getByText(`Ret ${n} af 8`)).toBeVisible();
@@ -170,6 +171,40 @@ test('lets people vote and pick what most of them want', async ({ page }) => {
   await results.first().click();
   await expect(page.getByRole('button', { name: 'Se indkøbsliste (1)' })).toBeEnabled();
   await expect(page.getByRole('heading', { name: 'Denne uge' })).toBeVisible();
+});
+
+test('hands the phone over between voters, and can stop a vote', async ({ page }) => {
+  const title = (name: string) => page.getByRole('heading', { level: 1, name });
+  const yes = page.getByRole('button', { name: 'Ja', exact: true });
+  const ready = page.getByRole('button', { name: 'Jeg er klar' });
+  const stop = page.getByRole('button', { name: 'Stop afstemningen' });
+  const undo = page.getByRole('button', { name: 'Fortryd' });
+  await page.getByRole('button', { name: 'Stem', exact: true }).click();
+  await page.getByRole('button', { name: '2', exact: true }).click();
+  for (let n = 1; n < 8; n++) {
+    await expect(page.getByText(`Ret ${n} af 8`)).toBeVisible();
+    await yes.click();
+  }
+
+  // A double tap on the last answer stays at the handover
+  await expect(page.getByText('Ret 8 af 8')).toBeVisible();
+  await yes.dblclick();
+  await expect(title('Giv telefonen til person 2')).toBeFocused();
+  await expect(page.getByText('Person 1 er færdig.')).toBeVisible();
+  await page.reload();
+  await expect(title('Giv telefonen til person 2')).toBeVisible();
+
+  await ready.press('Enter');
+  await expect(title('Person 2 af 2')).toBeFocused();
+  await expect(undo).toHaveCount(0);
+  await page.reload();
+  await expect(page.getByText('Ret 1 af 8')).toBeVisible();
+
+  await stop.press('Enter');
+  await expect(title('Hvor mange stemmer?')).toBeFocused();
+  await expect(page.getByRole('status')).toHaveText('Afstemning ryddet');
+  await undo.click();
+  await expect(title('Person 2 af 2')).toBeVisible();
 });
 
 test('can undo a pick, a new week and a vote', async ({ page }) => {

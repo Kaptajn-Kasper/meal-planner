@@ -31,6 +31,15 @@ export class PickScreen {
     if (this.choose.way() === 'list') return keys('PICK.TITLE', 'PICK.TAGLINE');
     if (total === 0) return keys('VOTE.TITLE', 'VOTE.TAGLINE');
     if (!vote) return keys('VOTE.RESULT', 'VOTE.RESULT_TAGLINE');
+    const next = this.choose.handover();
+    if (next) {
+      return {
+        title: 'VOTE.HANDOVER',
+        titleValues: { n: next },
+        tagline: 'VOTE.DONE',
+        taglineValues: { n: next - 1 },
+      };
+    }
     return {
       title: 'VOTE.PERSON',
       titleValues: { n: vote.voter, total },
@@ -86,7 +95,12 @@ export class PickScreen {
 
   answer(yes: boolean): void {
     this.choose.answer(yes);
-    if (!this.choose.vote()) this.focus('title');
+    if (!this.choose.vote() || this.choose.handover()) this.focus('title');
+  }
+
+  takeOver(): void {
+    this.choose.takeOver();
+    this.focus('title');
   }
 
   clearVote(): void {

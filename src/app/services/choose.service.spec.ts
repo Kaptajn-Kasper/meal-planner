@@ -40,6 +40,7 @@ describe('ChooseService', () => {
     expect(size).toBe(8);
     const wanted = choose.results()[3].recipe;
     for (let i = 0; i < 2 * size; i++) {
+      if (i === size) choose.takeOver();
       const vote = choose.vote()!;
       expect([vote.voter, vote.number]).toEqual([i < size ? 1 : 2, (i % size) + 1]);
       choose.answer(vote.recipe === wanted);
@@ -64,6 +65,50 @@ describe('ChooseService', () => {
     restored.choose.startWeek();
     expect(restored.plan.chosen()).toEqual([]);
     expect(restored.choose.voters()).toBe(0);
+  });
+
+  it('hands the phone over between voters, without undo for the next one', () => {
+    const { choose } = create();
+    choose.startVote(2);
+    const size = choose.ballotSize();
+    for (let i = 0; i < size; i++) {
+      expect(choose.handover()).toBeUndefined();
+      choose.answer(true);
+    }
+    expect(choose.handover()).toBe(2);
+    choose.answer(true); // Has no effect until the next voter is ready
+    expect(choose.vote()!.number).toBe(1);
+    expect(create().choose.handover()).toBe(2);
+
+    choose.undo();
+    expect([choose.handover(), choose.vote()!.voter, choose.vote()!.number]).toEqual([undefined, 1, size]);
+    choose.answer(true);
+    choose.takeOver();
+    expect([choose.handover(), choose.lastChange()]).toEqual([undefined, undefined]);
+    expect(create().choose.handover()).toBeUndefined();
+    choose.answer(true);
+    choose.undo();
+    expect([choose.handover(), choose.vote()!.voter, choose.vote()!.number]).toEqual([undefined, 2, 1]);
+  });
+
+  it('resumes votes saved before the phone was handed over', () => {
+    const { choose } = create();
+    choose.show('vote');
+    choose.startVote(2);
+    const size = choose.ballotSize();
+    const { ready, ...old } = JSON.parse(localStorage.getItem('meal-planner-choose')!);
+    expect(ready).toBe(1);
+    for (const [answers, voter, number, handover] of [
+      [0, 1, 1, undefined],
+      [3, 1, 4, undefined],
+      [size, 2, 1, 2],
+      [size + 1, 2, 2, undefined],
+    ]) {
+      const saved = { ...old, answers: Array(answers).fill(true) };
+      localStorage.setItem('meal-planner-choose', JSON.stringify(saved));
+      const restored = create().choose;
+      expect([restored.vote()!.voter, restored.vote()!.number, restored.handover()]).toEqual([voter, number, handover]);
+    }
   });
 
   it('undoes the last change, on the plan and the way of choosing', () => {

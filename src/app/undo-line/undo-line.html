@@ -2,5 +2,5 @@
 @let recipe = change?.recipe?.name?.[language.current()];
 <p #message role="status" tabindex="-1">{{ change ? ('CHANGE.' + change.what | translate: { recipe }) : '' }}</p>
 @if (change?.before) {
-<button type="button" (click)="undo()">{{ 'CHANGE.UNDO' | translate }}</button>
+<button type="button" class="text-button" (click)="undo()">{{ 'CHANGE.UNDO' | translate }}</button>
 }

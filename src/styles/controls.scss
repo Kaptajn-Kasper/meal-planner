@@ -185,6 +185,23 @@
   }
 }
 
+.text-button {
+  min-width: 44px;
+  min-height: 44px;
+  flex-shrink: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--kk-color-primary);
+  font: inherit;
+  font-size: var(--kk-text-body-small-size);
+  line-height: var(--kk-text-body-small-line-height);
+  font-weight: var(--kk-font-weight-semibold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
 // The brand has these states for light only
 @media (prefers-color-scheme: light) {
   .button--primary:not(:disabled) {

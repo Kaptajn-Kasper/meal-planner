@@ -17,18 +17,3 @@ p {
   margin: 0;
   overflow-wrap: break-word;
 }
-
-button {
-  min-width: 44px;
-  min-height: 44px;
-  flex-shrink: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--kk-color-primary);
-  font: inherit;
-  font-weight: var(--kk-font-weight-semibold);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
-}

@@ -33,7 +33,7 @@ a bar at the bottom, which stays in view when the window is at least 600 px tall
 | Part | What it does |
 |---|---|
 | `PlanService` | Knows the chosen recipes, adds up the list and remembers the plan |
-| `ChooseService` | Helps a family agree: three recipes to pick from in turn, or a vote. Can undo the last change, until the page is reloaded |
+| `ChooseService` | Helps a family agree: three recipes to pick from in turn, or a vote, where the phone is handed from one to the next. Can undo the last change, until the page is reloaded |
 | `LanguageService` | Danish or English |
 | `ClipboardService` | Copies the list as formatted text, which Reminders needs to make one item per line |
 | `StorageService` | Saves to the browser |

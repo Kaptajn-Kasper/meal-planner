@@ -79,6 +79,12 @@
   font-size: var(--kk-text-title-small-size);
 }
 
+// Where the card was, so that pressing “Yes” twice doesn't press this
+.ready {
+  min-height: 88px;
+  margin: var(--kk-space-4) 0;
+}
+
 .card {
   min-height: 200px;
   margin: var(--kk-space-4) 0;

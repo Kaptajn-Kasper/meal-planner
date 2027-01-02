@@ -59,6 +59,13 @@
         }
       </div>
     </div>
+    } @else if (choose.handover()) {
+    <div class="inset narrow">
+      <button type="button" class="button button--primary ready" (click)="takeOver()">
+        {{ 'VOTE.READY' | translate }}
+      </button>
+      <button type="button" class="text-button" (click)="clearVote()">{{ 'VOTE.STOP' | translate }}</button>
+    </div>
     } @else if (choose.vote(); as vote) {
     <div class="inset narrow">
       <p class="card" role="status">
@@ -73,6 +80,7 @@
           {{ 'VOTE.YES' | translate }}
         </button>
       </div>
+      <button type="button" class="text-button" (click)="clearVote()">{{ 'VOTE.STOP' | translate }}</button>
     </div>
     } @else {
     <div class="recipes narrow" role="group" [attr.aria-label]="'PICK.RECIPES' | translate">

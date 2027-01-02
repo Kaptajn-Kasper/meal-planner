@@ -23,6 +23,8 @@ interface Choosing {
   ballot: string[];
   /** One answer per vote: the first voter's whole ballot, then the next voter's. */
   answers: boolean[];
+  /** The latest voter who has taken the phone. Votes saved by earlier versions don't have it. */
+  ready?: number;
 }
 
 /** The latest thing that can be regretted. Not remembered between visits. */
@@ -34,7 +36,7 @@ export interface Change {
   before?: { factors: Record<string, number>; choosing: Choosing };
 }
 
-const NO_VOTE = { voters: 0, ballot: [], answers: [] };
+const NO_VOTE = { voters: 0, ballot: [], answers: [], ready: 1 };
 const START: Choosing = { way: 'turns', offers: [], offered: [], ...NO_VOTE };
 
 const byId = new Map(RECIPES.map((r) => [r.id, r]));
@@ -69,6 +71,13 @@ export class ChooseService {
       number: index + 1,
       voter: Math.floor(answers.length / ballot.length) + 1,
     };
+  });
+  /** The voter who is to have the phone now, until they say that they have it. */
+  readonly handover = computed(() => {
+    const vote = this.vote();
+    return vote && vote.number === 1 && vote.voter > 1 && vote.voter !== this.state().ready
+      ? vote.voter
+      : undefined;
   });
   /** The recipes voted on, the most wanted first. */
   readonly results = computed(() => {
@@ -131,12 +140,20 @@ export class ChooseService {
   startVote(voters: number): void {
     this.forgetChange();
     const open = RECIPES.filter((r) => !this.plan.isChosen(r.id));
-    this.update({ voters, ballot: this.draw(open, BALLOT_PER_MAIN), answers: [] });
+    this.update({ voters, ballot: this.draw(open, BALLOT_PER_MAIN), answers: [], ready: 1 });
   }
 
   answer(yes: boolean): void {
+    // The second press of a double tap can come before the page has changed
+    if (!this.vote() || this.handover()) return;
     this.remember('ANSWERED');
     this.update({ answers: [...this.state().answers, yes] });
+  }
+
+  /** Nobody can undo the answers of the person before them. */
+  takeOver(): void {
+    this.forgetChange();
+    this.update({ ready: this.handover() });
   }
 
   clearVote(): void {
