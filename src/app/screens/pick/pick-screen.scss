@@ -126,11 +126,55 @@ section {
   color: var(--kk-color-on-surface-variant);
 }
 
+// ── This week ───────────────────────────────────────────────
+
+.side-pane {
+  h2 {
+    margin: 0;
+    font-size: var(--kk-text-title-size);
+    line-height: var(--kk-text-title-line-height);
+    font-weight: var(--kk-text-title-weight);
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    min-height: 48px;
+    border-bottom: 1px solid var(--kk-color-outline-variant);
+    font-size: var(--kk-text-body-small-size);
+    line-height: var(--kk-text-body-small-line-height);
+    display: flex;
+    align-items: center;
+    gap: var(--kk-space-2);
+  }
+
+  .row-name {
+    padding: var(--kk-space-2) 0;
+  }
+}
+
 // ── Wide windows ────────────────────────────────────────────
 
 @media (min-width: 900px) {
+  // The ways to choose beside the title, or above it when there isn't room
+  .heading {
+    display: flex;
+    flex-flow: row-reverse wrap;
+    align-items: center;
+    gap: var(--kk-space-6);
+  }
+
   .ways {
-    max-width: 408px;
+    flex: 1 0 328px;
+    margin: 0;
+  }
+
+  .titles {
+    flex: 999 1 360px;
   }
 
   .narrow {

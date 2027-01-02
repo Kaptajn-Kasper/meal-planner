@@ -3,7 +3,7 @@
     <div class="top-row">
       <img src="icon.svg" alt="Madplanlægger" class="logo" />
       @if (plan.chosen().length > 0) {
-      <button type="button" class="button new-week" (click)="startWeek()">
+      <button type="button" class="button new-week narrow-only" (click)="startWeek()">
         {{ 'NEW_WEEK' | translate }}
       </button>
       }
@@ -16,111 +16,123 @@
         {{ language.current() === 'da' ? 'DA' : 'EN' }}
       </button>
     </div>
-
-    <div class="ways" role="group" [attr.aria-label]="'PICK.WAYS' | translate">
-      @for (way of ways; track way) {
-      <button type="button" [attr.aria-pressed]="choose.way() === way" (click)="choose.show(way)">
-        {{ 'PICK.WAY.' + way | translate }}
-      </button>
-      }
-    </div>
   </div>
 
-  @switch (choose.way()) {
-  @case ('turns') {
-  <div class="inset">
-    <h1 class="title" tabindex="-1">{{ 'TURNS.TITLE' | translate }}</h1>
-    <p class="tagline">{{ 'TURNS.TAGLINE' | translate }}</p>
-    <div class="offers">
-      @for (recipe of choose.offers(); track recipe.id) {
-      <button type="button" class="button offer" (click)="takeTurn(recipe.id)">
-        {{ recipe.name[language.current()] }}
-        <span class="small">{{ 'MAIN.' + recipe.main | translate }}</span>
-      </button>
-      }
+  <div class="choose">
+    <div class="inset heading">
+      <div class="ways" role="group" [attr.aria-label]="'PICK.WAYS' | translate">
+        @for (way of ways; track way) {
+        <button type="button" [attr.aria-pressed]="choose.way() === way" (click)="choose.show(way)">
+          {{ 'PICK.WAY.' + way | translate }}
+        </button>
+        }
+      </div>
+      <div class="titles">
+        <h1 class="title" tabindex="-1">{{ heading().title | translate: heading().titleValues }}</h1>
+        <p class="tagline">{{ heading().tagline | translate: heading().taglineValues }}</p>
+      </div>
     </div>
-    <button type="button" class="button button--wide" (click)="choose.offerOthers()">
-      {{ 'TURNS.OTHERS' | translate }}
-    </button>
-  </div>
-  }
 
-  @case ('vote') {
-  @if (choose.voters() === 0) {
-  <div class="inset narrow">
-    <h1 class="title" tabindex="-1">{{ 'VOTE.TITLE' | translate }}</h1>
-    <p class="tagline">{{ 'VOTE.TAGLINE' | translate }}</p>
-    <div class="pair">
-      @for (n of [2, 3, 4, 5]; track n) {
-      <button type="button" class="button voters" (click)="startVote(n)">{{ n }}</button>
+    @switch (choose.way()) {
+    @case ('turns') {
+    <div class="inset">
+      <div class="offers">
+        @for (recipe of choose.offers(); track recipe.id) {
+        <button type="button" class="button offer" (click)="takeTurn(recipe.id)">
+          {{ recipe.name[language.current()] }}
+          <span class="small">{{ 'MAIN.' + recipe.main | translate }}</span>
+        </button>
+        }
+      </div>
+      <button type="button" class="button button--wide" (click)="choose.offerOthers()">
+        {{ 'TURNS.OTHERS' | translate }}
+      </button>
+    </div>
+    }
+
+    @case ('vote') {
+    @if (choose.voters() === 0) {
+    <div class="inset narrow">
+      <div class="pair">
+        @for (n of [2, 3, 4, 5]; track n) {
+        <button type="button" class="button voters" (click)="startVote(n)">{{ n }}</button>
+        }
+      </div>
+    </div>
+    } @else if (choose.vote(); as vote) {
+    <div class="inset narrow">
+      <p class="card" role="status">
+        {{ vote.recipe.name[language.current()] }}
+        <span class="small">{{ 'MAIN.' + vote.recipe.main | translate }}</span>
+      </p>
+      <div class="pair">
+        <button type="button" class="button" (click)="answer(false)">
+          {{ 'VOTE.NO' | translate }}
+        </button>
+        <button type="button" class="button button--primary" (click)="answer(true)">
+          {{ 'VOTE.YES' | translate }}
+        </button>
+      </div>
+    </div>
+    } @else {
+    <div class="recipes narrow" role="group" [attr.aria-label]="'PICK.RECIPES' | translate">
+      @for (result of choose.results(); track result.recipe.id) {
+      <ng-container
+        [ngTemplateOutlet]="row"
+        [ngTemplateOutletContext]="{
+          recipe: result.recipe,
+          note: 'VOTE.COUNT' | translate: { n: result.yes, total: choose.voters() }
+        }"
+      />
       }
     </div>
-  </div>
-  } @else if (choose.vote(); as vote) {
-  <div class="inset narrow">
-    <h1 class="title" tabindex="-1">{{ 'VOTE.PERSON' | translate: { n: vote.voter, total: choose.voters() } }}</h1>
-    <p class="tagline">
-      {{ 'VOTE.QUESTION' | translate: { n: vote.number, total: choose.ballotSize() } }}
-    </p>
-    <p class="card" role="status">
-      {{ vote.recipe.name[language.current()] }}
-      <span class="small">{{ 'MAIN.' + vote.recipe.main | translate }}</span>
-    </p>
-    <div class="pair">
-      <button type="button" class="button" (click)="answer(false)">
-        {{ 'VOTE.NO' | translate }}
-      </button>
-      <button type="button" class="button button--primary" (click)="answer(true)">
-        {{ 'VOTE.YES' | translate }}
+    <div class="inset narrow">
+      <button type="button" class="button button--wide" (click)="clearVote()">
+        {{ 'VOTE.AGAIN' | translate }}
       </button>
     </div>
-  </div>
-  } @else {
-  <div class="inset narrow">
-    <h1 class="title" tabindex="-1">{{ 'VOTE.RESULT' | translate }}</h1>
-    <p class="tagline">{{ 'VOTE.RESULT_TAGLINE' | translate }}</p>
-  </div>
-  <div class="recipes narrow" role="group" [attr.aria-label]="'PICK.RECIPES' | translate">
-    @for (result of choose.results(); track result.recipe.id) {
-    <ng-container
-      [ngTemplateOutlet]="row"
-      [ngTemplateOutletContext]="{
-        recipe: result.recipe,
-        note: 'VOTE.COUNT' | translate: { n: result.yes, total: choose.voters() }
-      }"
-    />
+    }
+    }
+
+    @case ('list') {
+    <div class="groups">
+    @for (group of groups(); track group.main) {
+    <section>
+      <h2 class="group inset">{{ 'MAIN.' + group.main | translate }}</h2>
+      @for (recipe of group.recipes; track recipe.id) {
+      <ng-container
+        [ngTemplateOutlet]="row"
+        [ngTemplateOutletContext]="{ recipe, note: recipe.source ?? ('PICK.FAMILY' | translate) }"
+      />
+      }
+    </section>
+    }
+    </div>
+    }
     }
   </div>
-  <div class="inset narrow">
-    <button type="button" class="button button--wide" (click)="clearVote()">
-      {{ 'VOTE.AGAIN' | translate }}
-    </button>
-  </div>
-  }
-  }
 
-  @case ('list') {
-  <div class="inset">
-    <h1 class="title" tabindex="-1">{{ 'PICK.TITLE' | translate }}</h1>
-    <p class="tagline">{{ 'PICK.TAGLINE' | translate }}</p>
-  </div>
-  <div class="groups">
-  @for (group of groups(); track group.main) {
-  <section>
-    <h2 class="group inset">{{ 'MAIN.' + group.main | translate }}</h2>
-    @for (recipe of group.recipes; track recipe.id) {
-    <ng-container
-      [ngTemplateOutlet]="row"
-      [ngTemplateOutletContext]="{ recipe, note: recipe.source ?? ('PICK.FAMILY' | translate) }"
-    />
+  <div class="bottom-bar side-pane inset">
+    <h2 class="wide-only">{{ 'PICK.THIS_WEEK' | translate }}</h2>
+    @if (plan.chosen().length > 0) {
+    <ul class="wide-only meals">
+      @for (c of plan.chosen(); track c.recipe.id; let i = $index) {
+      <li>
+        <span class="row-name">{{ c.recipe.name[language.current()] }}</span>
+        <button
+          type="button"
+          class="remove"
+          (click)="remove(c.recipe.id, i)"
+          [attr.aria-label]="'REMOVE' | translate: { recipe: c.recipe.name[language.current()] }"
+        >
+          <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
+            <path d="M2 2l8 8M10 2l-8 8"></path>
+          </svg>
+        </button>
+      </li>
+      }
+    </ul>
     }
-  </section>
-  }
-  </div>
-  }
-  }
-
-  <div class="bottom-bar inset">
     <app-undo-line />
     <button
       type="button"
@@ -134,6 +146,11 @@
         {{ 'PICK.NONE' | translate }}
       }
     </button>
+    @if (plan.chosen().length > 0) {
+    <button type="button" class="button button--wide wide-only" (click)="startWeek()">
+      {{ 'NEW_WEEK' | translate }}
+    </button>
+    }
   </div>
 </main>
 

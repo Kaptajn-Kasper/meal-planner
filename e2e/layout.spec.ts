@@ -19,6 +19,8 @@ const reachable = (page: Page) =>
 for (const [width, height] of [
   [360, 640],
   [844, 390],
+  [900, 700],
+  [1024, 768],
   [1440, 900],
 ]) {
   test.describe(`${width} × ${height}`, () => {
@@ -76,6 +78,57 @@ for (const [width, height] of [
 
       await page.getByRole('button', { name: /^Fjern / }).press('Enter');
       await expect(title('Hvad skal vi spise?')).toBeFocused();
+    });
+
+    if (width < 900) return;
+
+    test('keeps this week beside the recipes and the shopping list', async ({ page }) => {
+      await page.goto('/');
+      await page.getByRole('button', { name: 'Liste', exact: true }).click();
+      const recipes = page.getByRole('button', { name: /(HelloFresh|Mummum\.dk|Familien)$/ });
+      for (let i = 0; i < 14; i++) await recipes.nth(i).click();
+      const end = () => page.evaluate(() => scrollTo(0, document.body.scrollHeight));
+      const newWeek = page.getByRole('button', { name: 'Start ny uge' });
+      await page.evaluate(() => scrollTo(0, 0));
+      await expect(newWeek).toBeInViewport({ ratio: 1 });
+      await end();
+      await expect(page.getByRole('heading', { name: 'Denne uge' })).toBeInViewport({ ratio: 1 });
+      await expect(page.getByRole('button', { name: 'Fortryd' })).toBeInViewport({ ratio: 1 });
+      await expect(toList(page)).toBeInViewport({ ratio: 1 });
+      await expect(newWeek).toHaveCount(1);
+      await expect(newWeek).toBeInViewport({ ratio: 1 });
+
+      // Every meal can be reached, also those that are scrolled out of the pane
+      const remove = page.getByRole('button', { name: /^Fjern / });
+      await expect(remove).toHaveCount(14);
+      await remove.first().focus();
+      for (let i = 0; i < 14; i++) {
+        await expect(remove.nth(i)).toBeFocused();
+        expect(await reachable(page), `meal ${i + 1} is covered`).toBe(true);
+        await page.keyboard.press('Tab');
+      }
+
+      // After removing one, the next one has focus
+      const second = await remove.nth(1).getAttribute('aria-label');
+      await remove.first().press('Enter');
+      await expect(remove).toHaveCount(13);
+      await expect(page.getByRole('button', { name: second!, exact: true })).toBeFocused();
+      await page.getByRole('button', { name: 'Fortryd' }).press('Enter');
+      await expect(page.getByText('Fortrudt')).toBeFocused();
+      await expect(remove).toHaveCount(14);
+
+      await toList(page).click();
+      await expect(page.getByRole('heading', { level: 1, name: 'Indkøb' })).toBeFocused();
+      const copy = page.getByRole('button', { name: 'Kopiér til Påmindelser' });
+      await expect(copy).toBeInViewport({ ratio: 1 });
+      await end();
+      await expect(copy).toBeInViewport({ ratio: 1 });
+      await noSidewaysScroll(page);
+      await page.evaluate(() => scrollTo(0, 0));
+      await newWeek.click();
+      await expect(page.getByRole('button', { name: 'Vælg en ret' })).toBeInViewport({ ratio: 1 });
+      await expect(newWeek).toHaveCount(0);
+      await expect(remove).toHaveCount(0);
     });
   });
 }
