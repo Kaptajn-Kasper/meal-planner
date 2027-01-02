@@ -9,12 +9,13 @@ repo. Modelled on [map-guesser-game](https://github.com/Kaptajn-Kasper/map-guess
 - `docs/architecture.md` — how the app is built and hosted, for outsiders; update it when a change makes it wrong
 - `src/app/screens/` — `pick` (choose recipes) and `list` (shopping list); almost no logic
 - `src/app/services/plan.service.ts` — chosen recipes and the combined list; saved in the browser
-- `src/app/services/choose.service.ts` — taking turns and voting on recipes; saved in the browser
+- `src/app/services/choose.service.ts` — taking turns and voting on recipes, and undoing the last change; saved in the browser
+- `src/app/undo-line/` — says what just changed, with Undo; in the bottom bar of both screens
 - `src/assets/data/` — recipes and ingredients, bundled into the app
 - `src/icons/` — the app's own icon. `icon.svg` is the full drawing, also rendered as `apple-touch-icon.png` (no rounded corners); `favicon.svg` is simplified for small sizes, also rendered as `favicon.ico`
 - `src/assets/i18n/` — Danish and English texts, including units and categories
 - `src/styles/controls.scss` — layout, buttons and rows shared by the screens
-- `e2e/` — Playwright regression tests
+- `e2e/` — Playwright regression tests; `layout.spec.ts` checks small phone, landscape and desktop
 - `Dockerfile` — multi-stage build: Node build, then `nginx-unprivileged` serving on port 8080
 - `.github/workflows/ci.yml` — PR checks; the gate before an automatic prod deploy
 - `.github/workflows/pipeline.yml` — calls the infrastructure repo's reusable pipeline
@@ -22,6 +23,7 @@ repo. Modelled on [map-guesser-game](https://github.com/Kaptajn-Kasper/map-guess
 ## Conventions
 
 - Neutral look, not the game's: colours only through the `--kk-color-*` role tokens, so dark mode (follows the system) works. No shadows.
+- One HTML for every window size, in reading order; CSS does the moving. The bottom bar stays in view only when the window is at least 600 px tall. When a pressed button disappears, move focus to what comes next.
 - The list is copied to Apple Reminders and ticked off there. It must be copied as formatted text (HTML): Reminders makes one big item of plain text. It drops indentation, so category names are in capitals.
 - An ingredient has one unit, used by every recipe, so amounts can be added up.
 - Recipe and ingredient ids are saved in people's browsers: don't rename them.

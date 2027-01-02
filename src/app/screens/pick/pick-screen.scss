@@ -36,8 +36,9 @@
     cursor: pointer;
 
     &[aria-pressed="true"] {
-      border-color: var(--kk-color-outline-variant);
-      background: var(--kk-color-surface);
+      background: var(--kk-color-primary);
+      color: var(--kk-color-on-primary);
+      forced-color-adjust: none;
     }
   }
 }
@@ -98,8 +99,13 @@
   border-top: 1px solid var(--kk-color-outline-variant);
 }
 
+// Padding, as a margin would be dropped at the top of the second column
+section {
+  padding-top: var(--kk-space-6);
+}
+
 .group {
-  margin: var(--kk-space-6) 0 0;
+  margin: 0;
   padding-bottom: var(--kk-space-2);
   border-bottom: 1px solid var(--kk-color-outline-variant);
   font-size: var(--kk-text-title-small-size);
@@ -108,8 +114,6 @@
 }
 
 .recipe {
-  min-height: 52px;
-
   &[aria-pressed="true"] .row-name {
     font-weight: var(--kk-font-weight-semibold);
   }
@@ -122,41 +126,32 @@
   color: var(--kk-color-on-surface-variant);
 }
 
-// Scrolls when there are many, so that they never cover the recipes
-.chosen {
-  max-height: 124px;
-  margin-bottom: var(--kk-space-3);
-  overflow-y: auto;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--kk-space-2);
-}
+// ── Wide windows ────────────────────────────────────────────
 
-.chip {
-  min-height: 44px;
-  padding: var(--kk-space-1) var(--kk-space-3);
-  border: 0;
-  border-radius: var(--kk-radius-md);
-  background: var(--kk-color-secondary-container);
-  color: var(--kk-color-on-surface);
-  font: inherit;
-  font-size: var(--kk-text-body-small-size);
-  line-height: var(--kk-text-body-small-line-height);
-  text-align: left;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--kk-space-2);
-  cursor: pointer;
-
-  svg {
-    flex-shrink: 0;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.5;
-    stroke-linecap: round;
+@media (min-width: 900px) {
+  .ways {
+    max-width: 408px;
   }
 
-  &:focus-visible {
-    outline-offset: -2px;
+  .narrow {
+    width: 100%;
+    max-width: 440px;
+  }
+
+  .offers {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .offer {
+    justify-content: flex-start;
+  }
+
+  .groups {
+    columns: 2;
+    column-gap: var(--kk-space-2);
+
+    section {
+      break-inside: avoid;
+    }
   }
 }

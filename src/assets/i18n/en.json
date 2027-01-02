@@ -12,9 +12,7 @@
       "turns": "Take turns",
       "vote": "Vote",
       "list": "List"
-    },
-    "CHOSEN": "This week's meals",
-    "REMOVE": "Remove {{recipe}}"
+    }
   },
   "TURNS": {
     "TITLE": "Whose turn is it?",
@@ -42,7 +40,17 @@
     "COPY": "Copy for Reminders",
     "COPIED": "Copied. Paste it into your list in Reminders.",
     "COPY_FAILED": "The list could not be copied",
-    "RECIPES": "Meals"
+    "RECIPES": "Meals",
+    "REMOVE": "Remove {{recipe}}"
+  },
+  "CHANGE": {
+    "ADDED": "{{recipe}} added",
+    "REMOVED": "{{recipe}} removed",
+    "NEW_WEEK": "New week started",
+    "ANSWERED": "Answer saved",
+    "VOTE_CLEARED": "Vote cleared",
+    "UNDONE": "Undone",
+    "UNDO": "Undo"
   },
   "MAIN": {
     "chicken": "Chicken",

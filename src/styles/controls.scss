@@ -33,15 +33,48 @@
   font-weight: var(--kk-text-headline-weight);
 }
 
+// Stays in view, except in low windows, where it would hide most of the page
 .bottom-bar {
-  position: sticky;
-  bottom: 0;
-  z-index: 1;
   margin-top: auto;
   padding-top: var(--kk-space-3);
   padding-bottom: max(var(--kk-space-4), env(safe-area-inset-bottom));
   background: var(--kk-color-surface);
   border-top: 1px solid var(--kk-color-outline-variant);
+}
+
+@media (min-height: 600px) {
+  .bottom-bar {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+  }
+
+  // Room for the bar with its message, so that it never covers what has focus
+  html {
+    scroll-padding-bottom: calc(152px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (min-width: 900px) {
+  .screen--wide {
+    max-width: 800px;
+
+    .bottom-bar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: var(--kk-space-6);
+
+      app-undo-line {
+        flex: 1;
+        margin-bottom: 0;
+      }
+
+      .button--primary {
+        width: 320px;
+      }
+    }
+  }
 }
 
 // ── Buttons ─────────────────────────────────────────────────

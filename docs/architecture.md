@@ -25,12 +25,14 @@ flowchart TB
 ## Inside the app
 
 There are two screens, one for picking recipes and one for the shopping list. They hold
-almost no logic.
+almost no logic. The HTML is the same at every window size; CSS puts the recipes in two
+columns from 900 px, and keeps the bar at the bottom in view when the window is at least
+600 px tall.
 
 | Part | What it does |
 |---|---|
 | `PlanService` | Knows the chosen recipes, adds up the list and remembers the plan |
-| `ChooseService` | Helps a family agree: three recipes to pick from in turn, or a vote |
+| `ChooseService` | Helps a family agree: three recipes to pick from in turn, or a vote. Can undo the last change, until the page is reloaded |
 | `LanguageService` | Danish or English |
 | `ClipboardService` | Copies the list as formatted text, which Reminders needs to make one item per line |
 | `StorageService` | Saves to the browser |
