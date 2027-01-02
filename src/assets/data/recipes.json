@@ -8,6 +8,7 @@
     "main": "chicken",
     "source": "HelloFresh",
     "url": "https://www.hellofresh.dk/recipes/graesk-inspireret-kylling-5efed4e3e8825d39a265c2ea",
+    "servings": 4,
     "ingredients": {
       "lemon": 1,
       "potato": 1000,
@@ -31,6 +32,7 @@
     "main": "meatless",
     "source": "HelloFresh",
     "url": "https://www.hellofresh.dk/recipes/sprod-pankoblomkal-64143ec87bee82308d551399",
+    "servings": 4,
     "ingredients": {
       "chili-flakes": 5,
       "aioli": 80,
@@ -57,6 +59,7 @@
     "main": "chicken",
     "source": "HelloFresh",
     "url": "https://www.hellofresh.dk/recipes/sur-sod-kylling-5ff2f15d5de9370b007bc87c",
+    "servings": 2,
     "ingredients": {
       "chicken-breast": 400,
       "garlic": 1,
@@ -80,6 +83,7 @@
     "main": "meatless",
     "source": "HelloFresh",
     "url": "https://www.hellofresh.dk/recipes/kokoskarry-60e217dba5715d5a4821f7fd",
+    "servings": 2,
     "ingredients": {
       "vegetable-stock": 1,
       "rice": 100,
@@ -107,6 +111,7 @@
     "main": "meatless",
     "source": "HelloFresh",
     "url": "https://www.hellofresh.dk/recipes/kikaertekarry-5f61a59304af642f756743d6",
+    "servings": 2,
     "ingredients": {
       "rice": 150,
       "chili-flakes": 5,
@@ -158,6 +163,7 @@
     "main": "chicken",
     "source": "HelloFresh",
     "url": "https://www.hellofresh.dk/recipes/bbq-marineret-kylling-5fa3da3c8da91e23a614b9e3",
+    "servings": 4,
     "ingredients": {
       "bulgur": 170,
       "chicken-stock": 8,
@@ -180,6 +186,7 @@
     "main": "meatless",
     "source": "HelloFresh",
     "url": "https://www.hellofresh.dk/recipes/kokossuppe-61a77d951fbf0e7afe6f8029",
+    "servings": 2,
     "ingredients": {
       "sweet-potato": 450,
       "spring-onion": 1,
@@ -202,6 +209,7 @@
     "main": "beef",
     "source": "HelloFresh",
     "url": "https://www.hellofresh.dk/recipes/cheeseburger-60e82d07f7fc4e66f071ab67",
+    "servings": 2,
     "ingredients": {
       "potato": 500,
       "onion": 1,
@@ -225,6 +233,7 @@
     "main": "chicken",
     "source": "HelloFresh",
     "url": "https://www.hellofresh.dk/recipes/sprod-cajunkylling-60e82d16f7fc4e66f071ab6a",
+    "servings": 2,
     "ingredients": {
       "sweet-potato": 450,
       "lime": 1,
@@ -263,6 +272,7 @@
     "main": "chicken",
     "source": "Mummum.dk",
     "url": "https://mummum.dk/stegte-ris-med-kylling/",
+    "servings": 4,
     "ingredients": {
       "rice": 240,
       "chicken-breast": 800,
@@ -283,6 +293,7 @@
     "main": "pork",
     "source": "Mummum.dk",
     "url": "https://mummum.dk/karbonader-med-stuvede-aerter-og-gulerodder/",
+    "servings": 4,
     "ingredients": {
       "minced-pork": 500,
       "breadcrumbs": 140,
@@ -304,6 +315,7 @@
     "main": "pork",
     "source": "Mummum.dk",
     "url": "https://mummum.dk/moerbrad-ala-creme-med-bacon/",
+    "servings": 4,
     "ingredients": {
       "onion": 1,
       "mushrooms": 150,
@@ -340,6 +352,7 @@
     "main": "beef",
     "source": "Mummum.dk",
     "url": "https://mummum.dk/moussaka-med-kartofler-og-oksekoed/",
+    "servings": 4,
     "ingredients": {
       "onion": 1,
       "garlic": 4,
@@ -372,6 +385,7 @@
     "main": "chicken",
     "source": "Mummum.dk",
     "url": "https://mummum.dk/graesk-kylling-med-bulgur-og-bagte-groentsager/",
+    "servings": 4,
     "ingredients": {
       "chicken-breast": 800,
       "oregano": 20,
@@ -394,6 +408,7 @@
     "main": "chicken",
     "source": "Mummum.dk",
     "url": "https://mummum.dk/wok-med-kylling/",
+    "servings": 4,
     "ingredients": {
       "chicken-breast": 500,
       "carrot": 4,
@@ -417,6 +432,7 @@
     "main": "chicken",
     "source": "Mummum.dk",
     "url": "https://mummum.dk/one-pot-kylling-i-karry/",
+    "servings": 4,
     "ingredients": {
       "chicken-breast": 900,
       "curry-powder": 20,
@@ -436,6 +452,7 @@
     "main": "beef",
     "source": "Mummum.dk",
     "url": "https://mummum.dk/lasagne/",
+    "servings": 4,
     "ingredients": {
       "onion": 1,
       "garlic": 3,
@@ -464,6 +481,7 @@
     "main": "pork",
     "source": "Mummum.dk",
     "url": "https://mummum.dk/svensk-poelseret/",
+    "servings": 4,
     "ingredients": {
       "potato": 1000,
       "sausages": 8,
@@ -485,6 +503,7 @@
     "main": "chicken",
     "source": "Mummum.dk",
     "url": "https://mummum.dk/kylling-i-svampesauce-med-rodfrugtmos/",
+    "servings": 4,
     "ingredients": {
       "chicken-breast": 500,
       "garlic": 4,
@@ -508,6 +527,7 @@
     "main": "chicken",
     "source": "Mummum.dk",
     "url": "https://mummum.dk/penne-i-peberfrugtsauce-med-kylling/",
+    "servings": 4,
     "ingredients": {
       "carrot": 3,
       "chopped-tomatoes": 1,
@@ -528,6 +548,7 @@
     "main": "chicken",
     "source": "Mummum.dk",
     "url": "https://mummum.dk/burger-med-crispy-chicken-og-chilimayo/",
+    "servings": 4,
     "ingredients": {
       "chicken-breast": 600,
       "flour": 50,
@@ -588,6 +609,7 @@
     "main": "pork",
     "source": "Mummum.dk",
     "url": "https://mummum.dk/koteletter-i-fad/",
+    "servings": 4,
     "ingredients": {
       "pork-chops": 500,
       "onion": 2,

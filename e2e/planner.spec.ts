@@ -41,9 +41,9 @@ test('combines the chosen recipes into one shopping list', async ({ page }) => {
   await expect(line(page, 'Hakkede tomater')).toHaveText(/2 dåser/);
 
   // Lasagne: 1 → 2 → ½
-  await page.getByRole('button', { name: /^Lasagne: 1 gange/ }).click();
+  await page.getByRole('button', { name: /^Lasagne: 4 pers/ }).click();
   await expect(line(page, 'Hvidløg')).toHaveText(/10 fed/);
-  await page.getByRole('button', { name: /^Lasagne: 2 gange/ }).click();
+  await page.getByRole('button', { name: /^Lasagne: 8 pers/ }).click();
   await expect(line(page, 'Hvidløg')).toHaveText(/5,5 fed/);
 });
 
@@ -254,11 +254,11 @@ test('can undo a pick, a new week and a vote', async ({ page }) => {
   await allRecipes(page);
   await recipe(page, 'Lasagne').click();
   await page.getByRole('button', { name: 'Se indkøbsliste (1)' }).click();
-  await page.getByRole('button', { name: /^Lasagne: 1 gange/ }).click();
+  await page.getByRole('button', { name: /^Lasagne: 4 pers/ }).click();
   await page.getByRole('button', { name: 'Start ny uge' }).click();
   await undo.click();
   await page.getByRole('button', { name: 'Se indkøbsliste (1)' }).click();
-  await expect(page.getByRole('button', { name: /^Lasagne: 2 gange/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: /^Lasagne: 8 pers/ })).toBeVisible();
   await page.getByRole('button', { name: 'Retter', exact: true }).click();
 
   await page.getByRole('button', { name: 'Stem', exact: true }).click();
