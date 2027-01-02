@@ -1,4 +1,5 @@
 {
+  "APP_NAME": "Meal Planner",
   "NEW_WEEK": "Start new week",
   "STARTED": "Started {{day}}",
   "REMOVE": "Remove {{recipe}}",

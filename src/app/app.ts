@@ -1,4 +1,5 @@
 import { Component, ElementRef, afterRenderEffect, inject } from '@angular/core';
+import { backButton } from './back-button';
 import { ListScreen } from './screens/list/list-screen';
 import { PickScreen } from './screens/pick/pick-screen';
 import { PlanService } from './services/plan.service';
@@ -12,6 +13,7 @@ export class App {
   readonly plan = inject(PlanService);
 
   constructor() {
+    backButton(() => this.plan.screenState() === 'list', () => this.plan.show('pick'));
     const page = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
     let shown = this.plan.screenState();
     // A new screen starts at the top, for the keyboard too

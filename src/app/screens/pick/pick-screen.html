@@ -1,7 +1,7 @@
 <main class="screen screen--wide">
   <div class="inset">
     <div class="top-row">
-      <img src="icon.svg" alt="Madplanlægger" class="logo" />
+      <img src="icon.svg" [alt]="'APP_NAME' | translate" class="logo" />
       @if (plan.chosen().length > 0) {
       <button type="button" class="button new-week narrow-only" (click)="startWeek()">
         {{ 'NEW_WEEK' | translate }}

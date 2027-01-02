@@ -6,7 +6,6 @@
 
 .new-week {
   margin-left: auto;
-  margin-right: var(--kk-space-2);
 }
 
 .tagline {
@@ -92,10 +91,11 @@
   border-radius: var(--kk-radius-lg);
   background: var(--kk-color-secondary-container);
   display: grid;
-  place-content: center;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
   gap: var(--kk-space-2);
-  font-size: var(--kk-text-headline-size);
-  line-height: var(--kk-text-headline-line-height);
+  font-size: min(var(--kk-text-headline-size), 10vw); // Room for the longest word
+  line-height: 1.25;
   font-weight: var(--kk-text-headline-weight);
   text-align: center;
 }
@@ -163,7 +163,7 @@ section {
   }
 }
 
-@media (max-width: 899.98px) {
+@media (max-width: 56.24rem) {
   .side-pane {
     h2 {
       margin: var(--kk-space-6) var(--gutter-right) 0 var(--gutter-left);
@@ -193,7 +193,7 @@ section {
 
 // ── Wide windows ────────────────────────────────────────────
 
-@media (min-width: 900px) {
+@media (min-width: 56.25rem) {
   // The ways to choose beside the title, or above it when there isn't room
   .heading {
     display: flex;
@@ -203,12 +203,12 @@ section {
   }
 
   .ways {
-    flex: 1 0 328px;
+    flex: 1 0 20.5rem;
     margin: 0;
   }
 
   .titles {
-    flex: 999 1 360px;
+    flex: 999 1 22.5rem;
   }
 
   .side-pane {
@@ -239,7 +239,7 @@ section {
 
   .narrow {
     width: 100%;
-    max-width: 440px;
+    max-width: 27.5rem;
   }
 
   .offers {

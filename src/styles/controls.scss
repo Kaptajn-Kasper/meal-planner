@@ -1,10 +1,11 @@
 // Global styles shared by the screens. Colours and sizes come from brand.css.
+// Window sizes are in rem, as bigger text needs a bigger window: 56.25rem is 900 px with normal text.
 
 .screen {
   --gutter-left: max(var(--kk-space-4), env(safe-area-inset-left));
   --gutter-right: max(var(--kk-space-4), env(safe-area-inset-right));
   width: 100%;
-  max-width: 440px;
+  max-width: 27.5rem;
   min-height: 100vh;
   min-height: 100dvh;
   margin: 0 auto;
@@ -22,8 +23,14 @@
 .top-row {
   display: flex;
   justify-content: space-between;
+  flex-wrap: wrap;
   align-items: center;
+  gap: var(--kk-space-2);
   margin-bottom: var(--kk-space-6);
+
+  > :last-child {
+    margin-left: auto;
+  }
 }
 
 .title {
@@ -50,7 +57,7 @@
   border-top: 1px solid var(--kk-color-outline-variant);
 }
 
-@media (min-height: 600px) and (max-width: 899.98px) {
+@media (min-height: 37.5rem) and (max-width: 56.24rem) {
   .bottom-bar {
     position: sticky;
     bottom: 0;
@@ -59,7 +66,7 @@
 
   // Room for the bar with its message, so that it never covers what has focus
   html {
-    scroll-padding-bottom: calc(152px + env(safe-area-inset-bottom));
+    scroll-padding-bottom: calc(9.5rem + env(safe-area-inset-bottom));
   }
 }
 
@@ -91,7 +98,7 @@
 
 // ── Wide windows: a pane beside the lists ───────────────────
 
-@media (max-width: 899.98px) {
+@media (max-width: 56.24rem) {
   .wide-only {
     display: none !important;
   }
@@ -102,15 +109,15 @@
   }
 }
 
-@media (min-width: 900px) {
+@media (min-width: 56.25rem) {
   .narrow-only {
     display: none !important;
   }
 
   .screen--wide {
-    --pane: clamp(280px, 30%, 320px);
+    --pane: clamp(17.5rem, 30%, 20rem);
     --above-pane: 84px;
-    max-width: 1120px;
+    max-width: 70rem;
     padding-bottom: var(--kk-space-8);
     display: grid;
     grid-template: auto 1fr / minmax(0, 1fr) var(--pane);
@@ -257,6 +264,22 @@ button.row {
   flex: 1;
   min-width: 0;
   overflow-wrap: break-word;
+}
+
+// A very narrow window, or much bigger text: the name gets a line to itself
+@media (max-width: 18.75rem) {
+  .row,
+  .portion {
+    flex-wrap: wrap;
+  }
+
+  .row-name {
+    flex-basis: calc(100% - 22px - var(--kk-space-3)); // Room for the checkbox
+  }
+
+  .check + .row-name + * {
+    margin-left: calc(22px + var(--kk-space-3));
+  }
 }
 
 // On a span inside a button with aria-pressed

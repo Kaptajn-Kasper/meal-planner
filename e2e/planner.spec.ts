@@ -272,9 +272,40 @@ test('can undo a pick, a new week and a vote', async ({ page }) => {
 test('switches to English and remembers it', async ({ page }) => {
   await allRecipes(page);
   await recipe(page, 'Kokossuppe').click();
+  await expect(page).toHaveTitle('Madplanlægger');
   await page.getByRole('button', { name: /^Sprog: dansk/ }).click();
+  await expect(page).toHaveTitle('Meal Planner');
   await page.reload();
   await expect(recipe(page, 'Coconut soup')).toHaveAttribute('aria-pressed', 'true');
   await page.getByRole('button', { name: 'See shopping list (1)' }).click();
   await expect(line(page, 'Kidney beans')).toHaveText(/1 pack/);
+});
+
+test('goes back from the list with the Back button of the browser', async ({ page }) => {
+  await page.goto('about:blank');
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Alle retter', exact: true }).click();
+  await page.getByRole('button', { name: /^Lasagne/ }).click();
+  const toList = page.getByRole('button', { name: /^Se indkøbsliste/ });
+  const list = page.getByRole('heading', { level: 1, name: 'Indkøb' });
+
+  await toList.click();
+  await expect(list).toBeVisible();
+  await page.goBack();
+  await expect(toList).toBeVisible();
+
+  // Also after a reload
+  await toList.click();
+  await expect(list).toBeVisible();
+  await page.reload();
+  await expect(list).toBeVisible();
+  await page.goBack();
+  await expect(toList).toBeVisible();
+
+  // The app's own button doesn't leave an extra step behind
+  await toList.click();
+  await page.getByRole('button', { name: 'Retter', exact: true }).click();
+  await expect(toList).toBeVisible();
+  await page.goBack();
+  await expect(page).toHaveURL('about:blank');
 });
