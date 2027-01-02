@@ -12,9 +12,7 @@
       "turns": "På skift",
       "vote": "Stem",
       "list": "Liste"
-    },
-    "CHOSEN": "Ugens retter",
-    "REMOVE": "Fjern {{recipe}}"
+    }
   },
   "TURNS": {
     "TITLE": "Hvem vælger nu?",
@@ -42,7 +40,17 @@
     "COPY": "Kopiér til Påmindelser",
     "COPIED": "Kopieret. Indsæt under “Fra madplan”.",
     "COPY_FAILED": "Listen kunne ikke kopieres",
-    "RECIPES": "Retter"
+    "RECIPES": "Retter",
+    "REMOVE": "Fjern {{recipe}}"
+  },
+  "CHANGE": {
+    "ADDED": "{{recipe}} tilføjet",
+    "REMOVED": "{{recipe}} fjernet",
+    "NEW_WEEK": "Ny uge startet",
+    "ANSWERED": "Svar gemt",
+    "VOTE_CLEARED": "Afstemning ryddet",
+    "UNDONE": "Fortrudt",
+    "UNDO": "Fortryd"
   },
   "MAIN": {
     "chicken": "Kylling",

@@ -1,7 +1,7 @@
 <main class="screen">
   <div class="inset">
     <div class="top-row">
-      <button type="button" class="button back" (click)="plan.show('pick')">
+      <button type="button" class="button back" (click)="back()">
         <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
           <path d="M12 5l-5 5 5 5"></path>
         </svg>
@@ -12,10 +12,10 @@
       </button>
     </div>
 
-    <h1 class="title">{{ 'LIST.TITLE' | translate }}</h1>
+    <h1 class="title" tabindex="-1">{{ 'LIST.TITLE' | translate }}</h1>
 
     <div class="chosen" role="group" [attr.aria-label]="'LIST.CHOSEN' | translate">
-      @for (c of plan.chosen(); track c.recipe.id) {
+      @for (c of plan.chosen(); track c.recipe.id; let i = $index) {
       <div class="portion">
         @if (c.recipe.url; as url) {
         <a class="row-name" [href]="url" target="_blank" rel="noopener">{{ c.recipe.name[language.current()] }}</a>
@@ -29,6 +29,16 @@
           [attr.aria-label]="'LIST.FACTOR_ARIA' | translate: { recipe: c.recipe.name[language.current()], n: factor(c.factor) }"
         >
           ×{{ factor(c.factor) }}
+        </button>
+        <button
+          type="button"
+          class="remove"
+          (click)="remove(c.recipe.id, i)"
+          [attr.aria-label]="'LIST.REMOVE' | translate: { recipe: c.recipe.name[language.current()] }"
+        >
+          <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
+            <path d="M2 2l8 8M10 2l-8 8"></path>
+          </svg>
         </button>
       </div>
       }
@@ -51,6 +61,7 @@
   }
 
   <div class="bottom-bar inset">
+    <app-undo-line />
     <p class="copy-message" role="status">{{ copyMessage() ? (copyMessage() | translate) : '' }}</p>
     <button type="button" class="button button--primary" (click)="copy()">
       {{ 'LIST.COPY' | translate }}

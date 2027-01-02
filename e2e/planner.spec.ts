@@ -122,7 +122,9 @@ test('lets people take turns to pick one of three recipes', async ({ page }) => 
   await offers.first().click();
   await expect(page.getByRole('button', { name: 'Se indkøbsliste (1)' })).toBeEnabled();
   await offers.first().click();
+  await page.getByRole('button', { name: 'Se indkøbsliste (2)' }).click();
   await page.getByRole('button', { name: /^Fjern / }).first().click();
+  await page.getByRole('button', { name: 'Retter', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Se indkøbsliste (1)' })).toBeEnabled();
 });
 
@@ -142,6 +144,36 @@ test('lets people vote and pick what most of them want', async ({ page }) => {
   await expect(results.first()).toHaveText(/2 af 2/);
   await results.first().click();
   await expect(page.getByRole('button', { name: 'Se indkøbsliste (1)' })).toBeEnabled();
+});
+
+test('can undo a pick, a new week and a vote', async ({ page }) => {
+  const undo = page.getByRole('button', { name: 'Fortryd' });
+  const offers = page.getByRole('button', { name: /(Kylling|Oksekød|Svinekød|Uden kød)$/ });
+  const before = await offers.allTextContents();
+  await offers.first().click();
+  await expect(page.getByRole('status')).toHaveText(/tilføjet$/);
+  await undo.click();
+  await expect(page.getByRole('status')).toHaveText('Fortrudt');
+  await expect(undo).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Vælg en ret' })).toBeDisabled();
+  expect(await offers.allTextContents()).toEqual(before);
+
+  await allRecipes(page);
+  await recipe(page, 'Lasagne').click();
+  await page.getByRole('button', { name: 'Se indkøbsliste (1)' }).click();
+  await page.getByRole('button', { name: /^Lasagne: 1 gange/ }).click();
+  await page.getByRole('button', { name: 'Start ny uge' }).click();
+  await undo.click();
+  await page.getByRole('button', { name: 'Se indkøbsliste (1)' }).click();
+  await expect(page.getByRole('button', { name: /^Lasagne: 2 gange/ })).toBeVisible();
+  await page.getByRole('button', { name: 'Retter', exact: true }).click();
+
+  await page.getByRole('button', { name: 'Stem', exact: true }).click();
+  await page.getByRole('button', { name: '2', exact: true }).click();
+  await page.getByRole('button', { name: 'Ja', exact: true }).click();
+  await expect(page.getByText('Ret 2 af 8')).toBeVisible();
+  await undo.click();
+  await expect(page.getByText('Ret 1 af 8')).toBeVisible();
 });
 
 test('switches to English and remembers it', async ({ page }) => {

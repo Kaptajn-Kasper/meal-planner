@@ -66,6 +66,56 @@ describe('ChooseService', () => {
     expect(restored.choose.voters()).toBe(0);
   });
 
+  it('undoes the last change, on the plan and the way of choosing', () => {
+    const { choose, plan } = create();
+    choose.toggle('lasagne');
+    plan.cycleFactor('lasagne');
+    plan.show('list');
+    choose.startVote(2);
+    choose.answer(true);
+    const everything = () => [
+      plan.factors(),
+      choose.offers(),
+      choose.results(),
+      choose.vote(),
+      JSON.parse(localStorage.getItem('meal-planner-choose')!),
+    ];
+    const before = everything();
+    const changes = {
+      ADDED: () => choose.toggle(choose.offers()[0].id),
+      REMOVED: () => choose.toggle('lasagne'),
+      ANSWERED: () => choose.answer(false),
+      VOTE_CLEARED: () => choose.clearVote(),
+      NEW_WEEK: () => choose.startWeek(),
+    };
+    for (const [what, change] of Object.entries(changes)) {
+      change();
+      expect(choose.lastChange()?.what).toBe(what);
+      expect(everything()).not.toEqual(before);
+      choose.undo();
+      expect(everything()).toEqual(before);
+      choose.undo(); // Nothing left to undo
+      expect(everything()).toEqual(before);
+    }
+    expect(create().plan.factors()).toEqual({ lasagne: 2 });
+  });
+
+  it('stays where you are when undoing, and forgets a change once something else happens', () => {
+    const { choose, plan } = create();
+    choose.toggle('lasagne');
+    plan.show('list');
+    choose.toggle('lasagne');
+    expect(plan.screenState()).toBe('pick');
+    choose.show('list');
+    choose.undo();
+    expect([plan.screenState(), choose.way()]).toEqual(['pick', 'list']);
+
+    choose.toggle('moussaka');
+    choose.offerOthers();
+    choose.undo();
+    expect(plan.chosen().length).toBe(2);
+  });
+
   it('starts over from saved values it does not know', () => {
     for (const saved of ['not json', '7', '{"way": "dice"}', '{"way": "list", "offers": ["gone"]}']) {
       localStorage.setItem('meal-planner-choose', saved);

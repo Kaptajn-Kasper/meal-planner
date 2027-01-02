@@ -32,6 +32,9 @@ export class PlanService {
     }))
   );
 
+  /** How many times each chosen recipe is made, per recipe id. */
+  readonly factors = computed(() => this.plan().chosen);
+
   /** An empty plan has no list to show. */
   readonly screenState = computed<ScreenState>(() =>
     this.chosen().length > 0 ? this.plan().screen : 'pick'
@@ -58,7 +61,13 @@ export class PlanService {
 
   toggleRecipe(recipeId: string): void {
     const { [recipeId]: factor, ...others } = this.plan().chosen;
-    this.update({ chosen: factor === undefined ? { ...others, [recipeId]: 1 } : others });
+    this.choose(factor === undefined ? { ...others, [recipeId]: 1 } : others);
+  }
+
+  /** Replaces the chosen recipes. Without any there is no list to show, so that screen closes. */
+  choose(factors: Record<string, number>): void {
+    const screen = Object.keys(factors).length > 0 ? this.plan().screen : 'pick';
+    this.update({ screen, chosen: factors });
   }
 
   cycleFactor(recipeId: string): void {
@@ -72,7 +81,7 @@ export class PlanService {
   }
 
   clear(): void {
-    this.update({ screen: 'pick', chosen: {} });
+    this.choose({});
   }
 
   private update(change: Partial<SavedPlan>): void {

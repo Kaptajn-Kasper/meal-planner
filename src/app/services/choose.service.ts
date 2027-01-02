@@ -25,6 +25,15 @@ interface Choosing {
   answers: boolean[];
 }
 
+/** The latest thing that can be regretted. Not remembered between visits. */
+export interface Change {
+  /** Translation key under `CHANGE`. */
+  what: 'ADDED' | 'REMOVED' | 'NEW_WEEK' | 'ANSWERED' | 'VOTE_CLEARED' | 'UNDONE';
+  recipe?: Recipe;
+  /** How everything was, unless it can't be undone. */
+  before?: { factors: Record<string, number>; choosing: Choosing };
+}
+
 const NO_VOTE = { voters: 0, ballot: [], answers: [] };
 const START: Choosing = { way: 'turns', offers: [], offered: [], ...NO_VOTE };
 
@@ -43,7 +52,9 @@ export class ChooseService {
   private readonly storage = inject(StorageService);
   private readonly plan = inject(PlanService);
   private readonly state = signal<Choosing>(this.load());
+  private readonly change = signal<Change | undefined>(undefined);
 
+  readonly lastChange = this.change.asReadonly();
   readonly way = computed(() => this.state().way);
   readonly offers = computed(() => this.state().offers.map((id) => byId.get(id)!));
   readonly voters = computed(() => this.state().voters);
@@ -71,7 +82,7 @@ export class ChooseService {
   });
 
   constructor() {
-    if (this.offers().length === 0) this.offerOthers();
+    if (this.offers().length === 0) this.drawOffers();
   }
 
   show(way: Way): void {
@@ -79,12 +90,32 @@ export class ChooseService {
   }
 
   toggle(recipeId: string): void {
+    this.remember(this.plan.isChosen(recipeId) ? 'REMOVED' : 'ADDED', byId.get(recipeId));
     this.plan.toggleRecipe(recipeId);
-    if (this.state().offers.includes(recipeId)) this.offerOthers();
+    if (this.state().offers.includes(recipeId)) this.drawOffers();
+  }
+
+  offerOthers(): void {
+    this.forgetChange();
+    this.drawOffers();
+  }
+
+  /** Undoes the last change, but stays on the same screen and way to choose. */
+  undo(): void {
+    const before = this.change()?.before;
+    if (!before) return;
+    this.plan.choose(before.factors);
+    this.update({ ...before.choosing, way: this.way() });
+    this.change.set({ what: 'UNDONE' });
+  }
+
+  /** For when something else has happened, which undoing would also take back. */
+  forgetChange(): void {
+    this.change.set(undefined);
   }
 
   /** Offers recipes with different main ingredients, those not offered lately first. */
-  offerOthers(): void {
+  private drawOffers(): void {
     const { offers, offered } = this.state();
     const open = RECIPES.filter((r) => !this.plan.isChosen(r.id));
     let seen = offered;
@@ -98,22 +129,26 @@ export class ChooseService {
   }
 
   startVote(voters: number): void {
+    this.forgetChange();
     const open = RECIPES.filter((r) => !this.plan.isChosen(r.id));
     this.update({ voters, ballot: this.draw(open, BALLOT_PER_MAIN), answers: [] });
   }
 
   answer(yes: boolean): void {
+    this.remember('ANSWERED');
     this.update({ answers: [...this.state().answers, yes] });
   }
 
   clearVote(): void {
+    this.remember('VOTE_CLEARED');
     this.update(NO_VOTE);
   }
 
   startWeek(): void {
+    this.remember('NEW_WEEK');
     this.plan.clear();
     this.update({ ...NO_VOTE, offered: [] });
-    this.offerOthers();
+    this.drawOffers();
   }
 
   /** Ids of random recipes, up to `perMain` for each main ingredient. */
@@ -122,6 +157,14 @@ export class ChooseService {
       shuffle(pool.filter((r) => r.main === main)).slice(0, perMain)
     );
     return shuffle(picked).map((r) => r.id);
+  }
+
+  private remember(what: Change['what'], recipe?: Recipe): void {
+    this.change.set({
+      what,
+      recipe,
+      before: { factors: this.plan.factors(), choosing: this.state() },
+    });
   }
 
   private update(change: Partial<Choosing>): void {
