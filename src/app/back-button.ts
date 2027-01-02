@@ -1,4 +1,4 @@
-import { effect, untracked } from '@angular/core';
+import { effect } from '@angular/core';
 
 /**
  * Lets the browser's Back go back inside the app. There is one address for all of it, so without
@@ -20,8 +20,8 @@ export function backButton(isInside: () => boolean, goBack: () => void): void {
   window.addEventListener('popstate', () => {
     // Otherwise it was Forward, or a link to this page
     if (!isAt('first')) return;
-    if (!untracked(isInside)) return history.back();
+    if (!isInside()) return history.back();
     goBack();
-    untracked(addStepIfInside);
+    addStepIfInside();
   });
 }

@@ -10,6 +10,7 @@ repo. Modelled on [map-guesser-game](https://github.com/Kaptajn-Kasper/map-guess
 - `src/app/screens/` — `pick` (choose recipes) and `list` (shopping list); almost no logic
 - `src/app/services/plan.service.ts` — chosen recipes and the combined list; saved in the browser
 - `src/app/services/choose.service.ts` — taking turns and voting on recipes, and undoing the last change; saved in the browser
+- `src/app/back-button.ts` — makes the browser's Back go back inside the app; the same file in meal-planner, map-guesser-game and home-keeper
 - `src/app/focus.ts` — moves the keyboard on when a pressed button disappears
 - `src/app/undo-line/` — says what just changed, with Undo; in the bottom bar or side pane of both screens
 - `src/assets/data/` — recipes and ingredients, bundled into the app

@@ -22,14 +22,14 @@
 
 .top-row {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--kk-space-2);
   margin-bottom: var(--kk-space-6);
 
-  > :last-child {
-    margin-left: auto;
+  > :first-child {
+    margin-right: auto;
   }
 }
 
@@ -263,7 +263,6 @@ button.row {
 .row-name {
   flex: 1;
   min-width: 0;
-  overflow-wrap: break-word;
 }
 
 // A very narrow window, or much bigger text: the name gets a line to itself

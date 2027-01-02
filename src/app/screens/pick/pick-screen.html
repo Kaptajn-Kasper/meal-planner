@@ -3,7 +3,7 @@
     <div class="top-row">
       <img src="icon.svg" [alt]="'APP_NAME' | translate" class="logo" />
       @if (plan.chosen().length > 0) {
-      <button type="button" class="button new-week narrow-only" (click)="startWeek()">
+      <button type="button" class="button narrow-only" (click)="startWeek()">
         {{ 'NEW_WEEK' | translate }}
       </button>
       }
@@ -151,7 +151,7 @@
         class="button button--primary"
         [class.wide-only]="plan.chosen().length === 0"
         [disabled]="plan.chosen().length === 0"
-        (click)="seeList()"
+        (click)="choose.seeList()"
       >
         @if (plan.chosen().length > 0) {
           {{ 'PICK.SEE_LIST' | translate: { n: plan.chosen().length } }}

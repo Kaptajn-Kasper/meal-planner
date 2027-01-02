@@ -66,11 +66,6 @@ export class PickScreen {
     }));
   });
 
-  seeList(): void {
-    this.choose.forgetChange();
-    this.plan.show('list');
-  }
-
   // The button that was pressed disappears in the rest, so the keyboard moves to what comes next
 
   startWeek(): void {

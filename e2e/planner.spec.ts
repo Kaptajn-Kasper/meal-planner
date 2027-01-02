@@ -284,8 +284,8 @@ test('switches to English and remembers it', async ({ page }) => {
 test('goes back from the list with the Back button of the browser', async ({ page }) => {
   await page.goto('about:blank');
   await page.goto('/');
-  await page.getByRole('button', { name: 'Alle retter', exact: true }).click();
-  await page.getByRole('button', { name: /^Lasagne/ }).click();
+  await allRecipes(page);
+  await recipe(page, 'Lasagne').click();
   const toList = page.getByRole('button', { name: /^Se indkøbsliste/ });
   const list = page.getByRole('heading', { level: 1, name: 'Indkøb' });
 

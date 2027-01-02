@@ -12,4 +12,5 @@ body {
   font-size: var(--kk-text-body-size);
   line-height: var(--kk-text-body-line-height);
   color: var(--kk-color-on-surface);
+  overflow-wrap: break-word;
 }
