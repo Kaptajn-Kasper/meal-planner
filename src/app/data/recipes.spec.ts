@@ -20,6 +20,12 @@ describe('recipe data', () => {
     }
   });
 
+  it('feeds a whole number of people, where that is known', () => {
+    for (const { servings } of RECIPES) {
+      if (servings !== undefined) expect(Number.isInteger(servings) && servings > 0).toBe(true);
+    }
+  });
+
   it('only uses known ingredients, in positive amounts', () => {
     for (const recipe of RECIPES) {
       const entries = Object.entries(recipe.ingredients);

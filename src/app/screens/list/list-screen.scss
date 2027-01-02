@@ -36,6 +36,8 @@
 .factor {
   min-width: 52px;
   min-height: 44px;
+  padding: 0 var(--kk-space-3);
+  flex-shrink: 0;
   border: 1px solid var(--kk-color-outline);
   border-radius: var(--kk-radius-md);
   background: var(--kk-color-surface);

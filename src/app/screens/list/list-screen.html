@@ -32,9 +32,16 @@
             type="button"
             class="factor"
             (click)="changeFactor(c.recipe.id)"
-            [attr.aria-label]="'LIST.FACTOR_ARIA' | translate: { recipe: c.recipe.name[language.current()], n: factor(c.factor) }"
+            [attr.aria-label]="
+              (c.recipe.servings ? 'LIST.SERVES_ARIA' : 'LIST.FACTOR_ARIA')
+                | translate: { recipe: c.recipe.name[language.current()], n: number(c.factor * (c.recipe.servings ?? 1)) }
+            "
           >
-            ×{{ factor(c.factor) }}
+            @if (c.recipe.servings; as servings) {
+            {{ 'LIST.SERVES' | translate: { n: number(c.factor * servings) } }}
+            } @else {
+            ×{{ number(c.factor) }}
+            }
           </button>
           <button
             type="button"

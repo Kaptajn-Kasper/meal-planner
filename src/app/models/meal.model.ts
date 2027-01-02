@@ -31,6 +31,8 @@ export interface Recipe {
   source?: string;
   /** The recipe itself, if it is on the web. */
   url?: string;
+  /** How many people these amounts feed, if known: the source can be for another number. */
+  servings?: number;
   /** Amount per ingredient id. */
   ingredients: Record<string, number>;
 }

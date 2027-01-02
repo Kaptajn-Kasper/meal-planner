@@ -35,8 +35,8 @@ export class ListScreen {
     return `${this.numbers().format(amount)} ${unit}`;
   }
 
-  factor(factor: number): string {
-    return this.numbers().format(factor);
+  number(n: number): string {
+    return this.numbers().format(n);
   }
 
   changeFactor(recipeId: string): void {
