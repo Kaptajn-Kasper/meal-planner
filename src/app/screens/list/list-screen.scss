@@ -100,10 +100,6 @@ ul {
 
 // On a narrow screen the meals come first, then the list, and the copy button in a bar at the bottom
 @media (max-width: 899.98px) {
-  .side-pane {
-    display: contents;
-  }
-
   .bottom-bar {
     order: 1;
   }

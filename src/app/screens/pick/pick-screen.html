@@ -112,10 +112,10 @@
     }
   </div>
 
-  <div class="bottom-bar side-pane inset">
-    <h2 class="wide-only">{{ 'PICK.THIS_WEEK' | translate }}</h2>
+  <div class="side-pane">
+    <h2 [class.wide-only]="!weekOnPage()">{{ 'PICK.THIS_WEEK' | translate }}</h2>
     @if (plan.chosen().length > 0) {
-    <ul class="wide-only meals">
+    <ul class="meals" [class.wide-only]="!weekOnPage()">
       @for (c of plan.chosen(); track c.recipe.id; let i = $index) {
       <li>
         <span class="row-name">{{ c.recipe.name[language.current()] }}</span>
@@ -133,24 +133,27 @@
       }
     </ul>
     }
-    <app-undo-line />
-    <button
-      type="button"
-      class="button button--primary"
-      [disabled]="plan.chosen().length === 0"
-      (click)="seeList()"
-    >
+    <div class="bottom-bar inset" [class.empty]="plan.chosen().length === 0 && !choose.lastChange()">
+      <app-undo-line />
+      <button
+        type="button"
+        class="button button--primary"
+        [class.wide-only]="plan.chosen().length === 0"
+        [disabled]="plan.chosen().length === 0"
+        (click)="seeList()"
+      >
+        @if (plan.chosen().length > 0) {
+          {{ 'PICK.SEE_LIST' | translate: { n: plan.chosen().length } }}
+        } @else {
+          {{ 'PICK.NONE' | translate }}
+        }
+      </button>
       @if (plan.chosen().length > 0) {
-        {{ 'PICK.SEE_LIST' | translate: { n: plan.chosen().length } }}
-      } @else {
-        {{ 'PICK.NONE' | translate }}
+      <button type="button" class="button button--wide wide-only" (click)="startWeek()">
+        {{ 'NEW_WEEK' | translate }}
+      </button>
       }
-    </button>
-    @if (plan.chosen().length > 0) {
-    <button type="button" class="button button--wide wide-only" (click)="startWeek()">
-      {{ 'NEW_WEEK' | translate }}
-    </button>
-    }
+    </div>
   </div>
 </main>
 

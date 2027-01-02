@@ -87,6 +87,11 @@
   .wide-only {
     display: none !important;
   }
+
+  // What is in the pane is part of the page
+  .side-pane {
+    display: contents;
+  }
 }
 
 @media (min-width: 900px) {
@@ -136,17 +141,6 @@
 
       &:has(li + li) {
         min-height: 88px;
-      }
-    }
-
-    // Without anything to say it only waits for the next message
-    > app-undo-line {
-      &.shown {
-        margin-bottom: 0;
-      }
-
-      &:not(.shown) {
-        margin-bottom: calc(-1 * var(--kk-space-4));
       }
     }
   }

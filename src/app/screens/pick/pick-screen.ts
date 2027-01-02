@@ -39,6 +39,13 @@ export class PickScreen {
     };
   });
 
+  /** Whether narrow windows show the chosen meals: not where the ticks do, nor while people vote. */
+  readonly weekOnPage = computed(() => {
+    if (this.plan.chosen().length === 0) return false;
+    const way = this.choose.way();
+    return way === 'turns' || (way === 'vote' && this.choose.voters() > 0 && !this.choose.vote());
+  });
+
   /** Every recipe, by main ingredient and then by name. */
   readonly groups = computed(() => {
     const language = this.language.current();

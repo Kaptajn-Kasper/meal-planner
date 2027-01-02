@@ -28,7 +28,7 @@ const line = (page: Page, text: string) => page.getByRole('listitem').filter({ h
 
 test('combines the chosen recipes into one shopping list', async ({ page }) => {
   await allRecipes(page);
-  await expect(page.getByRole('button', { name: 'Vælg en ret' })).toBeDisabled();
+  await expect(page.getByRole('button', { name: /^Se indkøbsliste/ })).toHaveCount(0);
   await recipe(page, 'Lasagne').click();
   await recipe(page, 'Moussaka').click();
   await page.getByRole('button', { name: 'Se indkøbsliste (2)' }).click();
@@ -128,6 +128,31 @@ test('lets people take turns to pick one of three recipes', async ({ page }) => 
   await expect(page.getByRole('button', { name: 'Se indkøbsliste (1)' })).toBeEnabled();
 });
 
+test('shows what is chosen on the page while taking turns', async ({ page }) => {
+  const week = page.getByRole('heading', { name: 'Denne uge' });
+  const remove = page.getByRole('button', { name: /^Fjern / });
+  await expect(week).toHaveCount(0);
+  const offers = page.getByRole('button', { name: /(Kylling|Oksekød|Svinekød|Uden kød)$/ });
+  await offers.first().click();
+  await offers.first().click();
+  await expect(week).toBeVisible();
+  await expect(remove).toHaveCount(2);
+
+  // The list has ticks instead
+  await allRecipes(page);
+  await expect(week).toHaveCount(0);
+  await page.getByRole('button', { name: 'På skift' }).click();
+
+  await remove.first().press('Enter');
+  await expect(remove).toHaveCount(1);
+  await expect(remove).toBeFocused();
+  await remove.press('Enter');
+  await expect(page.getByRole('heading', { level: 1 })).toBeFocused();
+  await expect(week).toHaveCount(0);
+  await page.getByRole('button', { name: 'Fortryd' }).click();
+  await expect(remove).toHaveCount(1);
+});
+
 test('lets people vote and pick what most of them want', async ({ page }) => {
   await page.getByRole('button', { name: 'Stem', exact: true }).click();
   await page.getByRole('button', { name: '2', exact: true }).click();
@@ -144,6 +169,7 @@ test('lets people vote and pick what most of them want', async ({ page }) => {
   await expect(results.first()).toHaveText(/2 af 2/);
   await results.first().click();
   await expect(page.getByRole('button', { name: 'Se indkøbsliste (1)' })).toBeEnabled();
+  await expect(page.getByRole('heading', { name: 'Denne uge' })).toBeVisible();
 });
 
 test('can undo a pick, a new week and a vote', async ({ page }) => {
@@ -155,7 +181,7 @@ test('can undo a pick, a new week and a vote', async ({ page }) => {
   await undo.click();
   await expect(page.getByRole('status')).toHaveText('Fortrudt');
   await expect(undo).toHaveCount(0);
-  await expect(page.getByRole('button', { name: 'Vælg en ret' })).toBeDisabled();
+  await expect(page.getByRole('button', { name: /^Se indkøbsliste/ })).toHaveCount(0);
   expect(await offers.allTextContents()).toEqual(before);
 
   await allRecipes(page);

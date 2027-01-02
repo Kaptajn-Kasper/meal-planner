@@ -157,6 +157,30 @@ section {
   }
 }
 
+@media (max-width: 899.98px) {
+  .side-pane {
+    h2 {
+      margin: var(--kk-space-6) var(--gutter-right) 0 var(--gutter-left);
+      padding-bottom: var(--kk-space-2);
+      border-bottom: 1px solid var(--kk-color-outline-variant);
+      font-size: var(--kk-text-title-small-size);
+      line-height: var(--kk-text-title-small-line-height);
+      font-weight: var(--kk-text-title-small-weight);
+    }
+
+    ul {
+      margin: 0 var(--gutter-right) var(--kk-space-6) var(--gutter-left);
+    }
+  }
+
+  // Only waits for the next message
+  .bottom-bar.empty {
+    position: static;
+    padding-top: 0;
+    border: 0;
+  }
+}
+
 // ── Wide windows ────────────────────────────────────────────
 
 @media (min-width: 900px) {
@@ -175,6 +199,28 @@ section {
 
   .titles {
     flex: 999 1 360px;
+  }
+
+  .side-pane {
+    // Its contents are spaced like the rest of the pane
+    .bottom-bar {
+      display: contents;
+
+      > * {
+        flex-shrink: 0;
+      }
+    }
+
+    app-undo-line {
+      &.shown {
+        margin-bottom: 0;
+      }
+
+      // Without anything to say it only waits for the next message
+      &:not(.shown) {
+        margin-bottom: calc(-1 * var(--kk-space-4));
+      }
+    }
   }
 
   .narrow {
