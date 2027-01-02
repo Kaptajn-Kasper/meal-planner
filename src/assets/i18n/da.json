@@ -1,5 +1,6 @@
 {
   "NEW_WEEK": "Start ny uge",
+  "STARTED": "Startet {{day}}",
   "REMOVE": "Fjern {{recipe}}",
   "PICK": {
     "TITLE": "Hvad skal vi spise?",
@@ -12,13 +13,13 @@
     "WAY": {
       "turns": "På skift",
       "vote": "Stem",
-      "list": "Liste"
+      "list": "Alle retter"
     },
     "THIS_WEEK": "Denne uge"
   },
   "TURNS": {
-    "TITLE": "Hvem vælger nu?",
-    "TAGLINE": "Giv telefonen videre. Den, der har den, vælger én ret.",
+    "TITLE": "Vælg én ret",
+    "TAGLINE": "Så er det den næstes tur. Jeres retter bliver til én indkøbsliste.",
     "OTHERS": "Vis tre andre"
   },
   "VOTE": {
@@ -28,6 +29,10 @@
     "QUESTION": "Ret {{n}} af {{total}}. Har du lyst til den i denne uge?",
     "YES": "Ja",
     "NO": "Nej",
+    "STOP": "Stop afstemningen",
+    "HANDOVER": "Giv telefonen til person\u00a0{{n}}",
+    "DONE": "Person {{n}} er færdig.",
+    "READY": "Jeg er klar",
     "RESULT": "Det har I lyst til",
     "RESULT_TAGLINE": "Flest stemmer øverst. Tryk på dem, I vil have.",
     "COUNT": "{{n}} af {{total}}",
@@ -38,9 +43,11 @@
     "BACK": "Retter",
     "CHOSEN": "Valgte retter",
     "FACTOR_ARIA": "{{recipe}}: {{n}} gange opskriften. Tryk for at ændre",
-    "FACTOR_HINT": "Tryk på ×1 for at lave dobbelt eller halv portion. Tryk på en ret for at se opskriften.",
-    "COPY": "Kopiér til Påmindelser",
-    "COPIED": "Kopieret. Indsæt under “Fra madplan”.",
+    "SERVES": "{{n}} pers.",
+    "SERVES_ARIA": "{{recipe}}: {{n}} pers. Tryk for at ændre",
+    "FACTOR_HINT": "Tryk på tallet for dobbelt eller halv portion. Tryk på en ret for at se opskriften.",
+    "COPY": "Kopiér listen",
+    "COPIED": "Kopieret. Sæt den ind i Påmindelser eller en note.",
     "COPY_FAILED": "Listen kunne ikke kopieres",
     "RECIPES": "Retter"
   },

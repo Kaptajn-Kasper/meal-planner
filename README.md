@@ -47,6 +47,9 @@ Add it to [`src/assets/data/recipes.json`](src/assets/data/recipes.json):
 `main` is `chicken`, `beef`, `pork` or `meatless`. Leave out `source` for the family's own
 recipes, and `url` if the recipe isn't on the web.
 
+Add `"servings"` if you know how many people the amounts here feed. If they have been scaled,
+that isn't the number in the source. Without it the app shows ×1 instead.
+
 The keys under `ingredients` are ids from
 [`ingredients.json`](src/assets/data/ingredients.json), which decides the unit and the
 category. Add missing ones there. `npm test` checks that everything fits together.

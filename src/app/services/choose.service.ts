@@ -23,6 +23,8 @@ interface Choosing {
   ballot: string[];
   /** One answer per vote: the first voter's whole ballot, then the next voter's. */
   answers: boolean[];
+  /** The latest voter who has taken the phone. Votes saved by earlier versions don't have it. */
+  ready?: number;
 }
 
 /** The latest thing that can be regretted. Not remembered between visits. */
@@ -31,10 +33,10 @@ export interface Change {
   what: 'ADDED' | 'REMOVED' | 'NEW_WEEK' | 'ANSWERED' | 'VOTE_CLEARED' | 'UNDONE';
   recipe?: Recipe;
   /** How everything was, unless it can't be undone. */
-  before?: { factors: Record<string, number>; choosing: Choosing };
+  before?: { factors: Record<string, number>; started?: number; choosing: Choosing };
 }
 
-const NO_VOTE = { voters: 0, ballot: [], answers: [] };
+const NO_VOTE = { voters: 0, ballot: [], answers: [], ready: 1 };
 const START: Choosing = { way: 'turns', offers: [], offered: [], ...NO_VOTE };
 
 const byId = new Map(RECIPES.map((r) => [r.id, r]));
@@ -70,6 +72,13 @@ export class ChooseService {
       voter: Math.floor(answers.length / ballot.length) + 1,
     };
   });
+  /** The voter who is to have the phone now, until they say that they have it. */
+  readonly handover = computed(() => {
+    const vote = this.vote();
+    return vote && vote.number === 1 && vote.voter > 1 && vote.voter !== this.state().ready
+      ? vote.voter
+      : undefined;
+  });
   /** The recipes voted on, the most wanted first. */
   readonly results = computed(() => {
     const { ballot, answers } = this.state();
@@ -104,7 +113,7 @@ export class ChooseService {
   undo(): void {
     const before = this.change()?.before;
     if (!before) return;
-    this.plan.choose(before.factors);
+    this.plan.choose(before.factors, before.started);
     this.update({ ...before.choosing, way: this.way() });
     this.change.set({ what: 'UNDONE' });
   }
@@ -131,12 +140,20 @@ export class ChooseService {
   startVote(voters: number): void {
     this.forgetChange();
     const open = RECIPES.filter((r) => !this.plan.isChosen(r.id));
-    this.update({ voters, ballot: this.draw(open, BALLOT_PER_MAIN), answers: [] });
+    this.update({ voters, ballot: this.draw(open, BALLOT_PER_MAIN), answers: [], ready: 1 });
   }
 
   answer(yes: boolean): void {
+    // The second press of a double tap can come before the page has changed
+    if (!this.vote() || this.handover()) return;
     this.remember('ANSWERED');
     this.update({ answers: [...this.state().answers, yes] });
+  }
+
+  /** Nobody can undo the answers of the person before them. */
+  takeOver(): void {
+    this.forgetChange();
+    this.update({ ready: this.handover() });
   }
 
   clearVote(): void {
@@ -163,7 +180,7 @@ export class ChooseService {
     this.change.set({
       what,
       recipe,
-      before: { factors: this.plan.factors(), choosing: this.state() },
+      before: { factors: this.plan.factors(), started: this.plan.started(), choosing: this.state() },
     });
   }
 

@@ -24,7 +24,7 @@ repo. Modelled on [map-guesser-game](https://github.com/Kaptajn-Kasper/map-guess
 ## Conventions
 
 - Neutral look, not the game's: colours only through the `--kk-color-*` role tokens, so dark mode (follows the system) works. No shadows.
-- One HTML for every window size, in reading order; CSS does the moving. From 900 px the bottom bar becomes a pane at the side (`.side-pane`); `.wide-only` and `.narrow-only` hide what the other layout has. The bottom bar stays in view only when the window is at least 600 px tall. When a pressed button disappears, move focus to what comes next (`focus.ts`).
+- One HTML for every window size, in reading order; CSS does the moving. From 900 px the bottom bar becomes a pane at the side (`.side-pane`, whose parts are otherwise just part of the page); `.wide-only` and `.narrow-only` hide what the other layout has. The bottom bar stays in view only when the window is at least 600 px tall. When a pressed button disappears, move focus to what comes next (`focus.ts`).
 - The list is copied to Apple Reminders and ticked off there. It must be copied as formatted text (HTML): Reminders makes one big item of plain text. It drops indentation, so category names are in capitals.
 - An ingredient has one unit, used by every recipe, so amounts can be added up.
 - Recipe and ingredient ids are saved in people's browsers: don't rename them.

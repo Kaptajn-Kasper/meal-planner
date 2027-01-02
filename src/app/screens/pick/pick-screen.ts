@@ -31,12 +31,28 @@ export class PickScreen {
     if (this.choose.way() === 'list') return keys('PICK.TITLE', 'PICK.TAGLINE');
     if (total === 0) return keys('VOTE.TITLE', 'VOTE.TAGLINE');
     if (!vote) return keys('VOTE.RESULT', 'VOTE.RESULT_TAGLINE');
+    const next = this.choose.handover();
+    if (next) {
+      return {
+        title: 'VOTE.HANDOVER',
+        titleValues: { n: next },
+        tagline: 'VOTE.DONE',
+        taglineValues: { n: next - 1 },
+      };
+    }
     return {
       title: 'VOTE.PERSON',
       titleValues: { n: vote.voter, total },
       tagline: 'VOTE.QUESTION',
       taglineValues: { n: vote.number, total: this.choose.ballotSize() },
     };
+  });
+
+  /** Whether narrow windows show the chosen meals: not where the ticks do, nor while people vote. */
+  readonly weekOnPage = computed(() => {
+    if (this.plan.chosen().length === 0) return false;
+    const way = this.choose.way();
+    return way === 'turns' || (way === 'vote' && this.choose.voters() > 0 && !this.choose.vote());
   });
 
   /** Every recipe, by main ingredient and then by name. */
@@ -79,7 +95,12 @@ export class PickScreen {
 
   answer(yes: boolean): void {
     this.choose.answer(yes);
-    if (!this.choose.vote()) this.focus('title');
+    if (!this.choose.vote() || this.choose.handover()) this.focus('title');
+  }
+
+  takeOver(): void {
+    this.choose.takeOver();
+    this.focus('title');
   }
 
   clearVote(): void {

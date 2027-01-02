@@ -36,6 +36,8 @@
 .factor {
   min-width: 52px;
   min-height: 44px;
+  padding: 0 var(--kk-space-3);
+  flex-shrink: 0;
   border: 1px solid var(--kk-color-outline);
   border-radius: var(--kk-radius-md);
   background: var(--kk-color-surface);
@@ -100,10 +102,6 @@ ul {
 
 // On a narrow screen the meals come first, then the list, and the copy button in a bar at the bottom
 @media (max-width: 899.98px) {
-  .side-pane {
-    display: contents;
-  }
-
   .bottom-bar {
     order: 1;
   }
@@ -111,7 +109,7 @@ ul {
 
 @media (min-width: 900px) {
   .screen--wide {
-    --above-pane: 140px;
+    --above-pane: 160px;
     grid-template-columns: var(--pane) minmax(0, 1fr);
   }
 

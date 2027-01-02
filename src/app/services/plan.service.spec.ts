@@ -53,6 +53,37 @@ describe('PlanService', () => {
     expect(create().screenState()).toBe('pick');
   });
 
+  it('knows when the week started, until the plan is empty', () => {
+    const plan = create();
+    expect(plan.started()).toBeUndefined();
+    const before = Date.now();
+    plan.toggleRecipe('lasagne');
+    const started = plan.started()!;
+    expect(started).toBeGreaterThanOrEqual(before);
+    vi.spyOn(Date, 'now').mockReturnValue(started + 1e9);
+    plan.toggleRecipe('moussaka');
+    plan.toggleRecipe('lasagne');
+    plan.cycleFactor('moussaka');
+    expect(create().started()).toBe(started);
+
+    const restored = create();
+    restored.clear();
+    expect(restored.started()).toBeUndefined();
+    restored.toggleRecipe('lasagne');
+    expect(restored.started()).toBe(started + 1e9);
+    vi.restoreAllMocks();
+  });
+
+  it('loads plans without a usable start, and never makes one up', () => {
+    for (const start of ['', ', "started": "monday"', ', "started": 1e300']) {
+      localStorage.setItem('meal-planner-plan', `{"chosen": {"lasagne": 2}, "screen": "list"${start}}`);
+      const plan = create();
+      expect([plan.factors(), plan.screenState(), plan.started()]).toEqual([{ lasagne: 2 }, 'list', undefined]);
+      plan.toggleRecipe('moussaka');
+      expect(plan.started()).toBeUndefined();
+    }
+  });
+
   it('ignores saved values it does not know', () => {
     for (const saved of ['not json', '7', '{"chosen": {"gone": 1, "lasagne": 99}, "screen": "list"}']) {
       localStorage.setItem('meal-planner-plan', saved);

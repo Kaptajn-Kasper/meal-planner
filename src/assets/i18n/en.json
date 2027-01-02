@@ -1,5 +1,6 @@
 {
   "NEW_WEEK": "Start new week",
+  "STARTED": "Started {{day}}",
   "REMOVE": "Remove {{recipe}}",
   "PICK": {
     "TITLE": "What's for dinner?",
@@ -12,13 +13,13 @@
     "WAY": {
       "turns": "Take turns",
       "vote": "Vote",
-      "list": "List"
+      "list": "All meals"
     },
     "THIS_WEEK": "This week"
   },
   "TURNS": {
-    "TITLE": "Whose turn is it?",
-    "TAGLINE": "Pass the phone around. Whoever has it picks one meal.",
+    "TITLE": "Pick one meal",
+    "TAGLINE": "Then it's the next person's turn. Your meals become one shopping list.",
     "OTHERS": "Show three others"
   },
   "VOTE": {
@@ -28,6 +29,10 @@
     "QUESTION": "Meal {{n}} of {{total}}. Would you like it this week?",
     "YES": "Yes",
     "NO": "No",
+    "STOP": "Stop voting",
+    "HANDOVER": "Pass the phone to person\u00a0{{n}}",
+    "DONE": "Person {{n}} is done.",
+    "READY": "I'm ready",
     "RESULT": "This is what you want",
     "RESULT_TAGLINE": "Most votes first. Tap the ones you want.",
     "COUNT": "{{n}} of {{total}}",
@@ -38,9 +43,11 @@
     "BACK": "Meals",
     "CHOSEN": "Chosen meals",
     "FACTOR_ARIA": "{{recipe}}: {{n}} times the recipe. Tap to change",
-    "FACTOR_HINT": "Tap ×1 to make a double or half portion. Tap a meal to see the recipe.",
-    "COPY": "Copy for Reminders",
-    "COPIED": "Copied. Paste it into your list in Reminders.",
+    "SERVES": "Serves {{n}}",
+    "SERVES_ARIA": "{{recipe}}: Serves {{n}}. Tap to change",
+    "FACTOR_HINT": "Tap the number for a double or half portion. Tap a meal to see the recipe.",
+    "COPY": "Copy the list",
+    "COPIED": "Copied. Paste it into Reminders or a note.",
     "COPY_FAILED": "The list could not be copied",
     "RECIPES": "Meals"
   },

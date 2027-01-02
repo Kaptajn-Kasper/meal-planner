@@ -12,6 +12,8 @@ interface SavedPlan {
   screen: ScreenState;
   /** How many times each chosen recipe is made, per recipe id. */
   chosen: Record<string, number>;
+  /** When the first recipe was chosen. Plans saved by earlier versions don't have it. */
+  started?: number;
 }
 
 export interface ChosenRecipe {
@@ -34,6 +36,8 @@ export class PlanService {
 
   /** How many times each chosen recipe is made, per recipe id. */
   readonly factors = computed(() => this.plan().chosen);
+
+  readonly started = computed(() => this.plan().started);
 
   /** An empty plan has no list to show. */
   readonly screenState = computed<ScreenState>(() =>
@@ -61,13 +65,18 @@ export class PlanService {
 
   toggleRecipe(recipeId: string): void {
     const { [recipeId]: factor, ...others } = this.plan().chosen;
-    this.choose(factor === undefined ? { ...others, [recipeId]: 1 } : others);
+    const started = this.chosen().length === 0 ? Date.now() : this.started();
+    this.choose(factor === undefined ? { ...others, [recipeId]: 1 } : others, started);
   }
 
   /** Replaces the chosen recipes. Without any there is no list to show, so that screen closes. */
-  choose(factors: Record<string, number>): void {
-    const screen = Object.keys(factors).length > 0 ? this.plan().screen : 'pick';
-    this.update({ screen, chosen: factors });
+  choose(factors: Record<string, number>, started?: number): void {
+    const any = Object.keys(factors).length > 0;
+    this.update({
+      screen: any ? this.plan().screen : 'pick',
+      chosen: factors,
+      started: any ? started : undefined,
+    });
   }
 
   cycleFactor(recipeId: string): void {
@@ -100,9 +109,12 @@ export class PlanService {
     const chosen = Object.entries(saved?.chosen ?? {}).filter(
       ([id, factor]) => FACTORS.includes(factor) && RECIPES.some((r) => r.id === id)
     );
+    const started = saved?.started;
+    const isTime = typeof started === 'number' && !Number.isNaN(new Date(started).getTime());
     return {
       screen: saved?.screen === 'list' ? 'list' : 'pick',
       chosen: Object.fromEntries(chosen),
+      started: isTime && chosen.length > 0 ? started : undefined,
     };
   }
 }

@@ -33,7 +33,7 @@ for (const [width, height] of [
       await expect(offers.first()).toBeInViewport({ ratio: 0.5 });
       await noSidewaysScroll(page);
 
-      await page.getByRole('button', { name: 'Liste', exact: true }).click();
+      await page.getByRole('button', { name: 'Alle retter', exact: true }).click();
       for (const name of [/^Lasagne/, /^Moussaka/, /^Kokossuppe/, /^Tarteletter/]) {
         await page.getByRole('button', { name }).click();
       }
@@ -44,7 +44,7 @@ for (const [width, height] of [
       await noSidewaysScroll(page);
 
       await toList(page).click();
-      const copy = page.getByRole('button', { name: 'Kopiér til Påmindelser' });
+      const copy = page.getByRole('button', { name: 'Kopiér listen' });
       if (!tall) await copy.scrollIntoViewIfNeeded();
       await expect(copy).toBeInViewport({ ratio: 1 });
       await noSidewaysScroll(page);
@@ -55,11 +55,11 @@ for (const [width, height] of [
       const title = (name: string) => page.getByRole('heading', { level: 1, name });
       const offers = page.getByRole('button', { name: /(Kylling|Oksekød|Svinekød|Uden kød)$/ });
       await offers.first().press('Enter');
-      await expect(title('Hvem vælger nu?')).toBeFocused();
+      await expect(title('Vælg én ret')).toBeFocused();
       await page.keyboard.press('Tab');
       await expect(offers.first()).toBeFocused();
 
-      await page.getByRole('button', { name: 'Liste', exact: true }).focus();
+      await page.getByRole('button', { name: 'Alle retter', exact: true }).focus();
       await page.keyboard.press('Enter');
       const recipes = await page.getByRole('button', { name: /(HelloFresh|Mummum\.dk|Familien)$/ }).count();
       for (let i = 0; i < recipes; i++) {
@@ -84,7 +84,7 @@ for (const [width, height] of [
 
     test('keeps this week beside the recipes and the shopping list', async ({ page }) => {
       await page.goto('/');
-      await page.getByRole('button', { name: 'Liste', exact: true }).click();
+      await page.getByRole('button', { name: 'Alle retter', exact: true }).click();
       const recipes = page.getByRole('button', { name: /(HelloFresh|Mummum\.dk|Familien)$/ });
       for (let i = 0; i < 14; i++) await recipes.nth(i).click();
       const end = () => page.evaluate(() => scrollTo(0, document.body.scrollHeight));
@@ -119,7 +119,7 @@ for (const [width, height] of [
 
       await toList(page).click();
       await expect(page.getByRole('heading', { level: 1, name: 'Indkøb' })).toBeFocused();
-      const copy = page.getByRole('button', { name: 'Kopiér til Påmindelser' });
+      const copy = page.getByRole('button', { name: 'Kopiér listen' });
       await expect(copy).toBeInViewport({ ratio: 1 });
       await end();
       await expect(copy).toBeInViewport({ ratio: 1 });
