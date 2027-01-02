@@ -51,11 +51,6 @@ export class ListScreen {
     this.focus({ remove: index });
   }
 
-  back(): void {
-    this.choose.forgetChange();
-    this.plan.show('pick');
-  }
-
   async copy(): Promise<void> {
     this.choose.forgetChange();
     const copied = await this.clipboard.copyLines(this.lines());

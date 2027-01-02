@@ -101,13 +101,13 @@ ul {
 }
 
 // On a narrow screen the meals come first, then the list, and the copy button in a bar at the bottom
-@media (max-width: 899.98px) {
+@media (max-width: 56.24rem) {
   .bottom-bar {
     order: 1;
   }
 }
 
-@media (min-width: 900px) {
+@media (min-width: 56.25rem) {
   .screen--wide {
     --above-pane: 160px;
     grid-template-columns: var(--pane) minmax(0, 1fr);

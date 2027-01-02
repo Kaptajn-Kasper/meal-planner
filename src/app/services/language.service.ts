@@ -33,7 +33,7 @@ export class LanguageService {
   }
 
   private apply(language: Language): void {
-    this.translate.use(language);
+    this.translate.use(language).subscribe(() => (document.title = this.translate.instant('APP_NAME')));
     document.documentElement.lang = language;
   }
 

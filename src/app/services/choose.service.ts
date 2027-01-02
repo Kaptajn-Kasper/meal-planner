@@ -123,6 +123,16 @@ export class ChooseService {
     this.change.set(undefined);
   }
 
+  seeList(): void {
+    this.forgetChange();
+    this.plan.show('list');
+  }
+
+  leaveList(): void {
+    this.forgetChange();
+    this.plan.show('pick');
+  }
+
   /** Offers recipes with different main ingredients, those not offered lately first. */
   private drawOffers(): void {
     const { offers, offered } = this.state();

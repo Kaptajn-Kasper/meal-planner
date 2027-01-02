@@ -132,3 +132,21 @@ for (const [width, height] of [
     });
   });
 }
+
+/** A phone zoomed to 200 %. */
+test.describe('195 × 422', () => {
+  test.use({ viewport: { width: 195, height: 422 } });
+
+  test('fits without scrolling sideways', async ({ page }) => {
+    await page.goto('/');
+    await noSidewaysScroll(page);
+    await page.getByRole('button', { name: 'Alle retter', exact: true }).click();
+    await page.getByRole('button', { name: /^Karbonader/ }).click();
+    await noSidewaysScroll(page);
+    await toList(page).click();
+
+    // The name has room beside or above the buttons: a few lines, not one letter on each
+    expect((await page.getByRole('link', { name: /^Karbonader/ }).boundingBox())!.width).toBeGreaterThan(100);
+    await noSidewaysScroll(page);
+  });
+});
