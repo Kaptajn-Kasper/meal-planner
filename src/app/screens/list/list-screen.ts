@@ -1,5 +1,6 @@
-import { Component, ElementRef, Injector, afterNextRender, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { focusAfterChange } from '../../focus';
 import { ShoppingItem } from '../../models/meal.model';
 import { ChooseService } from '../../services/choose.service';
 import { ClipboardService } from '../../services/clipboard.service';
@@ -19,8 +20,7 @@ export class ListScreen {
   readonly language = inject(LanguageService);
   private readonly translate = inject(TranslateService);
   private readonly clipboard = inject(ClipboardService);
-  private readonly page = inject<ElementRef<HTMLElement>>(ElementRef);
-  private readonly injector = inject(Injector);
+  private readonly focus = focusAfterChange();
 
   /** Translation key of the message about the last copy, if there is one to show. */
   readonly copyMessage = signal('');
@@ -48,14 +48,7 @@ export class ListScreen {
   remove(recipeId: string, index: number): void {
     this.choose.toggle(recipeId);
     this.copyMessage.set('');
-    // The pressed button is gone: move on to the next one. Without any, the other screen opens.
-    afterNextRender(
-      () => {
-        const buttons = this.page.nativeElement.querySelectorAll<HTMLElement>('.remove');
-        buttons[Math.min(index, buttons.length - 1)]?.focus();
-      },
-      { injector: this.injector }
-    );
+    this.focus({ remove: index });
   }
 
   back(): void {

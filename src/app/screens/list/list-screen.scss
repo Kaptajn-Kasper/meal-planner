@@ -46,25 +46,7 @@
 }
 
 .remove {
-  width: 44px;
-  height: 44px;
-  flex-shrink: 0;
   margin-left: calc(-1 * var(--kk-space-2));
-  padding: 0;
-  border: 0;
-  border-radius: var(--kk-radius-md);
-  background: transparent;
-  color: inherit;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-
-  path {
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.5;
-    stroke-linecap: round;
-  }
 }
 
 .hint {
@@ -113,5 +95,61 @@ ul {
 
   &:empty {
     margin: 0;
+  }
+}
+
+// On a narrow screen the meals come first, then the list, and the copy button in a bar at the bottom
+@media (max-width: 899.98px) {
+  .side-pane {
+    display: contents;
+  }
+
+  .bottom-bar {
+    order: 1;
+  }
+}
+
+@media (min-width: 900px) {
+  .screen--wide {
+    --above-pane: 140px;
+    grid-template-columns: var(--pane) minmax(0, 1fr);
+  }
+
+  .side-pane {
+    margin: var(--kk-space-4) 0 0 var(--gutter-left);
+    padding: var(--kk-space-4);
+
+    .meals,
+    .chosen,
+    .bottom-bar {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+    }
+
+    .meals {
+      min-height: 88px;
+    }
+
+    .portion {
+      padding: var(--kk-space-1) 0;
+    }
+  }
+
+  // A category is never split
+  .sections {
+    columns: 2;
+    column-gap: var(--kk-space-2);
+  }
+
+  section {
+    margin: 0;
+    padding: var(--kk-space-4) 0;
+    break-inside: avoid;
+
+    &:last-of-type {
+      margin: 0;
+    }
   }
 }

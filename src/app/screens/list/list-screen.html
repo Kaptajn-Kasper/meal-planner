@@ -1,4 +1,4 @@
-<main class="screen">
+<main class="screen screen--wide">
   <div class="inset">
     <div class="top-row">
       <button type="button" class="button back" (click)="back()">
@@ -13,58 +13,63 @@
     </div>
 
     <h1 class="title" tabindex="-1">{{ 'LIST.TITLE' | translate }}</h1>
-
-    <div class="chosen" role="group" [attr.aria-label]="'LIST.CHOSEN' | translate">
-      @for (c of plan.chosen(); track c.recipe.id; let i = $index) {
-      <div class="portion">
-        @if (c.recipe.url; as url) {
-        <a class="row-name" [href]="url" target="_blank" rel="noopener">{{ c.recipe.name[language.current()] }}</a>
-        } @else {
-        <span class="row-name">{{ c.recipe.name[language.current()] }}</span>
-        }
-        <button
-          type="button"
-          class="factor"
-          (click)="changeFactor(c.recipe.id)"
-          [attr.aria-label]="'LIST.FACTOR_ARIA' | translate: { recipe: c.recipe.name[language.current()], n: factor(c.factor) }"
-        >
-          ×{{ factor(c.factor) }}
-        </button>
-        <button
-          type="button"
-          class="remove"
-          (click)="remove(c.recipe.id, i)"
-          [attr.aria-label]="'LIST.REMOVE' | translate: { recipe: c.recipe.name[language.current()] }"
-        >
-          <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
-            <path d="M2 2l8 8M10 2l-8 8"></path>
-          </svg>
-        </button>
-      </div>
-      }
-    </div>
-    <p class="hint">{{ 'LIST.FACTOR_HINT' | translate }}</p>
   </div>
 
-  @for (section of plan.sections(); track section.category) {
-  <section>
-    <h2 class="inset">{{ 'CATEGORY.' + section.category | translate }}</h2>
-    <ul>
-      @for (item of section.items; track item.ingredient.id) {
-      <li class="row">
-        <span class="row-name">{{ item.ingredient.name[language.current()] }}</span>
-        <span class="amount">{{ amount(item) }}</span>
-      </li>
-      }
-    </ul>
-  </section>
-  }
+  <div class="side-pane">
+    <div class="inset meals">
+      <div class="chosen" role="group" [attr.aria-label]="'LIST.CHOSEN' | translate">
+        @for (c of plan.chosen(); track c.recipe.id; let i = $index) {
+        <div class="portion">
+          @if (c.recipe.url; as url) {
+          <a class="row-name" [href]="url" target="_blank" rel="noopener">{{ c.recipe.name[language.current()] }}</a>
+          } @else {
+          <span class="row-name">{{ c.recipe.name[language.current()] }}</span>
+          }
+          <button
+            type="button"
+            class="factor"
+            (click)="changeFactor(c.recipe.id)"
+            [attr.aria-label]="'LIST.FACTOR_ARIA' | translate: { recipe: c.recipe.name[language.current()], n: factor(c.factor) }"
+          >
+            ×{{ factor(c.factor) }}
+          </button>
+          <button
+            type="button"
+            class="remove"
+            (click)="remove(c.recipe.id, i)"
+            [attr.aria-label]="'REMOVE' | translate: { recipe: c.recipe.name[language.current()] }"
+          >
+            <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
+              <path d="M2 2l8 8M10 2l-8 8"></path>
+            </svg>
+          </button>
+        </div>
+        }
+      </div>
+      <p class="hint">{{ 'LIST.FACTOR_HINT' | translate }}</p>
+    </div>
+    <div class="bottom-bar inset">
+      <app-undo-line />
+      <p class="copy-message" role="status">{{ copyMessage() ? (copyMessage() | translate) : '' }}</p>
+      <button type="button" class="button button--primary" (click)="copy()">
+        {{ 'LIST.COPY' | translate }}
+      </button>
+    </div>
+  </div>
 
-  <div class="bottom-bar inset">
-    <app-undo-line />
-    <p class="copy-message" role="status">{{ copyMessage() ? (copyMessage() | translate) : '' }}</p>
-    <button type="button" class="button button--primary" (click)="copy()">
-      {{ 'LIST.COPY' | translate }}
-    </button>
+  <div class="sections">
+    @for (section of plan.sections(); track section.category) {
+    <section>
+      <h2 class="inset">{{ 'CATEGORY.' + section.category | translate }}</h2>
+      <ul>
+        @for (item of section.items; track item.ingredient.id) {
+        <li class="row">
+          <span class="row-name">{{ item.ingredient.name[language.current()] }}</span>
+          <span class="amount">{{ amount(item) }}</span>
+        </li>
+        }
+      </ul>
+    </section>
+    }
   </div>
 </main>

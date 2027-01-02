@@ -1,7 +1,8 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, ElementRef, Injector, afterNextRender, computed, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { RECIPES } from '../../data/recipes';
+import { focusAfterChange } from '../../focus';
 import { MAINS } from '../../models/meal.model';
 import { ChooseService, WAYS } from '../../services/choose.service';
 import { LanguageService } from '../../services/language.service';
@@ -18,9 +19,25 @@ export class PickScreen {
   readonly plan = inject(PlanService);
   readonly choose = inject(ChooseService);
   readonly language = inject(LanguageService);
-  private readonly page = inject<ElementRef<HTMLElement>>(ElementRef);
-  private readonly injector = inject(Injector);
+  private readonly focus = focusAfterChange();
   readonly ways = WAYS;
+
+  /** Translation keys of the title and the line under it, and what to fill in. */
+  readonly heading = computed(() => {
+    const total = this.choose.voters();
+    const vote = this.choose.vote();
+    const keys = (title: string, tagline: string) => ({ title, tagline, titleValues: {}, taglineValues: {} });
+    if (this.choose.way() === 'turns') return keys('TURNS.TITLE', 'TURNS.TAGLINE');
+    if (this.choose.way() === 'list') return keys('PICK.TITLE', 'PICK.TAGLINE');
+    if (total === 0) return keys('VOTE.TITLE', 'VOTE.TAGLINE');
+    if (!vote) return keys('VOTE.RESULT', 'VOTE.RESULT_TAGLINE');
+    return {
+      title: 'VOTE.PERSON',
+      titleValues: { n: vote.voter, total },
+      tagline: 'VOTE.QUESTION',
+      taglineValues: { n: vote.number, total: this.choose.ballotSize() },
+    };
+  });
 
   /** Every recipe, by main ingredient and then by name. */
   readonly groups = computed(() => {
@@ -38,36 +55,35 @@ export class PickScreen {
     this.plan.show('list');
   }
 
-  // The button that was pressed disappears in the rest, so the keyboard moves to the title
+  // The button that was pressed disappears in the rest, so the keyboard moves to what comes next
 
   startWeek(): void {
     this.choose.startWeek();
-    this.focusTitle();
+    this.focus('title');
   }
 
   takeTurn(recipeId: string): void {
     this.choose.toggle(recipeId);
-    this.focusTitle();
+    this.focus('title');
+  }
+
+  remove(recipeId: string, index: number): void {
+    this.choose.toggle(recipeId);
+    this.focus({ remove: index });
   }
 
   startVote(voters: number): void {
     this.choose.startVote(voters);
-    this.focusTitle();
+    this.focus('title');
   }
 
   answer(yes: boolean): void {
     this.choose.answer(yes);
-    if (!this.choose.vote()) this.focusTitle();
+    if (!this.choose.vote()) this.focus('title');
   }
 
   clearVote(): void {
     this.choose.clearVote();
-    this.focusTitle();
-  }
-
-  private focusTitle(): void {
-    afterNextRender(() => this.page.nativeElement.querySelector('h1')?.focus(), {
-      injector: this.injector,
-    });
+    this.focus('title');
   }
 }

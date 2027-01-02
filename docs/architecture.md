@@ -25,9 +25,10 @@ flowchart TB
 ## Inside the app
 
 There are two screens, one for picking recipes and one for the shopping list. They hold
-almost no logic. The HTML is the same at every window size; CSS puts the recipes in two
-columns from 900 px, and keeps the bar at the bottom in view when the window is at least
-600 px tall.
+almost no logic. The HTML is the same at every window size; from 900 px,
+CSS puts the lists in two columns and the chosen meals and main buttons in a pane beside
+them. In narrower windows the main button is in a bar at the bottom, which stays in view when
+the window is at least 600 px tall.
 
 | Part | What it does |
 |---|---|

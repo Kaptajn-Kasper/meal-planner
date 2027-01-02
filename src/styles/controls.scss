@@ -42,7 +42,7 @@
   border-top: 1px solid var(--kk-color-outline-variant);
 }
 
-@media (min-height: 600px) {
+@media (min-height: 600px) and (max-width: 899.98px) {
   .bottom-bar {
     position: sticky;
     bottom: 0;
@@ -55,23 +55,98 @@
   }
 }
 
+// The × of a chosen meal
+.remove {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--kk-radius-md);
+  background: transparent;
+  color: inherit;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+
+  path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+  }
+
+  &:focus-visible {
+    outline-offset: -2px;
+  }
+}
+
+// ── Wide windows: a pane beside the lists ───────────────────
+
+@media (max-width: 899.98px) {
+  .wide-only {
+    display: none !important;
+  }
+}
+
 @media (min-width: 900px) {
+  .narrow-only {
+    display: none !important;
+  }
+
   .screen--wide {
-    max-width: 800px;
+    --pane: clamp(280px, 30%, 320px);
+    --above-pane: 84px;
+    max-width: 1120px;
+    padding-bottom: var(--kk-space-8);
+    display: grid;
+    grid-template: auto 1fr / minmax(0, 1fr) var(--pane);
+    column-gap: var(--kk-space-6);
 
-    .bottom-bar {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: var(--kk-space-6);
+    > :first-child {
+      grid-column: 1 / -1;
+    }
+  }
 
-      app-undo-line {
-        flex: 1;
+  // Stays in view while the lists scroll
+  .side-pane {
+    position: sticky;
+    top: var(--kk-space-4);
+    align-self: start;
+    // Fits below what is above it on an unscrolled page, unless that leaves too little
+    max-height: min(100dvh - 32px, max(320px, 100dvh - var(--above-pane) - 16px));
+    margin: 0 var(--gutter-right) 0 0;
+    padding: var(--kk-space-6);
+    overflow-y: auto;
+    border: 0;
+    border-radius: var(--kk-radius-lg);
+    background: var(--kk-color-surface-container);
+    display: flex;
+    flex-direction: column;
+    gap: var(--kk-space-4);
+
+    > * {
+      flex-shrink: 0;
+    }
+
+    // In a low window the meals scroll, so that the buttons stay in view
+    > .meals {
+      flex-shrink: 1;
+      overflow-y: auto;
+
+      &:has(li + li) {
+        min-height: 88px;
+      }
+    }
+
+    // Without anything to say it only waits for the next message
+    > app-undo-line {
+      &.shown {
         margin-bottom: 0;
       }
 
-      .button--primary {
-        width: 320px;
+      &:not(.shown) {
+        margin-bottom: calc(-1 * var(--kk-space-4));
       }
     }
   }

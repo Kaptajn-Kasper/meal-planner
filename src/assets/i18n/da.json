@@ -1,5 +1,6 @@
 {
   "NEW_WEEK": "Start ny uge",
+  "REMOVE": "Fjern {{recipe}}",
   "PICK": {
     "TITLE": "Hvad skal vi spise?",
     "TAGLINE": "Vælg retter. Få én samlet indkøbsliste.",
@@ -12,7 +13,8 @@
       "turns": "På skift",
       "vote": "Stem",
       "list": "Liste"
-    }
+    },
+    "THIS_WEEK": "Denne uge"
   },
   "TURNS": {
     "TITLE": "Hvem vælger nu?",
@@ -40,8 +42,7 @@
     "COPY": "Kopiér til Påmindelser",
     "COPIED": "Kopieret. Indsæt under “Fra madplan”.",
     "COPY_FAILED": "Listen kunne ikke kopieres",
-    "RECIPES": "Retter",
-    "REMOVE": "Fjern {{recipe}}"
+    "RECIPES": "Retter"
   },
   "CHANGE": {
     "ADDED": "{{recipe}} tilføjet",
