@@ -22,6 +22,13 @@ jobs:
 
       - run: npm ci
 
+      # A new theme in the brand package then changes the whole app
+      - name: Colours come from the brand package
+        run: |
+          found=0 # grep gives 1 when it finds nothing, and 2 when it can't look
+          grep -rniE --include='*.scss' '#[0-9a-f]{3,8}\b|(rgb|hsl)a?\(|kk-color-brand-' src || found=$?
+          test "$found" = 1
+
       - name: Unit tests
         run: npm test -- --watch=false
 

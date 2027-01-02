@@ -217,18 +217,16 @@
   cursor: pointer;
 }
 
-// The brand has these states for light only
-@media (prefers-color-scheme: light) {
-  .button--primary:not(:disabled) {
-    @media (hover: hover) {
-      &:hover {
-        background: var(--kk-color-primary-container);
-      }
+// The brand package checks that the text is readable with 12% mixed in
+.button--primary:not(:disabled) {
+  @media (hover: hover) {
+    &:hover {
+      background: color-mix(in srgb, var(--kk-color-primary) 92%, var(--kk-color-on-primary));
     }
+  }
 
-    &:active {
-      background: var(--kk-color-brand-teal-850);
-    }
+  &:active {
+    background: color-mix(in srgb, var(--kk-color-primary) 88%, var(--kk-color-on-primary));
   }
 }
 
